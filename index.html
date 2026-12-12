@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Provinter – Abschlusspräsentation</title>
+	<link rel="icon" href="assets/brand/advinters-stern.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="css/praesentation.css">
+</head>
+<body data-thema="hell">
+<script>
+	// ?standbild: ohne Auftritte und Übergänge (für Prüfbilder der Gestaltung).
+	if (/[?&]standbild\b/.test(location.search)) document.documentElement.classList.add('standbild');
+</script>
+
+<!-- Wiederkehrende Symbole -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+	<symbol id="i-weg" viewBox="0 0 24 24"><path d="M12 3v18M6 6.5h10l2.5 2.5-2.5 2.5H6zM18 13.5H9l-2.5 2.5L9 18.5h9z"/></symbol>
+	<symbol id="i-stift" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+	<symbol id="i-haken" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+	<symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-3.8 3.7-6.3 7.5-6.3s6.9 2.5 7.5 6.3"/></symbol>
+	<symbol id="i-pruefen" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2.8 20c.5-3.4 3-5.6 6.2-5.6 1.4 0 2.6.4 3.6 1.1"/><path d="M14.5 18l2.3 2.3 4.4-4.6"/></symbol>
+	<symbol id="i-daumen" viewBox="0 0 24 24"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></symbol>
+	<symbol id="i-einfuegen" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9.5 4V3h5v1M9 10h6M9 14h6"/></symbol>
+	<symbol id="i-gv" viewBox="0 0 24 24"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+	<symbol id="i-stift-linie" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></symbol>
+	<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol>
+	<symbol id="i-gross" viewBox="0 0 24 24"><path d="m15 15 6 6M15 9l6-6M21 16v5h-5M21 8V3h-5M3 16v5h5M3 21l6-6M3 8V3h5M3 3l6 6"/></symbol>
+	<symbol id="i-schloss" viewBox="0 0 24 24"><rect width="16" height="11" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+	<symbol id="i-vertrag" viewBox="0 0 24 24"><path d="M13 22h5a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v3.3"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m7.69 16.479 1.29 4.88a.5.5 0 0 1-.698.591l-1.843-.849a1 1 0 0 0-.879.001l-1.846.85a.5.5 0 0 1-.692-.593l1.29-4.88"/><circle cx="6" cy="14" r="3"/></symbol>
+	<symbol id="i-loesungswege" viewBox="0 0 24 24"><path d="M12 13v8M12 3v3"/><path d="M2.354 10.354a1.207 1.207 0 0 1 0-1.708l2.06-2.06A2 2 0 0 1 5.828 6h12.344a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H5.828a2 2 0 0 1-1.414-.586z"/></symbol>
+	<symbol id="i-historie" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+	<symbol id="i-neustart" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+	<symbol id="i-zurueck" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+	<symbol id="i-faelle" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></symbol>
+	<symbol id="i-pruefkorb" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+	<symbol id="i-waage" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+	<symbol id="i-gezaehlt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></symbol>
+	<symbol id="i-flagge" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+	<symbol id="i-leeren" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+	<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+	<symbol id="i-zeiger" viewBox="0 0 24 24"><path transform="translate(-2.83 -0.92) scale(0.0456)" d="M128 111A45 45 0 0 1 202 74L433 265A39 39 0 0 1 409 335H325A75 75 0 0 0 265 365L213 432A39 39 0 0 1 142 411Z" fill="#001b41"/></symbol>
+	<symbol id="i-zeiger-kreuz" viewBox="0 0 24 24" fill="#001b41" stroke="#001b41" stroke-width="1.6" stroke-linejoin="round"><path d="M6.6 9.4L3.4 12L6.6 14.6Z"/><path d="M6.6 9.4L3.4 12L6.6 14.6Z" transform="rotate(90 12 12)"/><path d="M6.6 9.4L3.4 12L6.6 14.6Z" transform="rotate(180 12 12)"/><path d="M6.6 9.4L3.4 12L6.6 14.6Z" transform="rotate(270 12 12)"/><circle cx="12" cy="12" r="1.6" stroke="none"/></symbol>
+	<symbol id="i-zeiger-fuge" viewBox="0 0 24 24" fill="#001b41" stroke="#001b41" stroke-linejoin="round"><path d="M12 5.5V18.5" fill="none" stroke-width="2.2" stroke-linecap="round"/><path d="M7 8.8L3.2 12L7 15.2Z" stroke-width="1.6"/><path d="M17 8.8L20.8 12L17 15.2Z" stroke-width="1.6"/></symbol>
+	<symbol id="i-ki" viewBox="0 0 24 24"><path d="M12 6V2H8"/><path d="M15 11v2"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M20 16a2 2 0 0 1-2 2H8.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 4 20.286V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/><path d="M9 11v2"/></symbol>
+	<symbol id="i-funke" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+	<symbol id="ww-spitze" viewBox="0 0 12 28"><path d="M0 .5H2.2C4 .5 5.6 1.4 6.5 3L11 11.6c.6 1.5.6 3.3 0 4.8L6.5 25C5.6 26.6 4 27.5 2.2 27.5H0"/></symbol>
+</svg>
+
+<div id="buehne">
+	<canvas id="kulisse" aria-hidden="true"></canvas>
+	<canvas id="p-zeichen" aria-hidden="true"></canvas>
+
+	<p id="seitenzahl" aria-hidden="true"></p>
+
+	<main id="folien">
+
+		<!-- ============ 01 Titel ============ -->
+		<section class="folie folie--titel" data-p="weg" data-kulisse="voll" aria-label="Titel">
+			<h1 class="logo logo--titel">
+				<span class="logo-zeichen"><img src="assets/brand/provinter-zeichen-flach.svg" alt=""></span>
+				<img class="logo-wortmarke" src="assets/brand/provinter-wortmarke.svg" alt="Provinter">
+			</h1>
+			<p class="titel-datum" data-ein style="--d: 1.9s">Abschlusspräsentation<b>16. Dezember 2026</b></p>
+			<p class="titel-claim" data-ein style="--d: 1.2s">lernt interaktiv mit jeder Lösung</p>
+			<p class="titel-thema" data-ein style="--d: 1.45s">Ablösung des PVS-Vergüten-Clients &amp; Weg zu einer lernenden Sachbearbeitung</p>
+			<div class="titel-namen" data-ein style="--d: 1.7s">
+				<p class="titel-namen-label">Es präsentieren</p>
+				<p><span>Vincent Laux</span><span>Ahmad Luay Eleiwy</span></p>
+			</div>
+			<img class="advinters advinters--titel" data-ein style="--d: 1.9s" src="assets/team/advinters-grau.png" alt="advinters">
+		</section>
+
+		<!-- ============ 02 Jede Meldung eine Zeile ============ -->
+		<section class="folie" data-p="weg" data-kulisse="leise" aria-label="Heute: jede Meldung eine Zeile">
+			<p class="marke marke--heute" data-ein>Heute</p>
+			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s">Heute ist jede Meldung eine eigene Zeile.</h2>
+			<p class="unter" data-ein style="top: 520px; --d: .2s">250 Meldungen untereinander. Was zu einem Vertrag gehört, steht verstreut in der Liste.</p>
+			<p class="hinweis" data-schritt="1" style="top: 720px"><i class="farbfleck farbfleck--altblau"></i>Fünf Meldungen, ein Vertrag – an fünf Stellen.</p>
+
+			<div class="alt-fenster alt-liste" data-ein style="--d: .25s">
+				<div class="alt-titel">Fehlerliste – Auskunft und Bearbeitung</div>
+				<div class="alt-band"></div>
+				<div class="alt-felder alt-felder--auswahl">
+					<span class="alt-beschriftung">Selektionskriterium</span><span class="alt-wert alt-wert--lang">Alle offenen Versicherungsscheine</span>
+					<span class="alt-beschriftung">Produktanbieter</span><span class="alt-wert alt-wert--lang">K (Kranken)</span>
+				</div>
+				<div class="alt-anzahl">Fehlerliste: Anzahl 250</div>
+				<table class="alt-tabelle">
+					<thead><tr><th>Sparte</th><th>Vers.schein-Nr.</th><th>Art</th><th>Meldung</th><th>Datum</th></tr></thead>
+					<tbody data-alt-liste="30"></tbody>
+				</table>
+				<div class="alt-aktionen"><span>» Anzeigen</span><span>» Bearbeiten</span><span>» Zurücksetzen</span><span>» Fehlerstatus</span></div>
+			</div>
+			<p class="fussnote">Nachbau des PVS-Vergüten-Clients mit Beispieldaten</p>
+		</section>
+
+		<!-- ============ 03 Fünf Fenster ============ -->
+		<section class="folie" data-p="weg" data-kulisse="leise" aria-label="Heute: fünf Fenster">
+			<p class="marke marke--heute" data-ein>Heute</p>
+			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s">Für eine Korrektur: fünf Fenster.</h2>
+			<p class="unter" data-nur="0,1" style="top: 420px; width: 520px">Jedes Fenster einzeln aufrufen. Was im letzten stand, muss man sich merken.</p>
+
+			<ul class="alt-nav" data-ein style="--d: .25s">
+				<li class="alt-nav-kopf">Geschäftsvorfälle</li>
+				<li>GV und VS</li>
+				<li>Vorgänge</li>
+				<li>Einzelprodukte</li>
+				<li>Vermittler</li>
+				<li>Übersteuerung</li>
+			</ul>
+
+			<div class="alt-stapel alt-stapel--fuenf" data-schritt="1" data-alt-fenster="gv,vorgaenge,einzelprodukte,vermittler,uebersteuerung"></div>
+			<p class="urteil" data-schritt="2">Suchen statt Bearbeiten.</p>
+			<p class="fussnote">Nachbau des PVS-Vergüten-Clients</p>
+		</section>
+
+		<!-- ============ 04 Wissen nur im Kopf ============ -->
+		<section class="folie folie--wissen" data-p="weg" data-kulisse="leise" aria-label="Heute: Wissen nur im Kopf">
+			<p class="marke marke--heute" data-ein>Heute</p>
+			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s">Wie man es löst, steht nirgends.</h2>
+			<p class="unter" data-ein style="top: 420px; --d: .2s">Das System zeigt, was fehlt. Wie man es löst, weiß man aus Erfahrung.</p>
+			<p class="hinweis" data-schritt="1" style="top: 556px">Ist die Erfahrung nicht da, fehlt der Weg.</p>
+
+			<div class="wissen">
+				<div class="alt-fenster wissen-zeile" data-ein style="--d: .3s">
+					<div class="alt-titel">Fehlerliste – Auskunft und Bearbeitung</div>
+					<table class="alt-tabelle">
+						<thead><tr><th>Vers.schein-Nr.</th><th>Meldung</th><th>Lösungsweg</th></tr></thead>
+						<tbody><tr style="--i: 0"><td>0950131/1</td><td>PBD fehlt im Geschäftsvorfall</td><td class="wissen-luecke">nicht hinterlegt</td></tr></tbody>
+					</table>
+				</div>
+
+				<div class="chat" data-ein style="--d: .45s">
+					<div class="chat-kopf">
+						<span class="chat-status"></span>
+						<b>Kollegin aus der Vergütung</b>
+						<small class="chat-da">verfügbar</small>
+						<small class="chat-weg">abwesend · Urlaub bis 05.01.</small>
+					</div>
+					<p class="chat-msg chat-msg--ich" style="--k: 0">„PBD fehlt im Geschäftsvorfall“ – wie löse ich das noch mal?</p>
+					<p class="chat-msg chat-msg--sie" style="--k: 1">Kenne ich. Fenster „GV und VS“, Feld PBD. Den Wert findest du im Versicherungsschein, Kopfdaten.</p>
+					<p class="chat-msg chat-msg--ich chat-msg--offen">Und bei „Teilungssatz ungültig“?</p>
+				</div>
+
+				<p class="zettel" data-ein style="--d: .6s">PBD fehlt?<br>→ GV und VS<br>Wert: VS-Kopf!</p>
+			</div>
+			<p class="fussnote">Nachbau des PVS-Vergüten-Clients mit Beispieldaten</p>
+		</section>
+
+		<!-- ============ 05 Die Wende ============ -->
+		<section class="folie" data-p="wende" data-kulisse="voll" aria-label="Die Idee">
+			<h2 class="wende" data-ein style="--d: .5s">Was wäre, wenn Ihr System von Ihren <em>Besten</em> lernt?</h2>
+		</section>
+
+		<!-- ============ 06 Überblick: 250 Zeilen, 50 Pakete ============ -->
+		<section class="folie" data-p="weg" data-kulisse="leise" aria-label="Überblick">
+			<p class="marke marke--neu" data-ein>Mit Provinter</p>
+			<h2 class="zahlen" data-ein style="--d: .1s">
+				<span class="zahlen-alt">Anstatt 250 Fehlerzeilen</span>
+				<span class="zahlen-neu" data-schritt="1">50 Verträge</span>
+				<span class="zahlen-oder" data-schritt="2"><small>oder</small> 10 Fehlermeldungen</span>
+			</h2>
+			<p class="unter" data-nur="1" style="top: 450px">Provinter bündelt die offenen Meldungen je Vertrag. Nichts übersehen, nichts doppelt.</p>
+			<p class="unter" data-nur="2" style="top: 560px">Oder gruppiert nach Fehlermeldung: sehen, was sich häuft.</p>
+			<div class="pakete" data-pakete data-ein style="--d: .3s"></div>
+			<p class="pakete-legende"><span data-nur="0">Je Meldung eine Zeile</span><span data-nur="1">Je Vertrag ein Paket, mit der Zahl seiner Meldungen</span><span data-nur="2">Je Fehlermeldung eine Gruppe, mit der Zahl ihrer Zeilen</span></p>
+			<p class="fussnote">Testdaten im Prototyp</p>
+		</section>
+
+		<!-- ============ 07 Ein Klick zum Vertrag ============ -->
+		<section class="folie" data-p="weg" data-kulisse="leise" aria-label="Ein Klick zum Vertrag">
+			<p class="marke marke--neu" data-ein>Mit Provinter</p>
+			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s">Ein Klick. Alles an einem Ort.</h2>
+			<p class="unter" data-ein style="top: 420px; width: 560px; --d: .2s">Von der Meldung direkt in den Geschäftsvorfall. Fünf Reiter statt fünf Fenster, „Zum Feld“ springt an die richtige Stelle.</p>
+
+			<div class="zusammen">
+				<div class="alt-stapel alt-stapel--mini" data-alt-fenster="gv,vorgaenge,einzelprodukte,vermittler,uebersteuerung" data-ein style="--d: .3s"></div>
+
+				<!-- Nachbau des Widgets „Geschäftsvorfälle“ in der Bearbeitung (Aufbau wie in der App, Beispieldaten) -->
+				<div class="gvw" data-schritt="1">
+					<header class="gvw-kopf">
+						<svg class="ic gvw-symbol" viewBox="0 0 24 24"><use href="#i-gv"/></svg>
+						<h3>Geschäftsvorfälle</h3>
+						<span class="gvw-aktion"><svg class="ic" viewBox="0 0 24 24"><use href="#i-pin"/></svg></span>
+						<span class="gvw-aktion"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gross"/></svg></span>
+						<span class="gvw-aktion"><svg class="ic" viewBox="0 0 24 24"><use href="#i-leeren"/></svg></span>
+					</header>
+					<div class="gvw-faelle">
+						<span class="gvw-fall gvw-fall--aktiv">GV-8100131<i class="gvw-fall-stift"><svg class="ic" viewBox="0 0 24 24"><use href="#i-stift-linie"/></svg></i><svg class="ic gvw-zu" viewBox="0 0 24 24"><use href="#i-leeren"/></svg></span>
+						<span class="gvw-fall">GV-8100094<svg class="ic gvw-schloss" viewBox="0 0 24 24"><use href="#i-schloss"/></svg><svg class="ic gvw-zu" viewBox="0 0 24 24"><use href="#i-leeren"/></svg></span>
+					</div>
+					<div class="gvw-inhalt">
+						<div class="gvw-meldung"><span class="gvw-marke-fehler">Fehler</span><span><b>Meldung 986766</b> · PBD fehlt im Geschäftsvorfall</span><span class="gvw-zum-feld">Zum Feld</span></div>
+						<div class="gvw-kopfzeile"><b>GV-8100131 · 0950131/1 · Krankenversicherung · Beitragsänderung</b><span class="gvw-status"><svg class="ic" viewBox="0 0 24 24"><use href="#i-stift-linie"/></svg>In Bearbeitung</span></div>
+						<nav class="gvw-reiter">
+							<span class="aktiv" style="--n: 0">GV und VS<i>!</i></span>
+							<span style="--n: 1">Vorgänge</span>
+							<span style="--n: 2">Einzelprodukte</span>
+							<span style="--n: 3">Vermittler</span>
+							<span style="--n: 4">Übersteuerung</span>
+						</nav>
+						<div class="gvw-gruppen">
+							<section class="gvw-gruppe" style="--n: 0">
+								<h4>Versicherungsnehmer</h4>
+								<label class="gvw-feld"><span>VN-Name</span><b>Mustermann</b></label>
+								<label class="gvw-feld"><span>VN-Vorname</span><b>Erika</b></label>
+								<label class="gvw-feld"><span>Geburtsdatum</span><b>14.03.1979</b></label>
+								<label class="gvw-feld"><span>Partner-Nr. VN</span><b>4711023</b></label>
+							</section>
+							<section class="gvw-gruppe" style="--n: 1">
+								<h4>Termine</h4>
+								<label class="gvw-feld"><span>Vertragsbeginn</span><b>01.10.2026</b></label>
+								<label class="gvw-feld"><span>Antragsdatum</span><b>12.09.2026</b></label>
+								<label class="gvw-feld"><span>Policierungsdatum</span><b>28.09.2026</b></label>
+							</section>
+							<section class="gvw-gruppe" style="--n: 2">
+								<h4>Zuordnung</h4>
+								<label class="gvw-feld"><span>IBD</span><b>20417</b></label>
+								<label class="gvw-feld gvw-feld--fehler"><span>PBD</span><b></b></label>
+								<label class="gvw-feld gvw-feld--backend"><span>OBD</span><b>20400</b></label>
+								<label class="gvw-feld"><span>Rückbezug zu GV</span><b></b></label>
+								<label class="gvw-feld"><span>Mehrfachvertragsnr. (kurz)</span><b></b></label>
+								<label class="gvw-feld"><span>Mehrfachvertragsnr. (lang)</span><b></b></label>
+							</section>
+						</div>
+						<div class="gvw-aktionen"><span class="gvw-knopf gvw-knopf--gefahr">Verwerfen</span><span class="gvw-knopf gvw-knopf--rand">Abschließen</span><span class="gvw-knopf">Übernehmen</span></div>
+					</div>
+				</div>
+			</div>
+			<p class="fussnote">Nachbau des Widgets „Geschäftsvorfälle“ mit Beispieldaten</p>
+		</section>
+
+		<!-- ============ 08 Der lernende Provinter ============ -->
+		<section class="folie folie--schleife" data-p="weg" data-kulisse="leise" aria-label="Provinter lernt von Ihren Besten">
+			<p class="marke marke--neu" data-ein>Mit Provinter</p>
+			<h2 class="kopf kopf--schleife" data-ein style="--d: .1s">Provinter lernt von Ihren Besten.</h2>
+
+			<ol class="schleife-liste" data-ein style="--d: .25s">
+				<li data-n="1"><b>Mitschreiben</b><span>Eine Meldung wird gelöst. Provinter merkt sich den Weg, nicht die Person.</span></li>
+				<li data-n="2"><b>Erkennen</b><span>Dreimal derselbe Weg? Dann geht er zur Prüfung.</span></li>
+				<li data-n="3"><b>Freigeben</b><span>Die Fachadministration prüft die Fälle und gibt den Weg frei.</span></li>
+				<li data-n="4"><b>Führen</b><span>Der Smart Tag zeigt das Feld, der Lotse führt hin.</span></li>
+				<li data-n="5"><b>„Passt hier nicht“</b><span>Drei Widersprüche, und der Weg wird neu geprüft.</span></li>
+			</ol>
+
+			<div class="schleife-buehne">
+
+				<!-- 0: Ausgangslage -->
+				<div class="szene" data-nur="0">
+					<div class="pv-kachel pv-kachel--liste">
+						<div class="pv-kachel-kopf"><span>Fehlerliste</span><small>je Vertrag</small></div>
+						<table class="pv-liste">
+							<thead><tr><th>Vertrag</th><th>Meldung</th><th>Anzahl</th><th>Smart Tag</th></tr></thead>
+							<tbody>
+								<tr class="pv-zeile--ziel"><td>KV 0950131/1</td><td>PBD fehlt im Geschäftsvorfall</td><td>5</td><td></td></tr>
+								<tr><td>LV 0950468/2</td><td>Kondition zu Vermittler fehlt</td><td>2</td><td></td></tr>
+								<tr><td>KV 0950275/1</td><td>Teilungssatz ungültig</td><td>4</td><td></td></tr>
+								<tr><td>UV 0950713/3</td><td>Einzelprodukt ohne Tarif</td><td>1</td><td></td></tr>
+							</tbody>
+						</table>
+					</div>
+					<p class="szene-text">Ein Fehler, den die Erfahrenen schon oft gelöst haben.</p>
+				</div>
+
+				<!-- 1: Mitschreiben – Ausschnitt aus dem Widget „Geschäftsvorfälle“ -->
+				<div class="szene szene--mitschreiben" data-nur="1">
+					<div class="gvw gvw--ausschnitt sichtbar">
+						<div class="gvw-inhalt">
+							<div class="gvw-meldung"><span class="gvw-marke-fehler">Fehler</span><span><b>Meldung 986766</b> · PBD fehlt im Geschäftsvorfall</span><span class="gvw-zum-feld">Zum Feld</span></div>
+							<section class="gvw-gruppe gvw-gruppe--reihe">
+								<h4>Zuordnung</h4>
+								<label class="gvw-feld"><span>IBD</span><b>20417</b></label>
+								<label class="gvw-feld gvw-feld--tippt"><span>PBD</span><b><span class="tippen">20431</span></b></label>
+								<label class="gvw-feld gvw-feld--backend"><span>OBD</span><b>20400</b></label>
+							</section>
+							<div class="gvw-aktionen"><span class="gvw-knopf gvw-knopf--gefahr">Verwerfen</span><span class="gvw-knopf gvw-knopf--rand">Abschließen</span><span class="gvw-knopf gvw-knopf--druck">Übernehmen</span></div>
+						</div>
+					</div>
+					<div class="notiz"><svg class="ic"><use href="#i-stift"/></svg><span><small>Provinter schreibt mit</small>übernommen: PBD</span></div>
+				</div>
+
+				<!-- 2: Erkennen -->
+				<div class="szene szene--erkennen" data-nur="2">
+					<div class="sb-zeile" style="--k: 0"><span class="sb-avatar"><svg class="ic"><use href="#i-gv"/></svg></span><span class="sb-name">Lösung 1</span><span class="sb-meldung"><span class="gvw-marke-fehler">Fehler</span>PBD fehlt im Geschäftsvorfall</span><svg class="ic sb-haken"><use href="#i-haken"/></svg></div>
+					<div class="sb-zeile" style="--k: 1"><span class="sb-avatar"><svg class="ic"><use href="#i-gv"/></svg></span><span class="sb-name">Lösung 2</span><span class="sb-meldung"><span class="gvw-marke-fehler">Fehler</span>PBD fehlt im Geschäftsvorfall</span><svg class="ic sb-haken"><use href="#i-haken"/></svg></div>
+					<div class="sb-zeile" style="--k: 2"><span class="sb-avatar"><svg class="ic"><use href="#i-gv"/></svg></span><span class="sb-name">Lösung 3</span><span class="sb-meldung"><span class="gvw-marke-fehler">Fehler</span>PBD fehlt im Geschäftsvorfall</span><svg class="ic sb-haken"><use href="#i-haken"/></svg></div>
+					<div class="erkannt">
+						<span class="lern-stufen"><i style="--k: 0"></i><i style="--k: 1"></i><i style="--k: 2"></i></span>
+						<span class="erkannt-zahl">3<small>/3</small></span>
+						<span class="erkannt-text">gleiche Lösungen.<br>Der Weg liegt im Prüfkorb.</span>
+					</div>
+				</div>
+
+				<!-- 3: Prüfen – Lern-Monitor „Lösungswege“ der Fachadministration -->
+				<div class="szene szene--pruefen" data-nur="3">
+					<div class="lm">
+						<header class="gvw-kopf"><svg class="ic gvw-symbol"><use href="#i-loesungswege"/></svg><h3>Lösungswege</h3><span class="lm-rolle">Fachadministration</span></header>
+						<div class="lm-inhalt">
+							<h4 class="lm-titel">Prüfkorb <span class="lm-anzahl"><b class="lm-eins">1</b><b class="lm-null">0</b></span></h4>
+							<div class="lm-karte">
+								<div class="lm-karte-titel"><strong>PBD fehlt im Geschäftsvorfall</strong><span>KV · Meldung 986766</span></div>
+								<div class="lm-weg"><span class="ww-schild ww-schild--klein ww-farbe-0"><span class="ww-koerper"><svg class="ic"><use href="#i-vertrag"/></svg><span class="ww-bereich">Vertragsdaten</span><span class="ww-feld">PBD</span></span><svg class="ww-spitze"><use href="#ww-spitze"/></svg></span></div>
+								<div class="lm-karte-fuss">
+									<span class="lern-stufen lern-stufen--voll"><i></i><i></i><i></i></span><span class="lm-stufen-zahl"><strong>3</strong>/3</span>
+									<span class="lm-beleg"><svg class="ic"><use href="#i-faelle"/></svg>100 %</span>
+									<span class="lm-entscheidung">
+										<span class="lm-pruefen"><svg class="ic"><use href="#i-historie"/></svg>Fälle prüfen</span>
+										<span class="gvw-knopf gvw-knopf--grau">Verwerfen</span>
+										<span class="gvw-knopf lm-bestaetigen">Bestätigen</span>
+									</span>
+								</div>
+							</div>
+							<p class="lm-ruhe"><svg class="ic"><use href="#i-haken"/></svg>Nichts zu prüfen.</p>
+							<h4 class="lm-titel lm-titel--verarbeitung">Verarbeitung</h4>
+							<div class="lm-fall">
+								<div class="lm-fall-kopf"><span>Fall 3</span><span class="lm-fall-weg">Weg 4</span><span class="lm-fall-gv"><svg class="ic"><use href="#i-gv"/></svg>Beitragsänderung</span><span class="lm-fall-umfang">7 Schritte</span></div>
+								<ol class="lm-zeitleiste">
+								<li style="--k: 0"><span class="lz-punkt"><svg class="ic"><use href="#i-flagge"/></svg></span><span class="lz-nr">1.</span> begonnen: 986766 „PBD fehlt im Geschäftsvorfall“ (KV) über GV aus der Fehlerliste</li>
+								<li style="--k: 1"><span class="lz-punkt"><svg class="ic"><use href="#i-stift"/></svg></span><span class="lz-nr">2.</span> Bearbeitung begonnen, GV-Art „Beitragsänderung“</li>
+								<li style="--k: 2"><span class="lz-punkt"><svg class="ic"><use href="#i-stift"/></svg></span><span class="lz-nr">3.</span> übernommen: PBD</li>
+								<li style="--k: 3"><span class="lz-punkt"><svg class="ic"><use href="#i-stift"/></svg></span><span class="lz-nr">4.</span> abgeschlossen – der Weg zählt erst, wenn die Meldung nach „Verarbeiten“ verschwunden ist</li>
+								<li style="--k: 4"><span class="lz-punkt"><svg class="ic"><use href="#i-stift"/></svg></span><span class="lz-nr">5.</span> verarbeitet – die Meldung ist verschwunden</li>
+								<li style="--k: 5"><span class="lz-punkt"><svg class="ic"><use href="#i-gezaehlt"/></svg></span><span class="lz-nr">6.</span> Weg 4 gezählt (3/3): Bestehenden GV bearbeiten: PBD; Vertrag und GV vergessen</li>
+								<li style="--k: 6"><span class="lz-punkt"><svg class="ic"><use href="#i-pruefkorb"/></svg></span><span class="lz-nr">7.</span> Weg 4 hat die Schwelle erreicht und liegt im Prüfkorb</li>
+								</ol>
+							</div>
+							<p class="lm-entschieden"><span class="lz-punkt"><svg class="ic"><use href="#i-waage"/></svg></span><span><small>Fachadministration</small>Weg 4 bestätigt, wird ab jetzt vorgeschlagen</span></p>
+							<p class="lm-tag-neu"><span class="ww-schild ww-schild--klein ww-farbe-0"><span class="ww-koerper"><svg class="ic"><use href="#i-vertrag"/></svg><span class="ww-bereich">Vertragsdaten</span><span class="ww-feld">PBD</span></span><svg class="ww-spitze"><use href="#ww-spitze"/></svg></span><span><small>Neuer Smart Tag</small>wurde erstellt und in die Fehlerliste hinzugefügt</span></p>
+						</div>
+					</div>
+					<svg class="zeiger zeiger--pruefen"><use href="#i-zeiger"/></svg>
+				</div>
+
+				<!-- 4: Führen -->
+				<div class="szene szene--fuehren" data-nur="4">
+					<div class="pv-kachel pv-kachel--liste">
+						<div class="pv-kachel-kopf"><span>Fehlerliste</span><small>je Vertrag</small></div>
+						<table class="pv-liste">
+							<thead><tr><th>Vertrag</th><th>Meldung</th><th>Anzahl</th><th>Smart Tag</th></tr></thead>
+							<tbody>
+								<tr class="pv-zeile--ziel"><td>KV 0950172/1</td><td>PBD fehlt im Geschäftsvorfall</td><td>2</td><td class="wegweiser-neu"><span class="ww-schild ww-farbe-0"><span class="ww-koerper"><svg class="ic"><use href="#i-vertrag"/></svg><span class="ww-bereich">Vertragsdaten</span><span class="ww-feld">PBD</span></span><svg class="ww-spitze"><use href="#ww-spitze"/></svg></span></td></tr>
+								<tr><td>LV 0950468/2</td><td>Kondition zu Vermittler fehlt</td><td>2</td><td></td></tr>
+							</tbody>
+						</table>
+					</div>
+					<div class="ww-tafel tafel--fuehren">
+						<div class="ww-tafel-kopf"><strong>1 Schritt</strong><small>in 3 von 3 Fällen gelöst</small></div>
+						<ol class="ww-pfosten"><li><span class="ww-nr">1</span><span class="ww-schild ww-schild--klein ww-farbe-0"><span class="ww-koerper"><svg class="ic"><use href="#i-vertrag"/></svg><span class="ww-bereich">Vertragsdaten</span><span class="ww-feld">PBD</span></span><svg class="ww-spitze"><use href="#ww-spitze"/></svg></span></li></ol>
+						<div class="ww-tafel-fuss"><span class="ww-start">Weg starten</span><span class="ww-nein"><svg class="ic"><use href="#i-daumen"/></svg> Passt hier nicht</span></div>
+					</div>
+					<div class="gvw gvw--fragment sichtbar">
+						<div class="gvw-inhalt">
+							<section class="gvw-gruppe gvw-gruppe--reihe">
+								<h4>Zuordnung</h4>
+								<label class="gvw-feld"><span>IBD</span><b>20417</b></label>
+								<label class="gvw-feld gvw-feld--ziel"><span>PBD</span><b></b></label>
+								<label class="gvw-feld gvw-feld--backend"><span>OBD</span><b>20400</b></label>
+							</section>
+						</div>
+					</div>
+					<div class="ww-lotse ww-farbe-0 lotse--fuehren">
+						<div class="ww-lotse-band"><strong>Vertragsdaten</strong><span class="ww-lotse-knoepfe"><i class="lotse-ki">KI</i><i>−</i><i>✕</i></span></div>
+						<div class="ww-lotse-inhalt">
+							<h3>PBD</h3>
+							<section class="ww-block"><p class="ww-block-titel">Was tun</p><p class="ww-aufgabe">Feld „PBD“ prüfen und anpassen.</p></section>
+							<section class="ww-block"><p class="ww-block-titel">Wert finden</p><p class="ww-fund">Versicherungsschein, Kopfdaten</p></section>
+						</div>
+						<div class="ww-lotse-fuss"><span class="ww-zaehler">1/1</span><span class="ww-fuss-rechts"><i><svg class="ic"><use href="#i-neustart"/></svg></i><i><svg class="ic"><use href="#i-zurueck"/></svg></i><b>Weiter</b></span></div>
+					</div>
+					<!-- KI-Assistent (Blase der App): Der Knopf „KI“ im Lotsen schickt die Frage zum Schritt (Wegschritt.kiFrage). -->
+					<div class="ki-fenster">
+						<header class="ki-fenster-kopf"><svg class="ic"><use href="#i-ki"/></svg><h3>KI-Assistent</h3><span class="ki-fenster-zu"><svg class="ic"><use href="#i-leeren"/></svg></span></header>
+						<div class="ki-verlauf">
+							<p class="ki-frage">Erkläre mir, wie ich in der GV-Bearbeitung im Reiter „GV und VS“ das Feld „PBD“ prüfe und richtig fülle. Anlass ist die Meldung „PBD fehlt im Geschäftsvorfall“. Wo finde ich die richtigen Angaben? Der Wegweiser nennt: Versicherungsschein, Kopfdaten.</p>
+							<p class="ki-laedt">KI antwortet <i></i><i></i><i></i></p>
+						</div>
+						<div class="ki-eingabe"><span>Frage an den KI-Assistenten …</span><b><svg class="ic" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></svg></b></div>
+					</div>
+					<svg class="zeiger zeiger--fuehren"><use href="#i-zeiger"/></svg>
+				</div>
+
+				<!-- 5: Passt hier nicht -->
+				<div class="szene szene--widerspruch" data-nur="5">
+					<div class="ww-tafel tafel--widerspruch">
+						<div class="ww-tafel-kopf"><strong>1 Schritt</strong><small>in 3 von 3 Fällen gelöst</small></div>
+						<ol class="ww-pfosten"><li><span class="ww-nr">1</span><span class="ww-schild ww-schild--klein ww-farbe-0"><span class="ww-koerper"><svg class="ic"><use href="#i-vertrag"/></svg><span class="ww-bereich">Vertragsdaten</span><span class="ww-feld">PBD</span></span><svg class="ww-spitze"><use href="#ww-spitze"/></svg></span></li></ol>
+						<div class="ww-tafel-fuss"><span class="ww-start">Weg starten</span><span class="ww-nein"><svg class="ic"><use href="#i-daumen"/></svg> Passt hier nicht</span></div>
+						<div class="ww-kommentar">
+							<p class="ww-kommentar-label">Was stimmt hier nicht?<small>Kurz und ohne Namen oder Vertragsnummern.</small></p>
+							<p class="ww-kommentar-feld"><span class="tippen tippen--lang">Hier fehlt der Schritt Vorgang.</span></p>
+							<div class="ww-kommentar-aktionen"><span>Abbrechen</span><b>Senden</b></div>
+						</div>
+					</div>
+					<div class="widerspruch">
+						<div class="widerspruch-punkte"><i style="--k: 0"><svg class="ic"><use href="#i-daumen"/></svg></i><i style="--k: 1"><svg class="ic"><use href="#i-daumen"/></svg></i><i style="--k: 2"><svg class="ic"><use href="#i-daumen"/></svg></i></div>
+						<div class="lm-karte lm-karte--zurueck">
+							<p class="lm-grund">Zurück aus dem Betrieb: 3× „Passt hier nicht“</p>
+							<div class="lm-karte-titel"><strong>PBD fehlt im Geschäftsvorfall</strong><span>KV · Meldung 986766</span></div>
+							<div class="lm-weg"><span class="ww-schild ww-schild--klein ww-farbe-0"><span class="ww-koerper"><svg class="ic"><use href="#i-vertrag"/></svg><span class="ww-bereich">Vertragsdaten</span><span class="ww-feld">PBD</span></span><svg class="ww-spitze"><use href="#ww-spitze"/></svg></span></div>
+						</div>
+						<p class="widerspruch-text">Der Weg liegt wieder im Prüfkorb. Die Fachadministration entscheidet neu.</p>
+					</div>
+				</div>
+			</div>
+			<p class="fussnote">Ablauf wie im Prototyp, Beispieldaten</p>
+		</section>
+
+		<!-- ============ 09 Live-Demo ============ -->
+		<section class="folie" data-p="mitte" data-thema="dunkel" data-kulisse="aus" aria-label="Live-Demo">
+			<p class="demo-wort" data-ein style="--d: .6s">Live.</p>
+			<p class="demo-zeile" data-ein style="--d: .9s">Provinter in der echten Anwendung, mit Beispieldaten.</p>
+			<p class="demo-einladung" data-schritt="1">Probieren Sie den Smart Tag selbst.</p>
+		</section>
+
+		<!-- ============ 10 Arbeitsplatz nach Maß ============ -->
+		<section class="folie folie--arbeitsplatz" data-p="weg" data-kulisse="leise" aria-label="Arbeitsplatz nach Maß">
+			<p class="marke marke--neu" data-ein>Mit Provinter</p>
+			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s">Ein Arbeitsplatz nach Maß.</h2>
+			<ul class="vorteile" data-ein style="--d: .2s">
+				<li><b>Kacheln frei anordnen</b><span>Ziehen, tauschen, anheften</span></li>
+				<li><b>Kante oder Kreuz ziehen</b><span>Alle angrenzenden Kacheln passen sich an</span></li>
+				<li><b>Mehrere Arbeitsplätze</b><span>Als Reiter, je Aufgabe ein eigenes Layout</span></li>
+				<li><b>Eigene Kacheln</b><span>Notizen und Kalender, so frei wie jede andere</span></li>
+			</ul>
+
+			<div class="pv-board" data-ein style="--d: .3s">
+				<div class="pv-reiter"><span class="pv-reiter-aktiv">Mein Arbeitsplatz</span><span>Prüfung</span><span>+</span></div>
+
+				<div class="pv-kachel brett-kachel brett-kachel--liste">
+					<div class="pv-kachel-kopf"><span>Fehlerliste</span><small>50 Pakete</small></div>
+					<table class="pv-liste pv-liste--brett">
+						<colgroup><col style="width: 128px"><col><col style="width: 44px"><col style="width: 196px"></colgroup>
+						<tbody>
+							<tr><td>KV 0950131/1</td><td>PBD fehlt im Geschäftsvorfall</td><td>5</td><td><span class="ww-schild ww-schild--klein ww-farbe-0"><span class="ww-koerper"><span class="ww-bereich">Vertragsdaten</span><span class="ww-feld">PBD</span></span><svg class="ww-spitze"><use href="#ww-spitze"/></svg></span></td></tr>
+							<tr><td>LV 0950468/2</td><td>Kondition zu Vermittler fehlt</td><td>2</td><td><span class="ww-schild ww-schild--klein ww-farbe-2"><span class="ww-koerper"><span class="ww-bereich">Vermittler</span><span class="ww-feld">Rolle</span></span><svg class="ww-spitze"><use href="#ww-spitze"/></svg></span></td></tr>
+							<tr><td>KV 0950275/1</td><td>Teilungssatz ungültig</td><td>4</td><td></td></tr>
+							<tr><td>LV 0950532/1</td><td>IBD fehlt im Geschäftsvorfall</td><td>4</td><td><span class="ww-schild ww-schild--klein ww-farbe-0"><span class="ww-koerper"><span class="ww-bereich">Vertragsdaten</span><span class="ww-feld">IBD</span></span><svg class="ww-spitze"><use href="#ww-spitze"/></svg></span></td></tr>
+							<tr><td>UV 0950713/3</td><td>Einzelprodukt ohne Tarif</td><td>1</td><td><span class="ww-schild ww-schild--klein ww-farbe-5"><span class="ww-koerper"><span class="ww-bereich">Einzelprodukt</span><span class="ww-feld">Tarifname</span></span><svg class="ww-spitze"><use href="#ww-spitze"/></svg></span></td></tr>
+							<tr><td>KV 0950644/3</td><td>Vorgangsart nicht zulässig</td><td>3</td><td></td></tr>
+							<tr><td>SV 0950847/2</td><td>Übersteuerung ohne Bewertung</td><td>2</td><td></td></tr>
+							<tr><td>KV 0950753/2</td><td>Abrechnungs-BD fehlt</td><td>3</td><td></td></tr>
+							<tr><td>LV 0950216/3</td><td>Vermittlerrolle unbekannt</td><td>2</td><td></td></tr>
+						</tbody>
+					</table>
+				</div>
+
+				<div class="pv-kachel brett-kachel brett-kachel--trend">
+					<div class="pv-kachel-kopf"><span>Trend</span><small>8 Wochen</small></div>
+					<div class="balkendiagramm"><span style="--h: 54%"></span><span class="hell" style="--h: 38%"></span><span style="--h: 62%"></span><span class="hell" style="--h: 44%"></span><span style="--h: 48%"></span><span class="hell" style="--h: 52%"></span><span style="--h: 70%"></span><span class="hell" style="--h: 40%"></span><span style="--h: 58%"></span><span class="hell" style="--h: 60%"></span><span style="--h: 44%"></span><span class="hell" style="--h: 48%"></span><span style="--h: 66%"></span><span class="hell" style="--h: 56%"></span><span style="--h: 50%"></span><span class="hell" style="--h: 62%"></span></div>
+					<p class="diagramm-legende"><i class="dunkel"></i>neue Fehler <i class="hell"></i>neue GV</p>
+				</div>
+
+				<div class="pv-kachel brett-kachel brett-kachel--top">
+					<div class="pv-kachel-kopf"><span>Top-Meldungen</span></div>
+					<ol class="top-meldungen">
+						<li style="--w: 100%"><span>986766 · PBD fehlt im Geschäftsvorfall</span><i></i></li>
+						<li style="--w: 74%"><span>Kondition zu Vermittler fehlt</span><i></i></li>
+						<li style="--w: 58%"><span>Teilungssatz ungültig</span><i></i></li>
+						<li style="--w: 41%"><span>Einzelprodukt ohne Tarif</span><i></i></li>
+					</ol>
+				</div>
+
+				<div class="pv-kachel brett-kachel brett-kachel--notiz">
+					<div class="pv-kachel-kopf"><span>Notizzettel</span><small>nur in diesem Tab</small></div>
+					<p class="notizzettel">PBD: Wert steht im Versicherungsschein, Kopfdaten.<br>Teilungssätze der LV-Verträge morgen prüfen.<br>Rückfrage zu 0950468/2 noch offen.</p>
+				</div>
+
+				<!-- Fuge und Kreuz wie in der App: Markierung in Cosmic, der Zeiger wechselt seine Form. -->
+				<i class="brett-fuge"></i>
+				<i class="brett-kreuz"></i>
+				<span class="brett-zeiger"><svg class="z-pfeil"><use href="#i-zeiger"/></svg><svg class="z-fuge"><use href="#i-zeiger-fuge"/></svg><svg class="z-kreuz"><use href="#i-zeiger-kreuz"/></svg></span>
+			</div>
+			<p class="hinweis brett-hinweis" data-schritt="1">Am Kreuz ziehen: alle vier Kacheln auf einmal.</p>
+			<p class="fussnote">Nachbau aus dem Prototyp, Beispieldaten</p>
+		</section>
+
+		<!-- ============ 11 KI-Assistent: bewusst kein Agent ============ -->
+		<section class="folie folie--ki" data-p="weg" data-kulisse="leise" aria-label="KI-Assistent">
+			<p class="marke marke--neu" data-ein>Mit Provinter</p>
+			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s">Bewusst ein Assistent. Kein Agent.</h2>
+			<ul class="gruende" data-ein style="--d: .2s">
+				<li><b>Verantwortung bleibt beim Menschen</b><span>Vergütung ist Geld für Vermittler. Jede Änderung braucht eine Person, die sie verantwortet.</span></li>
+				<li><b>Nachvollziehbar statt Blackbox</b><span>Die KI erklärt und beantwortet Fragen. Sie greift nicht still in den Bestand ein.</span></li>
+				<li><b>Daten bleiben im Haus</b><span>Nur der Provinter-Server spricht mit dem Sprachmodell. Das Modell ist austauschbar, auch im eigenen Rechenzentrum.</span></li>
+			</ul>
+
+			<div class="grenze" data-ein style="--d: .35s">
+				<div class="grenze-bahn grenze-bahn--ki">
+					<p class="grenze-titel"><svg class="ic"><use href="#i-ki"/></svg>KI-Assistent</p>
+					<p class="grenze-satz">„Die Maschine bereitet vor.“</p>
+					<ul class="grenze-chips">
+						<li style="--k: 0">Erklären</li>
+						<li style="--k: 1">Fragen beantworten</li>
+						<li style="--k: 2">Zusammenfassen</li>
+					</ul>
+				</div>
+				<i class="grenze-linie"></i>
+				<div class="grenze-bahn grenze-bahn--mensch">
+					<p class="grenze-titel"><svg class="ic"><use href="#i-haken"/></svg>Mensch</p>
+					<p class="grenze-satz">„Der Mensch entscheidet.“</p>
+					<ul class="grenze-chips">
+						<li style="--k: 0">Feld ändern</li>
+						<li style="--k: 1">GV abschließen</li>
+						<li style="--k: 2">Weg freigeben</li>
+					</ul>
+				</div>
+				<p class="grenze-versuch"><span>Selbst abschließen</span></p>
+				<p class="grenze-text" data-schritt="1">Diese Linie überschreitet die KI in Provinter nicht.</p>
+			</div>
+			<p class="fussnote">Grundsätze, die die INTER vorgestellt hat: „Die Maschine bereitet vor. Der Mensch entscheidet.“ · „Kein Vorschlag ohne Fundstelle.“</p>
+		</section>
+
+		<!-- ============ 12 Passt in Ihre IT ============ -->
+		<section class="folie folie--inter" data-p="weg" data-kulisse="voll" aria-label="Passt in Ihre IT">
+			<p class="marke marke--neu" data-ein>Für INTER</p>
+			<h2 class="kopf" data-ein style="--d: .1s">Passt in Ihre IT.</h2>
+			<ul class="aussagen" data-ein style="--d: .2s">
+				<li><b>Pflichtenheft abgenommen.</b><span>Alle Anforderungen, Java und Keycloak wie vereinbart.</span></li>
+				<li><b>Keine Lizenzkosten.</b><span>Nur frei verfügbare Bausteine.</span></li>
+				<li><b>Host ohne Umbau.</b><span>Das Backend bleibt, der Anschluss ist austauschbar.</span></li>
+			</ul>
+
+			<div class="anschluss" data-ein style="--d: .35s">
+				<div class="anschluss-block anschluss-block--provinter"><img src="assets/brand/provinter-zeichen-flach.svg" alt=""><span>Provinter</span></div>
+				<i class="anschluss-linie"></i>
+				<div class="anschluss-stecker">Anschluss</div>
+				<i class="anschluss-linie"></i>
+				<div class="anschluss-schacht">
+					<div class="anschluss-block anschluss-block--host anschluss-block--heute">Host heute</div>
+					<div class="anschluss-block anschluss-block--host anschluss-block--morgen">Host morgen</div>
+				</div>
+			</div>
+			<p class="anschluss-text" data-schritt="1">Austauschen, ohne umzubauen.</p>
+
+			<p class="ausblick" data-ein style="--d: .5s"><b>Als Nächstes</b> Echten Host anbinden · Lernstand dauerhaft speichern · Feinere Smart Tags</p>
+		</section>
+
+		<!-- ============ 13 Was es nur bei Provinter gibt ============ -->
+		<section class="folie folie--usp" data-p="usp" data-thema="dunkel" data-kulisse="aus" aria-label="Was es nur bei Provinter gibt">
+			<p class="marke marke--neu" data-ein>Was es nur bei Provinter gibt</p>
+			<ol class="drei-saetze">
+				<li data-ein style="--d: .2s">Das alte System zeigt Ihre Fehler.</li>
+				<li data-schritt="1">Ein neues Design zeigt sie schöner.</li>
+				<li data-schritt="2" class="drei-saetze-letzter">Nur Provinter lernt,<br>wie man sie <span class="unterstrichen">löst</span>.</li>
+			</ol>
+			<ul class="usp-saeulen" data-schritt="3">
+				<li style="--k: 0"><b>Smart Tags</b><span>Wissen, das mitlernt und sich belegen lässt</span></li>
+				<li style="--k: 1"><b>Arbeitsplatz nach Maß</b><span>Kacheln frei anordnen, dazu eigene wie Notizen und Kalender</span></li>
+				<li style="--k: 2"><b>Monitoring</b><span>Sehen, wo die Arbeit liegt und wo sich Fehler häufen</span></li>
+			</ul>
+		</section>
+
+		<!-- ============ 14 Team advinters ============ -->
+		<section class="folie folie--team" data-p="weg" data-kulisse="leise" aria-label="Team advinters">
+			<!-- Freigestelltes Gruppenfoto in Schwarzweiß. Ein Lichtkegel geht der Reihe nach zu jeder Person, ihr Name zieht an einer Linie heraus. -->
+			<div class="team-gruppe" role="img" aria-label="Das Team advinters: hinten Ahmad Luay Eleiwy, Shahnam Javidnia und Sungyoun Park, vorne auf dem Sofa Dennis Waltenberger und Vincent Laux">
+				<img class="team-gruppe-grund" src="assets/team/team-freigestellt.png" alt="">
+				<img class="team-gruppe-licht" src="assets/team/team-freigestellt.png" alt="">
+			</div>
+			<ul class="team-namen">
+				<li class="tn tn--links" style="--t: 0.9s;"><p class="tn-text" style="left: 200px; top: 202px;"><b>Ahmad Luay Eleiwy</b><span>Scrum Master</span></p><i class="tn-linie" style="left: 616px; top: 236px; width: 217px;"></i><i class="tn-punkt" style="left: 841px; top: 236px;"></i></li>
+				<li class="tn tn--oben" style="--t: 2.1s;"><p class="tn-text" style="left: 808px; top: 92px;"><b>Shahnam Javidnia</b><span>Entwicklung</span></p><i class="tn-linie" style="left: 1008px; top: 172px; height: 22px;"></i><i class="tn-punkt" style="left: 1008px; top: 202px;"></i></li>
+				<li class="tn tn--rechts" style="--t: 3.2s;"><p class="tn-text" style="left: 1400px; top: 254px;"><b>Sungyoun Park</b><span>Design</span></p><i class="tn-linie" style="left: 1265px; top: 288px; width: 119px;"></i><i class="tn-punkt" style="left: 1257px; top: 288px;"></i></li>
+				<li class="tn tn--links" style="--t: 4.3s;"><p class="tn-text" style="left: 200px; top: 376px;"><b>Dennis Waltenberger</b><span>Entwicklung</span></p><i class="tn-linie" style="left: 616px; top: 410px; width: 208px;"></i><i class="tn-punkt" style="left: 832px; top: 410px;"></i></li>
+				<li class="tn tn--rechts" style="--t: 5.4s;"><p class="tn-text" style="left: 1400px; top: 376px;"><b>Vincent Laux</b><span>Product Owner</span></p><i class="tn-linie" style="left: 1194px; top: 410px; width: 190px;"></i><i class="tn-punkt" style="left: 1186px; top: 410px;"></i></li>
+			</ul>
+			<h2 class="team-titel">Team<br>advinters<img class="team-stern" src="assets/brand/advinters-stern.svg" alt=""></h2>
+			<img class="advinters advinters--team" data-ein style="--d: 1s" src="assets/team/advinters-grau.png" alt="advinters">
+		</section>
+
+		<!-- ============ 15 Wir haben noch mehr ============ -->
+		<section class="folie folie--mehr" data-p="weg" data-kulisse="leise" aria-label="Wir haben noch mehr">
+			<p class="marke marke--neu" data-ein>Mit Provinter</p>
+			<h2 class="kopf" data-ein style="--d: .1s">Wir haben noch mehr.</h2>
+			<div class="clips" data-clips></div>
+			<p class="fussnote">Nachbauten aus dem Prototyp, Beispieldaten</p>
+		</section>
+
+		<!-- ============ 16 Schluss ============ -->
+		<section class="folie folie--schluss" data-p="schluss" data-thema="dunkel" data-kulisse="aus" aria-label="Vielen Dank">
+			<h2 class="logo logo--schluss">
+				<span class="logo-zeichen"><img src="assets/brand/provinter-zeichen-flach.svg" alt=""></span>
+				<img class="logo-wortmarke" src="assets/brand/provinter-wortmarke-weiss.svg" alt="Provinter">
+			</h2>
+			<p class="schluss-satz" data-ein style="--d: .5s">Vielen Dank.</p>
+			<p class="schluss-zeile" data-ein style="--d: .7s">Überblick. Ein Klick zum Vorgang. Wissen, das bleibt.</p>
+			<p class="schluss-dank" data-ein style="--d: .9s">Danke für die Zusammenarbeit und Ihr Feedback.</p>
+			<img class="advinters advinters--schluss" data-ein style="--d: 1.1s" src="assets/team/advinters-weiss.png" alt="advinters">
+		</section>
+
+	</main>
+</div>
+
+<div id="schwarz" aria-hidden="true"></div>
+<div id="sprung" aria-live="polite"></div>
+
+<script src="js/vendor/three.min.js"></script>
+<script src="js/folien.js"></script>
+<script src="js/raum.js"></script>
+<script src="js/deck.js"></script>
+</body>
+</html>
