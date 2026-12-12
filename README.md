@@ -42,6 +42,7 @@ ein Neuladen bleibt also an derselben Stelle.
 - `js/deck.js` – Steuerung, Aufbauschritte, Skalierung der 16:9-Bühne
 - `js/folien.js` – erzeugt Beispielinhalte (alte Fehlerliste, alte Fenster, Pakete, Gruppen je Fehlermeldung, Feature-Clips der Folie „Wir haben noch mehr“)
 - `js/raum.js` – 3D-Ebenen: ruhige, unscharfe Kacheln am Rand und das weiche, matte P mit Schatten, das ab der Wende erscheint (Three.js r159, lokal unter `js/vendor/`)
-  Das P steht nur auf den Aussagefolien (Wende, Live, Alleinstellung, Dank) und bewegt sich nicht; auf der Titelfolie atmen die Kacheln.
+  Das P steht nur auf den Aussagefolien (Wende, Alleinstellung, Dank) und bewegt sich nicht; auf der Titelfolie atmen die Kacheln.
 - `assets/brand/` – Logos, Wortmarke, advinters-Stern (auch Tab-Symbol), Schrift Barlow (SIL OFL)
+- `assets/personas/` – stilisierte 3D-Porträts der zwei Demo-Rollen (KI-generiert, keine Fotos)
 - `assets/team/` – advinters-Logo, Teamfoto, freigestellt und schwarzweiß (`team-freigestellt.png`; Ausgangsbild `Team-Photo.jpeg`)

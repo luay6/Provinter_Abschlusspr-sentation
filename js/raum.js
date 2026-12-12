@@ -246,61 +246,96 @@
 
 	function zufall(saat) { const x = Math.sin(saat * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
 
+	// Zweiter Ton für vertiefte Flächen (Schreibfeld, Zeitraum): kaum dunkler, damit die Kacheln weiß bleiben.
+	const materialTief = new THREE.MeshPhysicalMaterial({
+		color: 0xe8ebf1, roughness: 0.82, metalness: 0, sheen: 0.25, sheenRoughness: 0.7, sheenColor: 0xffffff, envMapIntensity: 0.6
+	});
+
+	// Smart-Tag-Form wie in Provinter: links gerundet, rechts eine weiche Spitze.
+	function schildForm(b, h) {
+		const r = h / 2, s = h * 0.42, f = new THREE.Shape();
+		f.moveTo(-b / 2 + r, -h / 2);
+		f.lineTo(b / 2 - s - 3, -h / 2);
+		f.quadraticCurveTo(b / 2 - s + 2, -h / 2, b / 2 - 2, -3);
+		f.quadraticCurveTo(b / 2 + 1, 0, b / 2 - 2, 3);
+		f.quadraticCurveTo(b / 2 - s + 2, h / 2, b / 2 - s - 3, h / 2);
+		f.lineTo(-b / 2 + r, h / 2);
+		f.quadraticCurveTo(-b / 2, h / 2, -b / 2, 0);
+		f.quadraticCurveTo(-b / 2, -h / 2, -b / 2 + r, -h / 2);
+		return f;
+	}
+
 	// Erhabenes, weich gerundetes Detail auf der Vorderseite (Maße in Bühnenpixeln, Mitte x, y; y nach unten).
-	function knubbel(gruppe, b, h, x, y, hoehe) {
-		const r = Math.min(b, h) / 2;
-		const fase = Math.min(r * 0.8, hoehe * 0.8, 7);
-		const geo = new THREE.ExtrudeGeometry(rundRechteck(b, h, r), {
-			depth: Math.max(0.5, hoehe - fase), curveSegments: 14, bevelEnabled: true, bevelThickness: fase, bevelSize: fase, bevelOffset: -fase, bevelSegments: 5
+	// opt.r: Eckradius, opt.z: Sockel (liegt auf einer anderen Fläche), opt.mat: Material, opt.form: eigene Kontur.
+	function knubbel(gruppe, b, h, x, y, hoehe, opt) {
+		opt = opt || {};
+		const r = opt.r !== undefined ? opt.r : Math.min(b, h) / 2;
+		const fase = Math.min(Math.min(b, h) * 0.4, hoehe * 0.8, 6);
+		const geo = new THREE.ExtrudeGeometry(opt.form || rundRechteck(b, h, r), {
+			depth: Math.max(0.4, hoehe - fase), curveSegments: 18, bevelEnabled: true, bevelThickness: fase, bevelSize: fase, bevelOffset: -fase, bevelSegments: 6
 		});
 		geo.scale(1 / PX, 1 / PX, 1 / PX);
 		glatteNormalen(geo);
-		const m = new THREE.Mesh(geo, materialKachel);
-		m.position.set(x / PX, -y / PX, (VORNE - 2) / PX);
+		const m = new THREE.Mesh(geo, opt.mat || materialKachel);
+		m.position.set(x / PX, -y / PX, (VORNE - 2 + (opt.z || 0)) / PX);
 		m.castShadow = true;
 		m.receiveShadow = true;
 		gruppe.add(m);
 	}
 
+	// Kopf jedes Widgets wie in Provinter: Symbol, Titel, drei runde Aktionen (Anheften, Vergrößern, Schließen), Trennlinie.
+	function widgetKopf(gruppe, k, titelBreite) {
+		const l = -k.b / 2, o = -k.h / 2, y = o + 48;
+		knubbel(gruppe, 30, 30, l + 56, y, 7);
+		knubbel(gruppe, titelBreite, 16, l + 84 + titelBreite / 2, y, 5);
+		for (let n = 0; n < 3; n++) knubbel(gruppe, 26, 26, l + k.b - 52 - n * 36, y, 5);
+		knubbel(gruppe, k.b - 72, 3, 0, o + 84, 1.2, { r: 1.5 });
+	}
+
 	// Die Details bilden Widgets aus Provinter nach (nur was es gibt): Fehlerliste, Trend, Notizzettel, Kalender.
+	// Erkennbar an der Form, nicht an Einzelheiten.
 	function details(gruppe, k) {
 		const l = -k.b / 2, o = -k.h / 2;
 		if (k.art === 'liste') {
-			// Fehlerliste: Titel, je Zeile Vertrag, Meldung, Anzahl und Smart Tag
-			knubbel(gruppe, 150, 22, l + 56 + 75, o + 54, 7);
-			knubbel(gruppe, 70, 20, l + k.b - 56 - 35, o + 54, 5);
+			widgetKopf(gruppe, k, 120);
 			for (let z = 0; z < 4; z++) {
-				const y = o + 120 + z * 58;
-				knubbel(gruppe, 84, 14, l + 56 + 42, y, 6);
-				knubbel(gruppe, 150 - (z % 2) * 40, 14, l + 160 + (150 - (z % 2) * 40) / 2, y, 5);
-				knubbel(gruppe, 26, 26, l + 340, y, 9);
-				if (z !== 2) knubbel(gruppe, 96, 28, l + k.b - 56 - 48, y, 11);
+				const y = o + 124 + z * 56;
+				knubbel(gruppe, 72, 12, l + 56 + 36, y, 4);
+				knubbel(gruppe, 150 - (z % 2) * 44, 10, l + 150 + (150 - (z % 2) * 44) / 2, y, 3);
+				knubbel(gruppe, 24, 24, l + 352, y, 6);
+				if (z !== 2) knubbel(gruppe, 104, 28, l + k.b - 48 - 52, y, 8, { form: schildForm(104, 28) });
+				if (z < 3) knubbel(gruppe, k.b - 96, 2, 0, y + 28, 1, { r: 1 });
 			}
 		} else if (k.art === 'diagramm') {
-			// Trend: Balkenpaare (neue Fehler, neue GV), Grundlinie, Legende
-			knubbel(gruppe, 100, 20, l + 56 + 50, o + 50, 7);
+			widgetKopf(gruppe, k, 80);
 			[[0.5, 0.34], [0.72, 0.5], [0.58, 0.62], [0.9, 0.56], [0.66, 0.46], [0.8, 0.7]].forEach(([a, b], n) => {
-				const x = l + 70 + n * 54;
-				knubbel(gruppe, 14, 150 * a, x, o + 230 - 75 * a, 11);
-				knubbel(gruppe, 14, 150 * b, x + 20, o + 230 - 75 * b, 6);
+				const x = l + 72 + n * 54;
+				knubbel(gruppe, 12, 132 * a, x, o + 236 - 66 * a, 9, { r: 6 });
+				knubbel(gruppe, 12, 132 * b, x + 18, o + 236 - 66 * b, 5, { r: 6 });
 			});
-			knubbel(gruppe, 316, 6, l + 70 + 158 - 10, o + 238, 3);
-			knubbel(gruppe, 16, 16, l + 70 + 8, o + 262, 6);
-			knubbel(gruppe, 16, 16, l + 70 + 150, o + 262, 4);
+			knubbel(gruppe, k.b - 96, 3, 0, o + 240, 1.5, { r: 1.5 });
+			knubbel(gruppe, 12, 12, l + 66, o + 266, 6);
+			knubbel(gruppe, 60, 8, l + 108, o + 266, 3);
+			knubbel(gruppe, 12, 12, l + 168, o + 266, 4);
+			knubbel(gruppe, 50, 8, l + 205, o + 266, 3);
 		} else if (k.art === 'notiz') {
-			// Notizzettel: Titel, Schreibfläche mit Textzeilen, Zeichenzähler
-			knubbel(gruppe, 140, 22, l + 56 + 70, o + 50, 7);
-			knubbel(gruppe, k.b - 96, 128, 0, o + 150, 4);
-			[0.92, 0.7, 0.8].forEach((t, n) => knubbel(gruppe, (k.b - 150) * t, 12, l + 64 + (k.b - 150) * t / 2, o + 118 + n * 30, 8));
-			knubbel(gruppe, 90, 14, l + k.b - 48 - 45, o + k.h - 38, 5);
+			widgetKopf(gruppe, k, 110);
+			const fb = k.b - 80, fy = o + 168;
+			knubbel(gruppe, fb, 124, 0, fy, 2.5, { r: 18, mat: materialTief });
+			[0.86, 0.62, 0.44].forEach((t, n) => knubbel(gruppe, (fb - 48) * t, 9, l + 64 + (fb - 48) * t / 2, fy - 36 + n * 26, 3, { z: 2 }));
+			knubbel(gruppe, 3, 20, l + 64 + (fb - 48) * 0.44 + 10, fy + 16, 4, { z: 2, r: 1.5 });
+			knubbel(gruppe, 80, 8, l + k.b - 40 - 40, o + k.h - 34, 3);
 		} else if (k.art === 'kalender') {
-			// Kalender: Monat, Wochentage, Tage, markierter Zeitraum
-			knubbel(gruppe, 150, 22, l + 56 + 75, o + 46, 7);
-			for (let s = 0; s < 7; s++) knubbel(gruppe, 26, 8, l + 62 + s * 66, o + 84, 4);
+			widgetKopf(gruppe, k, 100);
+			const sx = (s) => l + 74 + s * 62, ry = (r) => o + 160 + r * 42;
+			for (let s = 0; s < 7; s++) knubbel(gruppe, 22, 8, sx(s), o + 120, 4);
+			// Markierter Zeitraum als durchgehendes Band unter den Tagen
+			knubbel(gruppe, sx(6) - sx(2) + 44, 34, (sx(2) + sx(6)) / 2, ry(1), 2.5, { r: 17, mat: materialTief });
+			knubbel(gruppe, sx(3) - sx(0) + 44, 34, (sx(0) + sx(3)) / 2, ry(2), 2.5, { r: 17, mat: materialTief });
 			for (let r = 0; r < 4; r++) {
 				for (let s = 0; s < 7; s++) {
-					const markiert = r === 1 && s >= 2 || r === 2 && s <= 3 && s >= 0;
-					knubbel(gruppe, 46, 34, l + 62 + s * 66, o + 128 + r * 52, markiert ? 14 : 5);
+					const rand = (r === 1 && (s === 2 || s === 6)) || (r === 2 && (s === 0 || s === 3));
+					knubbel(gruppe, rand ? 32 : 28, rand ? 32 : 22, sx(s), ry(r), rand ? 9 : 5, { z: (r === 1 && s >= 2) || (r === 2 && s <= 3) ? 2 : 0 });
 				}
 			}
 		}
@@ -328,10 +363,11 @@
 		const k = KACHELN[i];
 		const schritt = folienIndex - 6;
 		if (folienIndex === 0) {
-			const titel = [{ x: -880, y: -400 }, { x: 960, y: -230 }, { x: -860, y: 470 }, { x: 980, y: 540 }][i];
-			return { x: titel.x, y: titel.y, z: k.z + 3, rx: k.rx * 1.3, ry: k.ry * 1.4, rz: k.rz };
+			// ganz im Bild, etwas kleiner: links Fehlerliste und Notizzettel, rechts Trend und Kalender (Datum und Logo bleiben frei)
+			const titel = [{ x: -720, y: -360 }, { x: 760, y: -250 }, { x: -720, y: 390 }, { x: 770, y: 160 }][i];
+			return { x: titel.x, y: titel.y, z: k.z + 3, rx: k.rx * 1.1, ry: k.ry * 1.2, rz: k.rz * 0.7, s: 0.74 };
 		}
-		return { x: k.x - schritt * SCHWENK_X * (1 + k.z / 20), y: k.y + Math.sin(folienIndex * 0.9 + i) * SCHWENK_Y, z: k.z, rx: k.rx, ry: k.ry, rz: k.rz };
+		return { x: k.x - schritt * SCHWENK_X * (1 + k.z / 20), y: k.y + Math.sin(folienIndex * 0.9 + i) * SCHWENK_Y, z: k.z, rx: k.rx, ry: k.ry, rz: k.rz, s: 1 };
 	}
 
 	const KULISSE_DECKKRAFT = { voll: 1, leise: 0.4, aus: 0 };
@@ -571,16 +607,16 @@
 				const sw = atmen;
 				const ph = kachel.phase;
 				kachel.mesh.position.set(
-					(l.x + Math.sin(t * ZWEI_PI / 11 + ph * 2) * 14 * sw) / PX,
-					-(l.y + Math.sin(t * ZWEI_PI / 6.5 + ph) * 22 * sw) / PX,
-					l.z + Math.sin(t * ZWEI_PI / 9 + ph * 3) * 1.2 * sw
+					(l.x + Math.sin(t * ZWEI_PI / 11 + ph * 2) * 4 * sw) / PX,
+					-(l.y + Math.sin(t * ZWEI_PI / 7.5 + ph) * 8 * sw) / PX,
+					l.z + Math.sin(t * ZWEI_PI / 9 + ph * 3) * 0.3 * sw
 				);
 				kachel.mesh.rotation.set(
-					l.rx + Math.sin(t * ZWEI_PI / 8 + ph) * 0.07 * sw,
-					l.ry + Math.sin(t * ZWEI_PI / 10 + ph * 2) * 0.09 * sw,
-					l.rz + Math.sin(t * ZWEI_PI / 12 + ph * 3) * 0.035 * sw
+					l.rx + Math.sin(t * ZWEI_PI / 9 + ph) * 0.018 * sw,
+					l.ry + Math.sin(t * ZWEI_PI / 11 + ph * 2) * 0.024 * sw,
+					l.rz + Math.sin(t * ZWEI_PI / 13 + ph * 3) * 0.008 * sw
 				);
-				kachel.mesh.scale.setScalar(1 + Math.sin(t * ZWEI_PI / 5.5 + ph) * 0.018 * sw);
+				kachel.mesh.scale.setScalar(l.s * (1 + Math.sin(t * ZWEI_PI / 5.5 + ph) * 0.004 * sw));
 			});
 			rendererKulisse.render(szeneKulisse, kameraKulisse);
 			if (atmen > 0.001) laeuft = true;
