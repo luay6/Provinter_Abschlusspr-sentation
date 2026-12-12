@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tab-Icon: Zeichen aus 26-11-16_Provinter_Logo_Aurora-White_SEP_advinters_V01.svg auf Cosmic Dark,
+     damit es auf hellen wie dunklen Browser-Tabs erkennbar bleibt. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#001b41"/>
+  <path fill="#dedc00" transform="translate(13.4 8) scale(0.4138) translate(-30 -30)" d="M65.86,100h-25.86c-5.52,0-10,4.48-10,10v25.86c0,8.91,10.77,13.37,17.07,7.07l25.86-25.86C79.23,110.77,74.77,100,65.86,100ZM110,30H40c-5.52,0-10,4.48-10,10v40c0,5.52,4.48,10,10,10h70c5.52,0,10-4.48,10-10v-40C120,34.48,115.52,30,110,30Z"/>
+</svg>
