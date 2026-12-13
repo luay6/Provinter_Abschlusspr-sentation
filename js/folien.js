@@ -147,7 +147,7 @@
 		}
 
 		// Sechs Meldungen, zusammen 250 Zeilen (Testdaten), absteigend.
-		const GRUPPEN = [['Meldung A', 78], ['Meldung B', 61], ['Meldung C', 49], ['Meldung D', 32], ['Meldung E', 20], ['Meldung F', 10]];
+		const GRUPPEN = [['Muster A', 78], ['Muster B', 61], ['Muster C', 49], ['Muster D', 32], ['Muster E', 20], ['Muster F', 10]];
 		const RASTER_G = 84;
 
 		let zeiger = 0;
