@@ -41,6 +41,7 @@ ein Neuladen bleibt also an derselben Stelle.
 - `css/praesentation.css` – Gestaltung
 - `js/deck.js` – Steuerung, Aufbauschritte, Skalierung der 16:9-Bühne
 - `js/folien.js` – erzeugt Beispielinhalte (alte Fehlerliste, alte Fenster, Pakete, Gruppen je Fehlermeldung, Feature-Clips der Folie „Wir haben noch mehr“)
+- `js/uebersicht.js` – Klick auf die Seitenzahl öffnet alle Folien als Vorschaubilder; Bild springt zur Folie, „6.1“ zum Aufbauschritt, Esc schließt
 - `js/monitor.js` – Dankfolie: spielt `assets/video/provinter-tour.mp4` in einem schwebenden Fenster in Schleife
 - `js/raum.js` – 3D-Ebenen: ruhige, unscharfe Kacheln am Rand und das weiche, matte P mit Schatten, das ab der Wende erscheint (Three.js r159, lokal unter `js/vendor/`)
   Das P steht nur auf den Aussagefolien (Wende, Alleinstellung, Dank) und bewegt sich nicht; auf der Titelfolie atmen die Kacheln.

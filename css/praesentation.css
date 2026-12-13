@@ -158,7 +158,10 @@ body.schwarz #schwarz { opacity: 1; pointer-events: auto; }
 	color: var(--cosmic-65);
 	transition: color 1.1s var(--hin-her), opacity .4s var(--hin-her);
 }
-body.titelfolie #seitenzahl { opacity: 0; }
+body.titelfolie #seitenzahl { opacity: 0; pointer-events: none; }
+#seitenzahl { padding: 12px 16px; margin: -12px -16px; border-radius: 14px; cursor: pointer; transition: color 1.1s var(--hin-her), opacity .4s var(--hin-her), background-color .25s var(--hin-her); }
+#seitenzahl:hover { background: rgba(0, 27, 65, .07); }
+body[data-thema="dunkel"] #seitenzahl:hover { background: rgba(255, 255, 255, .12); }
 #seitenzahl i { margin: 0 .5em; font-style: normal; font-weight: 400; color: var(--cosmic-30); }
 body[data-thema="dunkel"] #seitenzahl { color: rgba(255, 255, 255, .72); }
 body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
@@ -1242,7 +1245,7 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .tn-text span { display: block; margin-top: 4px; font-size: 22px; font-weight: 500; color: var(--cosmic-65); }
 .tn-linie { position: absolute; display: block; height: 2px; background: var(--cosmic); }
 .tn--oben .tn-linie { width: 2px; }
-.tn-punkt { position: absolute; display: block; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--aurora); box-shadow: 0 0 0 3px var(--cosmic); }
+.tn-punkt { position: absolute; display: block; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: rgba(222, 220, 0, .5); box-shadow: 0 0 0 3px rgba(0, 27, 65, .5); }
 .tn-punkt { transform: scale(0); transition: transform .3s var(--aus); }
 .tn-linie { transform: scale(0); transition: transform .35s var(--aus); }
 .tn-text b, .tn-text span { opacity: 0; transform: translate(var(--weg, 0), var(--weg-y, 0)); transition: opacity .35s var(--aus), transform .45s var(--aus); }
@@ -1526,6 +1529,39 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 	100% { left: 854px; top: 98px; opacity: 0; }
 }
 .folie--ort[data-stand="2"].aktiv .ort-zeiger { animation: ort-greifen 3.4s linear .1s forwards; }
+
+/* 9.9 Übersicht: Vorschaubilder aller Folien, Schritte zum Anspringen (js/uebersicht.js) */
+#uebersicht {
+	position: absolute;
+	inset: 0;
+	z-index: 30;
+	padding: 28px 84px 0;
+	background: var(--grund-dunkel);
+	color: #fff;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity .35s var(--hin-her), visibility 0s linear .35s;
+}
+#uebersicht.offen { opacity: 1; visibility: visible; transition: opacity .35s var(--hin-her), visibility 0s; }
+.ue-kopf { display: flex; align-items: baseline; justify-content: space-between; height: 40px; margin-bottom: 14px; }
+.ue-kopf h2 { font-size: 30px; font-weight: 600; letter-spacing: -.01em; }
+.ue-kopf p { font-size: 19px; color: rgba(255, 255, 255, .7); }
+.ue-raster { display: grid; grid-template-columns: repeat(5, 296px); justify-content: space-between; gap: 14px 0; }
+.ue-zelle { display: grid; grid-template-rows: auto 24px 28px; row-gap: 4px; }
+.ue-bild { display: block; padding: 0; border: 0; border-radius: 12px; background: none; cursor: pointer; outline: 3px solid transparent; outline-offset: 3px; transition: outline-color .2s var(--hin-her), transform .3s var(--aus); }
+.ue-bild:hover, .ue-bild:focus-visible { outline-color: rgba(255, 255, 255, .55); transform: translateY(-2px); }
+.ue-zelle.hier .ue-bild { outline-color: var(--aurora); }
+.ue-mini { position: relative; width: 296px; height: 166.5px; border-radius: 10px; background: var(--grund-hell); color: var(--cosmic); overflow: hidden; contain: strict; pointer-events: none; }
+.ue-mini[data-thema="dunkel"] { background: var(--grund-dunkel); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+.ue-flaeche { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.ue-fuss { display: flex; align-items: baseline; gap: 10px; min-width: 0; font-size: 17px; line-height: 24px; color: rgba(255, 255, 255, .82); }
+.ue-fuss b { flex: none; font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; color: #fff; }
+.ue-fuss span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ue-zelle.hier .ue-fuss b { color: var(--aurora); }
+.ue-schritte { display: flex; gap: 4px; }
+.ue-schritt { height: 28px; padding: 0 10px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .13); color: #fff; font: 600 15px/28px "Barlow", sans-serif; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color .2s var(--hin-her), color .2s var(--hin-her); }
+.ue-schritt:hover, .ue-schritt:focus-visible { background: #fff; color: var(--cosmic); outline: 0; }
+.ue-schritt.hier { background: var(--aurora); color: var(--cosmic); }
 
 /* ---------- 10 Reduzierte Bewegung, Prüfbilder ---------- */
 
