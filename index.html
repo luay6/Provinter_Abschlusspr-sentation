@@ -44,6 +44,7 @@
 	<symbol id="i-zeiger-kreuz" viewBox="0 0 24 24" fill="#001b41" stroke="#001b41" stroke-width="1.6" stroke-linejoin="round"><path d="M6.6 9.4L3.4 12L6.6 14.6Z"/><path d="M6.6 9.4L3.4 12L6.6 14.6Z" transform="rotate(90 12 12)"/><path d="M6.6 9.4L3.4 12L6.6 14.6Z" transform="rotate(180 12 12)"/><path d="M6.6 9.4L3.4 12L6.6 14.6Z" transform="rotate(270 12 12)"/><circle cx="12" cy="12" r="1.6" stroke="none"/></symbol>
 	<symbol id="i-zeiger-fuge" viewBox="0 0 24 24" fill="#001b41" stroke="#001b41" stroke-linejoin="round"><path d="M12 5.5V18.5" fill="none" stroke-width="2.2" stroke-linecap="round"/><path d="M7 8.8L3.2 12L7 15.2Z" stroke-width="1.6"/><path d="M17 8.8L20.8 12L17 15.2Z" stroke-width="1.6"/></symbol>
 	<symbol id="i-ki" viewBox="0 0 24 24"><path d="M12 6V2H8"/><path d="M15 11v2"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M20 16a2 2 0 0 1-2 2H8.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 4 20.286V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/><path d="M9 11v2"/></symbol>
+	<symbol id="i-smiley" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 14.2q4 3.6 8 0"/><circle cx="9" cy="9.8" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="9.8" r=".9" fill="currentColor" stroke="none"/></symbol>
 	<symbol id="i-funke" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
 	<symbol id="ww-spitze" viewBox="0 0 12 28"><path d="M0 .5H2.2C4 .5 5.6 1.4 6.5 3L11 11.6c.6 1.5.6 3.3 0 4.8L6.5 25C5.6 26.6 4 27.5 2.2 27.5H0"/></symbol>
 </svg>
@@ -576,7 +577,7 @@
 				</div>
 				<i class="grenze-linie"></i>
 				<div class="grenze-bahn grenze-bahn--mensch">
-					<p class="grenze-titel"><svg class="ic"><use href="#i-haken"/></svg>Mensch</p>
+					<p class="grenze-titel"><svg class="ic"><use href="#i-smiley"/></svg>Mensch</p>
 					<p class="grenze-satz">„Der Mensch entscheidet.“</p>
 					<ul class="grenze-chips">
 						<li style="--k: 0">Feld ändern</li>
@@ -584,7 +585,9 @@
 						<li style="--k: 2">Weg freigeben</li>
 					</ul>
 				</div>
-				<p class="grenze-versuch"><span>Selbst abschließen</span></p>
+				<!-- Die KI will selbst handeln, läuft gegen die Linie und schüttelt sich. Der Mensch schaut kurz hinüber. -->
+				<p class="grenze-versuch" aria-label="Die KI versucht, selbst zu handeln, und wird an der Linie gestoppt"><span><svg class="ic" viewBox="0 0 24 24"><use href="#i-ki"/></svg></span></p>
+				<svg class="grenze-mensch" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 14.2q4 3.6 8 0"/><g class="grenze-augen"><circle cx="9" cy="9.8" r=".95"/><circle cx="15" cy="9.8" r=".95"/></g></svg>
 				<p class="grenze-text" data-schritt="1">Diese Linie überschreitet die KI in Provinter nicht.</p>
 			</div>
 			<p class="fussnote">Grundsätze, die die INTER vorgestellt hat: „Die Maschine bereitet vor. Der Mensch entscheidet.“ · „Kein Vorschlag ohne Fundstelle.“</p>
