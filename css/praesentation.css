@@ -1629,19 +1629,21 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .ow-fall .ic { width: 15px; height: 15px; }
 .ow-fall--aktiv { background: #fff; color: var(--cosmic); font-weight: 600; }
 .ow-fall-stift { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: var(--aurora); }
-.ow-inhalt { display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 14px 22px 0; overflow: hidden; }
-.ow-aktionen { flex: none; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
-.ow-knopf { display: inline-flex; align-items: center; height: 38px; padding: 0 18px; border-radius: 999px; background: var(--flaeche-gedaempft); font-size: 16px; font-weight: 500; white-space: nowrap; }
+.ow-inhalt { display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 14px 18px 0; overflow: hidden; }
+.ow-knopf { flex: none; display: inline-flex; align-items: center; height: 40px; padding: 0 15px; border-radius: 999px; background: var(--flaeche-gedaempft); font-size: 16px; font-weight: 500; white-space: nowrap; }
 .ow-knopf--primaer { background: var(--cosmic); color: #fff; }
-.ow-knopf--rechts { margin-left: auto; }
-.ow-knopf--klein { height: 32px; padding: 0 14px; margin-left: auto; background: #fff; font-size: 15px; }
-.ow-symbolknopf { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--flaeche-gedaempft); }
-.ow-symbolknopf .ic { width: 18px; height: 18px; }
-.ow-banner { flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 12px; border-left: 5px solid var(--aurora); border-radius: 14px; background: var(--aurora-flaeche); font-size: 15px; }
+/* Unten in der Kachel: Knöpfe, Schalter „Lernt mit“, Meldung als gelbe Kapsel */
+.ow-fuss { flex: none; display: flex; align-items: center; gap: 6px; margin-top: auto; padding: 14px 0 22px; }
+.ow-schalter { flex: none; display: flex; align-items: center; gap: 5px; height: 40px; padding: 3px 10px 3px 3px; border-radius: 999px; background: var(--flaeche-gedaempft); }
+.ow-schalter i { display: grid; place-items: center; }
+.ow-schalter i:first-child { width: 34px; height: 34px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 27, 65, .2); }
+.ow-schalter i:first-child::after { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--erfolg); }
+.ow-schalter i:last-child { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--cosmic-50); }
+.ow-banner { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px 0 4px; border: 1px solid var(--aurora); border-radius: 999px; background: var(--aurora-flaeche); font-size: 15px; }
 .ow-banner-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ow-banner-text b { font-weight: 600; }
-.ow-marke { flex: none; padding: 0 12px; border-radius: 999px; background: var(--cosmic); color: #fff; font-size: 13px; font-weight: 600; line-height: 26px; }
-.ow-reiter { flex: none; display: flex; align-items: flex-end; margin: 14px 0 0; padding: 8px 6px 0; border-radius: 14px 14px 0 0; background: var(--flaeche-gedaempft); overflow: hidden; }
+.ow-marke { flex: none; padding: 0 12px; border-radius: 999px; background: var(--cosmic); color: #fff; font-size: 14px; font-weight: 600; line-height: 30px; }
+.ow-reiter { flex: none; display: flex; align-items: flex-end; margin: 0; padding: 8px 6px 0; border-radius: 14px 14px 0 0; background: var(--flaeche-gedaempft); overflow: hidden; }
 .ow-reiter span { margin-bottom: 4px; padding: 8px 9px; border-radius: 12px; font-size: 15px; color: var(--cosmic-65); white-space: nowrap; }
 .ow-reiter .aktiv { margin-bottom: 0; padding-bottom: 12px; border-radius: 12px 12px 0 0; background: #fff; color: var(--cosmic); font-weight: 600; }
 .ow-reiter i { display: inline-block; min-width: 20px; margin-left: 6px; padding: 0 5px; border-radius: 999px; background: var(--aurora); font-size: 12px; font-style: normal; font-weight: 600; line-height: 20px; text-align: center; }
