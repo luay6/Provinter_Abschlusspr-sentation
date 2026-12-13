@@ -96,6 +96,14 @@ body.maus-ruht, body.maus-ruht * { cursor: none !important; }
 #kulisse { z-index: 0; filter: blur(11px); opacity: 0; transition: filter 1.2s var(--hin-her); }
 body.titelfolie #kulisse { filter: blur(1.5px); } /* leicht unscharf: Kulisse, nicht Vordergrund */
 #p-zeichen { z-index: 3; opacity: 0; } /* über den Folien: das P zeigt auf Inhalte und darf über Fensterkanten liegen */
+/* Andere Seitenverhältnisse (16:10-Beamer, 4:3): Die Bühne bleibt 16:9 und mittig, die Ränder in Grundfarbe.
+   Die Kulisse läuft dort weich aus, statt an der Bühnenkante hart abzubrechen. */
+@media (max-aspect-ratio: 1900/1080) {
+	#kulisse { -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); }
+}
+@media (min-aspect-ratio: 1940/1080) {
+	#kulisse { -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+}
 #folien { position: absolute; inset: 0; z-index: 2; }
 
 .folie {
@@ -1142,14 +1150,14 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .aussagen b { display: block; font-size: 44px; line-height: 1.15; font-weight: 600; letter-spacing: -.015em; }
 .aussagen span { display: block; margin-top: 6px; font-size: 26px; color: var(--cosmic-65); }
 
-.anschluss { position: absolute; left: 1240px; top: 300px; width: 480px; display: flex; flex-direction: column; align-items: center; }
-.anschluss-block { display: flex; align-items: center; justify-content: center; gap: 14px; width: 320px; height: 96px; border-radius: 22px; background: #fff; box-shadow: var(--schatten-kachel); font-size: 24px; font-weight: 600; }
-.anschluss-block img { width: 34px; height: auto; }
-.anschluss-linie { display: block; width: 4px; height: 44px; border-radius: 2px; background: var(--cosmic-30); }
-.anschluss-stecker { padding: 10px 24px; border-radius: 999px; background: var(--cosmic); color: #fff; font-size: 18px; font-weight: 600; }
-.anschluss-schacht { position: relative; width: 320px; height: 96px; }
+.anschluss { position: absolute; left: 1160px; top: 260px; width: 620px; display: flex; flex-direction: column; align-items: center; }
+.anschluss-block { display: flex; align-items: center; justify-content: center; gap: 18px; width: 440px; height: 132px; border-radius: 28px; background: #fff; box-shadow: var(--schatten-kachel); font-size: 34px; font-weight: 600; }
+.anschluss-block img { width: 48px; height: auto; }
+.anschluss-linie { display: block; width: 5px; height: 64px; border-radius: 2px; background: var(--cosmic-30); }
+.anschluss-stecker { padding: 14px 32px; border-radius: 999px; background: var(--cosmic); color: #fff; font-size: 25px; font-weight: 600; }
+.anschluss-schacht { position: relative; width: 440px; height: 132px; }
 .anschluss-linie { position: relative; overflow: visible; }
-.anschluss-linie::after { content: ""; position: absolute; left: 50%; top: 0; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--aurora); box-shadow: 0 0 10px var(--aurora); opacity: 0; }
+.anschluss-linie::after { content: ""; position: absolute; left: 50%; top: 0; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--aurora); box-shadow: 0 0 10px var(--aurora); opacity: 0; }
 .anschluss-block--host { position: absolute; inset: 0; color: var(--cosmic-65); }
 .anschluss-block--morgen { opacity: 0; box-shadow: var(--schatten-kachel), inset 0 0 0 3px var(--aurora); color: var(--cosmic); }
 /* Austausch: Host heute zieht ab (aus dem Anschluss, zur Seite), Host morgen kommt von der anderen Seite und steckt ein.
@@ -1163,7 +1171,7 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 @keyframes host-kommt { 0% { transform: translate(-300px, 28px); opacity: 0; } 65% { transform: translate(0, 28px); opacity: 1; } 100% { transform: none; opacity: 1; } }
 @keyframes stecker-an { 0% { box-shadow: 0 0 0 0 var(--aurora); } 40% { box-shadow: 0 0 0 8px var(--aurora); } 100% { box-shadow: 0 0 0 3px var(--aurora); } }
 @keyframes signal { 0% { top: -6px; opacity: 0; } 20%, 80% { opacity: 1; } 100% { top: calc(100% - 6px); opacity: 0; } }
-.anschluss-text { position: absolute; left: 1240px; top: 700px; width: 480px; text-align: center; font-size: 26px; font-weight: 600; }
+.anschluss-text { position: absolute; left: 1160px; top: 760px; width: 620px; text-align: center; font-size: 36px; font-weight: 600; letter-spacing: -.01em; }
 .ausblick { position: absolute; left: var(--rand); bottom: 96px; font-size: 24px; color: var(--cosmic-65); }
 .ausblick b { margin-right: 18px; color: var(--cosmic); font-weight: 600; }
 
@@ -1200,16 +1208,23 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .grenze-versuch { position: absolute; left: 0; top: 440px; }
 .grenze-versuch span { display: inline-flex; align-items: center; height: 64px; padding: 0 24px; border-radius: 18px; border: 2px dashed var(--cosmic-30); font-size: 24px; font-weight: 500; color: var(--cosmic-65); opacity: 0; background: linear-gradient(var(--fehler), var(--fehler)) no-repeat 24px 50% / 0 3px; }
 .folie--ki.aktiv[data-stand="1"] .grenze-versuch span { animation: versuch 2.6s var(--hin-her) .2s both; }
+/* Läuft gegen die Linie und schüttelt sich dort wie ein abgewiesenes Eingabefeld, dann wird es durchgestrichen. */
 @keyframes versuch {
 	0% { opacity: 0; transform: none; }
-	15% { opacity: 1; transform: none; }
-	45% { transform: translateX(190px); }
-	52% { transform: translateX(150px); }
-	62% { transform: translateX(160px); background-size: 0 3px; }
-	80% { background-size: calc(100% - 48px) 3px; opacity: 1; }
-	100% { transform: translateX(160px); background-size: calc(100% - 48px) 3px; opacity: .45; }
+	15% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.55, 0, .9, .5); }
+	44% { transform: translateX(190px); border-color: var(--cosmic-30); color: var(--cosmic-65); animation-timing-function: ease-in-out; }
+	46% { transform: translateX(166px); border-color: var(--fehler); color: var(--fehler); }
+	49% { transform: translateX(184px); }
+	52% { transform: translateX(160px); }
+	55% { transform: translateX(178px); }
+	58% { transform: translateX(164px); }
+	61% { transform: translateX(174px); }
+	64% { transform: translateX(166px); background-size: 0 3px; border-color: var(--fehler); color: var(--fehler); }
+	68% { transform: translateX(168px); }
+	82% { background-size: calc(100% - 48px) 3px; opacity: 1; border-color: var(--cosmic-30); color: var(--cosmic-65); }
+	100% { transform: translateX(168px); background-size: calc(100% - 48px) 3px; opacity: .45; border-color: var(--cosmic-30); color: var(--cosmic-65); }
 }
-.folie--ki.aktiv[data-stand="1"] .grenze-linie { animation: linie-hält .9s var(--aus) 1.25s both; }
+.folie--ki.aktiv[data-stand="1"] .grenze-linie { animation: linie-hält .9s var(--aus) 1.32s both; }
 @keyframes linie-hält { 0% { box-shadow: 0 0 0 0 rgba(222, 220, 0, .7); } 40% { box-shadow: 0 0 0 10px rgba(222, 220, 0, .35); } 100% { box-shadow: 0 0 0 0 rgba(222, 220, 0, 0); } }
 .grenze-text { position: absolute; left: 0; top: 580px; width: 880px; font-size: 28px; font-weight: 600; }
 
