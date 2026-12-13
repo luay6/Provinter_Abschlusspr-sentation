@@ -31,8 +31,8 @@ ein Neuladen bleibt also an derselben Stelle.
 
 ## Folien
 
-1 Titel · 2 Fehlerliste heute · 3 Fenster · 4 Wissen in Köpfen · 5 Wende · 6 Überblick · 7 Ein Klick ·
-8 Lernschleife · 9 Live · 10 Arbeitsplatz nach Maß · 11 KI-Assistent · 12 Passt in Ihre IT · 13 USP ·
+1 Titel · 2 Fehlerliste heute · 3 Fenster · 4 Wissen in Köpfen · 5 Wende · 6 Überblick · 7 Alles an einem Ort ·
+8 Live · 9 Lernschleife · 10 Arbeitsplatz nach Maß · 11 KI-Assistent · 12 Passt in Ihre IT · 13 USP ·
 14 Team advinters · 15 Wir haben noch mehr · 16 Dank
 
 ## Aufbau
