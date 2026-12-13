@@ -445,35 +445,37 @@
 			return [Math.sqrt(best), bogen];
 		}
 
-		const R = 0.0045, D = 0.2, HOCH = 0.11;
+		const R = 0.0045, HOCH = 0.12;
 		const nx = Math.ceil((breite + 0.04) / R), ny = Math.ceil(1.04 / R);
 		const x0 = -breite / 2 - 0.02, y0 = -0.52;
-		const pos = [], idx = [], drin = new Int8Array((nx + 1) * (ny + 1)), hoehen = new Float32Array((nx + 1) * (ny + 1));
+		const pos = [], idx = [], drin = new Int8Array((nx + 1) * (ny + 1)), hoehen = new Float32Array((nx + 1) * (ny + 1)), falte = new Float32Array((nx + 1) * (ny + 1));
 		for (let j = 0; j <= ny; j++) {
 			for (let i = 0; i <= nx; i++) {
 				const x = x0 + i * R, y = y0 + j * R, k = j * (nx + 1) + i;
 				if (!innen(x, y)) continue;
 				drin[k] = 1;
 				const [d, bogen] = abstand(x, y);
-				const t = Math.min(1, d / D);
-				let h = HOCH * Math.sqrt(1 - (1 - t) * (1 - t));           // kissenförmig: flache Mitte, weicher Abfall
-				h *= 1 - 0.05 * Math.pow(1 - t, 4) * (0.5 + 0.5 * Math.cos(bogen * 2 * Math.PI / 0.055)); // feine Falten nur direkt an der Naht
-				hoehen[k] = h;
+				// Falten nur in einem schmalen Streifen an der Naht (nach dem Druckausgleich aufgeprägt)
+				const t = Math.min(1, d / 0.05);
+				falte[k] = 1 - 0.06 * Math.pow(1 - t, 3) * (0.5 + 0.5 * Math.cos(bogen * 2 * Math.PI / 0.055));
 			}
 		}
-		// Glätten: nimmt die Grate der Abstandsfunktion (Mittelachsen) heraus, die Hülle wirkt prall statt kissenartig.
+		// Wie ein echter Ballon: Die Hülle ist eine Membran, die der Innendruck nach außen drückt (Δu = −1, u = 0 an der Naht).
+		// Gelöst mit Überrelaxation: ergibt eine glatte Kuppel ohne Kanten, Ecken runden sich von selbst.
 		{
-			const w = nx + 1, tmp = new Float32Array(hoehen.length);
-			for (let n = 0; n < 45; n++) {
-				for (let k = 0; k < hoehen.length; k++) {
-					if (!drin[k]) { tmp[k] = 0; continue; }
-					const l = (k % w) ? hoehen[k - 1] * drin[k - 1] : 0, r = ((k + 1) % w) ? hoehen[k + 1] * drin[k + 1] : 0;
-					const o = k >= w ? hoehen[k - w] * drin[k - w] : 0, u = k + w < hoehen.length ? hoehen[k + w] * drin[k + w] : 0;
-					tmp[k] = (hoehen[k] * 2 + l + r + o + u) / 6;
+			const w = nx + 1, n = hoehen.length, omega = 1.92;
+			const nachbar = (k) => (drin[k] ? hoehen[k] : 0);
+			for (let it = 0; it < 900; it++) {
+				for (let k = 0; k < n; k++) {
+					if (!drin[k]) continue;
+					const neu = (nachbar(k - 1) + nachbar(k + 1) + nachbar(k - w) + nachbar(k + w) + R * R) / 4;
+					hoehen[k] += omega * (neu - hoehen[k]);
 				}
-				hoehen.set(tmp);
 			}
-			for (let k = 0; k < hoehen.length; k++) if (drin[k]) hoehen[k] += 0.004;
+			let max = 0;
+			for (let k = 0; k < n; k++) if (hoehen[k] > max) max = hoehen[k];
+			// Wurzelprofil: steiler an der Naht, voller in der Fläche, wie eine pralle Folie
+			for (let k = 0; k < n; k++) if (drin[k]) hoehen[k] = HOCH * Math.pow(hoehen[k] / max, 0.5) * falte[k] + 0.003;
 		}
 		// Vorder- und Rückseite aus denselben Rasterpunkten
 		const nummer = new Int32Array((nx + 1) * (ny + 1)).fill(-1);
@@ -561,14 +563,14 @@
 	// Ruhelagen in Bühnenpixeln (Mitte x, y vom Bühnenmittelpunkt, h = Höhe des P). schatten: Deckkraft des Bodenschattens.
 	// „anker“: Mitte und Höhe kommen von einem Element der aktiven Folie.
 	const LAGEN = {
-		wende: { x: 560, y: -10, z: 0, h: 380, rx: 0.2, ry: -0.55, rz: 0.1, blur: 0, alpha: 1, schweben: 0, schwenk: 0, schatten: 1 },
-		usp: { x: 660, y: -40, z: 0, h: 330, rx: 0.16, ry: -0.6, rz: 0.12, blur: 0, alpha: 1, schweben: 0, schwenk: 0, schatten: 0 },
-		rechts: { x: 640, y: 60, z: 0, h: 280, rx: 0.18, ry: -0.6, rz: 0.16, blur: 0, alpha: 1, schweben: 0, schwenk: 0, schatten: 0.9 },
+		wende: { x: 560, y: -10, z: 0, h: 380, rx: 0.2, ry: -0.55, rz: 0.1, blur: 0, alpha: 1, schweben: 1, schwenk: 0, schatten: 1 },
+		usp: { x: 660, y: -40, z: 0, h: 330, rx: 0.16, ry: -0.6, rz: 0.12, blur: 0, alpha: 1, schweben: 1, schwenk: 0, schatten: 0 },
+		rechts: { x: 640, y: 60, z: 0, h: 280, rx: 0.18, ry: -0.6, rz: 0.16, blur: 0, alpha: 1, schweben: 1, schwenk: 0, schatten: 0.9 },
 		'ecke-or': { x: 880, y: -320, z: 0, h: 110, rx: 0.26, ry: -0.6, rz: 0.3, blur: 1.5, alpha: 1, schweben: 0, schwenk: 0, schatten: 0 },
 		'ecke-ul': { x: -870, y: 300, z: 0, h: 120, rx: 0.22, ry: -0.42, rz: -0.18, blur: 1.5, alpha: 1, schweben: 0, schwenk: 0, schatten: 0 },
 		'ecke-ur': { x: 860, y: 330, z: 0, h: 120, rx: -0.16, ry: -0.55, rz: 0.26, blur: 1.5, alpha: 1, schweben: 0, schwenk: 0, schatten: 0 },
-		mitte: { x: 0, y: -110, z: 0, h: 380, rx: 0.14, ry: -0.4, rz: 0.04, blur: 0, alpha: 1, schweben: 0, schwenk: 0, schatten: 0 },
-		schluss: { x: 560, y: -40, z: 0, h: 340, rx: 0.16, ry: -0.5, rz: 0.08, blur: 0, alpha: 1, schweben: 0, schwenk: 0, schatten: 0 },
+		mitte: { x: 0, y: -110, z: 0, h: 380, rx: 0.14, ry: -0.4, rz: 0.04, blur: 0, alpha: 1, schweben: 1, schwenk: 0, schatten: 0 },
+		schluss: { x: 560, y: -40, z: 0, h: 340, rx: 0.16, ry: -0.5, rz: 0.08, blur: 0, alpha: 1, schweben: 1, schwenk: 0, schatten: 0 },
 		weg: { x: 300, y: -120, z: -60, h: 300, rx: 0.5, ry: -0.9, rz: 0.3, blur: 10, alpha: 0, schweben: 0, schwenk: 0, schatten: 0 }
 	};
 	const SCHLUESSEL = ['x', 'y', 'z', 'h', 'rx', 'ry', 'rz', 'blur', 'alpha', 'schweben', 'schwenk', 'schatten'];
@@ -712,7 +714,8 @@
 		const a = p.aktuell;
 		const s = still ? 0 : a.schweben;
 		const w = still ? 0 : a.schwenk;
-		const y = a.y + Math.sin(t * ZWEI_PI / 7.5) * 10 * s;
+		// Ballon: steigt und sinkt sanft, mit leichtem Nachschwingen (zwei überlagerte Takte)
+		const y = a.y + (Math.sin(t * ZWEI_PI / 8.5) * 12 + Math.sin(t * ZWEI_PI / 3.7 + 1.1) * 2.5) * s;
 		traeger.scale.setScalar(a.h / PX);
 		{
 			const g = a.h / 380; // Abstand des Nahlichts wächst mit der Größe des P
@@ -721,12 +724,12 @@
 		}
 		traeger.position.set(a.x / PX, -y / PX, a.z);
 		traeger.rotation.set(
-			a.rx + Math.sin(t * ZWEI_PI / 11) * 0.03 * s + maus.y * 0.12,
-			a.ry + Math.sin(t * ZWEI_PI / 13) * 0.05 * s + Math.sin(t * ZWEI_PI / 16) * 0.42 * w + maus.x * 0.18,
-			a.rz + Math.sin(t * ZWEI_PI / 9) * 0.02 * s
+			a.rx + (Math.sin(t * ZWEI_PI / 10.5 + 0.6) * 0.05 + Math.sin(t * ZWEI_PI / 4.3) * 0.008) * s + maus.y * 0.12,
+			a.ry + (Math.sin(t * ZWEI_PI / 13.5 + 2.0) * 0.09) * s + Math.sin(t * ZWEI_PI / 16) * 0.42 * w + maus.x * 0.18,
+			a.rz + (Math.sin(t * ZWEI_PI / 7.7 + 0.3) * 0.045 + Math.sin(t * ZWEI_PI / 3.1) * 0.006) * s
 		);
 		// Schatten: unter dem P, wird beim Hochschweben kleiner und heller.
-		const hub = Math.sin(t * ZWEI_PI / 7.5) * s;
+		const hub = Math.sin(t * ZWEI_PI / 8.5) * s;
 		schatten.position.set(a.x / PX, -(a.y + a.h * 0.66) / PX, a.z - 0.5);
 		schatten.scale.set(a.h * (0.95 - hub * 0.06) / PX, a.h * 0.2 / PX, 1);
 		schatten.material.opacity = Math.max(0, a.schatten * a.alpha * (0.5 - hub * 0.08));
