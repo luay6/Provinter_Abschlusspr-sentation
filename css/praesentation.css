@@ -981,15 +981,16 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 
 /* 9.9 Live-Demo */
 /* Personas der Live-Demo: rundes 3D-Porträt, Rolle, wer sie spielt, was sie in der Demo tut */
-.personas { position: absolute; left: 960px; top: 150px; display: flex; gap: 80px; margin: 0; padding: 0; list-style: none; }
+.personas { position: absolute; left: 960px; top: 280px; display: flex; gap: 80px; margin: 0; padding: 0; list-style: none; }
 .persona { display: flex; flex-direction: column; width: 360px; color: #fff; }
 .persona img { width: 300px; height: 300px; margin-bottom: 32px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 6px rgba(255, 255, 255, .08), 0 24px 48px rgba(0, 0, 0, .35); }
 .persona b { font-size: 40px; line-height: 1.1; font-weight: 600; letter-spacing: -.015em; }
 .persona-name { margin-top: 8px; font-size: 24px; font-weight: 500; color: var(--aurora); }
 .persona-tut { margin-top: 16px; font-size: 24px; line-height: 1.35; color: rgba(255, 255, 255, .78); }
-.demo-wort { position: absolute; left: var(--rand); bottom: 220px; font-size: 176px; line-height: 1; font-weight: 600; letter-spacing: -.035em; color: #fff; }
-.demo-zeile { position: absolute; left: var(--rand); bottom: 158px; font-size: 32px; font-weight: 500; color: rgba(255, 255, 255, .82); }
-.demo-einladung { position: absolute; left: var(--rand); bottom: 88px; font-size: 34px; font-weight: 600; color: var(--aurora); }
+.demo-logo { position: absolute; left: calc(var(--rand) - 12px); top: 330px; height: 76px; }
+.demo-wort { position: absolute; left: var(--rand); top: 452px; margin: 0; font-size: 96px; line-height: 1; font-weight: 600; letter-spacing: -.03em; color: #fff; }
+.demo-zeile { position: absolute; left: var(--rand); top: 580px; width: 780px; margin: 0; font-size: 30px; line-height: 1.35; font-weight: 500; color: rgba(255, 255, 255, .82); }
+.demo-einladung { position: absolute; left: var(--rand); top: 644px; margin: 0; font-size: 32px; font-weight: 600; color: var(--aurora); }
 
 /* 9.10 Arbeitsplatz nach Maß */
 .vorteile { position: absolute; left: var(--rand); top: 330px; width: 560px; }
