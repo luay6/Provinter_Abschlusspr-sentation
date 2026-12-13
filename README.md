@@ -25,15 +25,15 @@ und `http://localhost:8000` öffnen.
 | F | Vollbild |
 | B oder . | Schwarzbild (nochmal drücken oder Esc) |
 
-Oben rechts steht die Seitenzahl („4 | 16“, auf der Titelfolie ausgeblendet). Die Adresse merkt sich Folie und Aufbauschritt (`index.html#3`, `index.html#8.2` = Folie 8, Schritt 2),
+Oben rechts steht die Seitenzahl („4 | 17“, auf der Titelfolie ausgeblendet). Die Adresse merkt sich Folie und Aufbauschritt (`index.html#3`, `index.html#8.2` = Folie 8, Schritt 2),
 ein Neuladen bleibt also an derselben Stelle.
 `index.html?standbild` zeigt alles ohne Animation (für Prüfbilder).
 
 ## Folien
 
-1 Titel · 2 Fehlerliste heute · 3 Fenster · 4 Wissen in Köpfen · 5 Wende · 6 Überblick · 7 Alles an einem Ort ·
-8 Live · 9 Lernschleife · 10 Arbeitsplatz nach Maß · 11 KI-Assistent · 12 Passt in Ihre IT · 13 USP ·
-14 Team advinters · 15 Wir haben noch mehr · 16 Dank
+1 Titel · 2 Fehlerliste heute · 3 Von Fenster zu Fenster · 4 Fünf Fenster · 5 Wissen in Köpfen · 6 Wende ·
+7 Überblick · 8 Alles an einem Ort · 9 Live · 10 Lernschleife · 11 Arbeitsplatz nach Maß · 12 KI-Assistent ·
+13 Passt in Ihre IT · 14 USP · 15 Team advinters · 16 Wir haben noch mehr · 17 Dank
 
 ## Aufbau
 

@@ -1,7 +1,8 @@
 /* Erzeugt die wiederholten Bildteile der Folien, damit index.html lesbar bleibt:
    - [data-alt-liste]    Zeilen der alten PVS-Fehlerliste (Nachbau, Beispieldaten)
    - [data-alt-fenster]  die Fenster des alten Clients (GV und VS, Vorgänge, Einzelprodukte, Vermittler, Übersteuerung)
-   - [data-pakete]       250 Zeilen, die sich zu 50 Verträgen (KV | LV) und zu sechs Meldungen bündeln
+   - [data-pakete]       250 Zeilen, die sich zu 54 Verträgen (KV | LV | UV) und zu sechs Meldungen bündeln
+   - [data-fliessen]     Text, dessen Wörter bei jedem Aufbauschritt weich an ihren neuen Platz gleiten
    - [data-clips]        acht kurze Schleifen für „Wir haben noch mehr“ (Nachbauten aus der App)
    Alle Daten sind erfunden. Läuft vor deck.js. */
 (function () {
@@ -108,21 +109,26 @@
 		});
 	});
 
-	/* ---- Unzählige Zeilen werden 50 Verträge (KV | LV) und sechs Meldungen ---- */
+	/* ---- Unzählige Zeilen werden 54 Verträge (KV | LV | UV) und sechs Meldungen ---- */
 
 	document.querySelectorAll('[data-pakete]').forEach((feld) => {
 		const ZEILEN = 250;
-		const PAKETE = 50;
-		const KV_ANZAHL = 30;      // die ersten 30 Verträge sind KV, die übrigen 20 LV
 		const SPALTEN = 3;
 		const SPALTE_B = 128;      // Breite eines Pakets
 		const RASTER_X = 138;
 		const RASTER_Y = 46;
 		const KOPF = 62;           // Platz für die Überschrift der Sparte
-		const FELD_B = { KV: 0, LV: 436 };
+		// Jede Sparte füllt volle Reihen: zusammen ergeben die Pakete zwei gleich hohe Blöcke.
+		const SPARTEN_LAGE = [
+			{ kurz: 'KV', lang: 'Krankenversicherung', anzahl: 30, x: 0, y: 0 },
+			{ kurz: 'LV', lang: 'Lebensversicherung', anzahl: 15, x: 436, y: 0 },
+			{ kurz: 'UV', lang: 'Unfallversicherung', anzahl: 9, x: 436, y: 322 }
+		];
+		const PAKETE = SPARTEN_LAGE.reduce((s, l) => s + l.anzahl, 0);
 
 		// Paketgrößen zwischen 2 und 9, zusammen genau 250.
-		const groessen = new Array(PAKETE).fill(ZEILEN / PAKETE);
+		const groessen = new Array(PAKETE).fill(Math.floor(ZEILEN / PAKETE));
+		for (let k = 0; k < ZEILEN - groessen.length * groessen[0]; k++) groessen[(k * 7) % PAKETE]++;
 		for (let i = 0; i < 400; i++) {
 			const a = Math.floor(zufall(i * 2 + 1) * PAKETE);
 			const b = Math.floor(zufall(i * 2 + 2) * PAKETE);
@@ -143,46 +149,49 @@
 		// Sechs Meldungen, zusammen 250 Zeilen (Testdaten), absteigend.
 		const GRUPPEN = [['Meldung A', 78], ['Meldung B', 61], ['Meldung C', 49], ['Meldung D', 32], ['Meldung E', 20], ['Meldung F', 10]];
 		const RASTER_G = 84;
-		const summen = { KV: 0, LV: 0 };
 
 		let zeiger = 0;
-		groessen.forEach((groesse, g) => {
-			const sparte = g < KV_ANZAHL ? 'KV' : 'LV';
-			const platzNr = sparte === 'KV' ? g : g - KV_ANZAHL;
-			summen[sparte] += groesse;
-			const x1 = FELD_B[sparte] + (platzNr % SPALTEN) * RASTER_X;
-			const y1 = KOPF + Math.floor(platzNr / SPALTEN) * RASTER_Y;
-			for (let j = 0; j < groesse; j++) {
-				const platz = plaetze[zeiger++];
-				const balken = element('i', 'balken');
-				balken.style.setProperty('--x0', (platz % 10) * 84 + 'px');
-				balken.style.setProperty('--y0', Math.floor(platz / 10) * 22 + 'px');
-				balken.style.setProperty('--x1', x1 + SPALTE_B / 2 - 35 + 'px');
-				balken.style.setProperty('--y1', y1 + 16 + 'px');
-				balken.style.setProperty('--d', (g * 14 + j * 8) + 'ms');
-				feld.appendChild(balken);
+		let g = 0;
+		SPARTEN_LAGE.forEach((lage) => {
+			lage.zeilen = 0;
+			for (let platzNr = 0; platzNr < lage.anzahl; platzNr++, g++) {
+				const groesse = groessen[g];
+				lage.zeilen += groesse;
+				const x1 = lage.x + (platzNr % SPALTEN) * RASTER_X;
+				const y1 = lage.y + KOPF + Math.floor(platzNr / SPALTEN) * RASTER_Y;
+				for (let j = 0; j < groesse; j++) {
+					const platz = plaetze[zeiger++];
+					const balken = element('i', 'balken');
+					balken.style.setProperty('--x0', (platz % 10) * 84 + 'px');
+					balken.style.setProperty('--y0', Math.floor(platz / 10) * 22 + 'px');
+					balken.style.setProperty('--x1', x1 + SPALTE_B / 2 - 35 + 'px');
+					balken.style.setProperty('--y1', y1 + 16 + 'px');
+					balken.style.setProperty('--d', (g * 13 + j * 8) + 'ms');
+					feld.appendChild(balken);
+				}
+				const paket = element('span', 'paket paket--' + lage.kurz.toLowerCase());
+				paket.style.setProperty('--x1', x1 + 'px');
+				paket.style.setProperty('--y1', y1 + 'px');
+				paket.style.setProperty('--d', (g * 13 + 520) + 'ms');
+				paket.appendChild(element('span', 'paket-vs', g === 0 ? VERTRAG : vsNummer(g + 300)));
+				paket.appendChild(element('span', 'paket-zahl', String(groesse)));
+				// Schritt 2: Jedes Paket fliegt in die Zeile „seiner“ Meldung und geht dort auf.
+				paket.style.setProperty('--x2', 640 + (g % 3) * 20 + 'px');
+				paket.style.setProperty('--y2', (g % GRUPPEN.length) * RASTER_G + 12 + 'px');
+				paket.style.setProperty('--d2', (g * 9) + 'ms');
+				feld.appendChild(paket);
 			}
-			const paket = element('span', 'paket paket--' + sparte.toLowerCase());
-			paket.style.setProperty('--x1', x1 + 'px');
-			paket.style.setProperty('--y1', y1 + 'px');
-			paket.style.setProperty('--d', (g * 14 + 520) + 'ms');
-			paket.appendChild(element('span', 'paket-vs', g === 0 ? VERTRAG : vsNummer(g + 300)));
-			paket.appendChild(element('span', 'paket-zahl', String(groesse)));
-			// Schritt 2: Jedes Paket fliegt in die Zeile „seiner“ Meldung und geht dort auf.
-			paket.style.setProperty('--x2', 640 + (g % 3) * 20 + 'px');
-			paket.style.setProperty('--y2', (g % GRUPPEN.length) * RASTER_G + 12 + 'px');
-			paket.style.setProperty('--d2', (g * 10) + 'ms');
-			feld.appendChild(paket);
 		});
 
-		// Überschriften der beiden Sparten (nur in Schritt 1 sichtbar). Die Zahlen folgen aus den Testdaten.
-		[['KV', 'Krankenversicherung', KV_ANZAHL], ['LV', 'Lebensversicherung', PAKETE - KV_ANZAHL]].forEach(([kurz, lang, anzahl]) => {
+		// Überschriften der Sparten (nur in Schritt 1 sichtbar). Die Zahlen folgen aus den Testdaten.
+		SPARTEN_LAGE.forEach((lage, k) => {
 			const kopf = element('p', 'sparte');
-			kopf.style.setProperty('--x1', FELD_B[kurz] + 'px');
-			kopf.style.setProperty('--d', kurz === 'KV' ? '300ms' : '420ms');
-			kopf.appendChild(element('b', '', kurz));
-			kopf.appendChild(element('span', '', lang));
-			kopf.appendChild(element('em', '', anzahl + ' Verträge · ' + summen[kurz] + ' Zeilen'));
+			kopf.style.setProperty('--x1', lage.x + 'px');
+			kopf.style.setProperty('--y1', lage.y + 'px');
+			kopf.style.setProperty('--d', 300 + k * 140 + 'ms');
+			kopf.appendChild(element('b', '', lage.kurz));
+			kopf.appendChild(element('span', '', lage.lang));
+			kopf.appendChild(element('em', '', lage.anzahl + ' Verträge · ' + lage.zeilen + ' Zeilen'));
 			feld.appendChild(kopf);
 		});
 
@@ -194,6 +203,60 @@
 			gruppe.appendChild(element('span', 'gruppe-text', text));
 			gruppe.appendChild(element('span', 'paket-zahl', String(zahl)));
 			feld.appendChild(gruppe);
+		});
+	});
+
+	/* ---- Fließender Text: Wörter gleiten bei jedem Aufbauschritt an ihren neuen Platz ----
+	   Schriftgröße und Zeilenumbruch ändern sich sofort; jedes Wort startet an seiner alten Stelle in alter Größe
+	   und gleitet von dort ans Ziel. So gibt es keinen Sprung, wenn zwei Zeilen zu einer werden. */
+
+	const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)');
+	document.querySelectorAll('[data-fliessen]').forEach((block) => {
+		const woerter = [];
+		(function wickeln(knoten) {
+			Array.from(knoten.childNodes).forEach((k) => {
+				if (k.nodeType === 1) { wickeln(k); return; }
+				if (k.nodeType !== 3 || !k.textContent.trim()) return;
+				const stueck = document.createDocumentFragment();
+				k.textContent.split(/(\s+)/).forEach((teil) => {
+					if (!teil) return;
+					if (/^\s+$/.test(teil)) { stueck.appendChild(document.createTextNode(teil)); return; }
+					const wort = element('span', 'wort', teil);
+					woerter.push(wort);
+					stueck.appendChild(wort);
+				});
+				k.replaceWith(stueck);
+			});
+		})(block);
+
+		const folie = block.closest('.folie');
+		let vorher = null;
+		let letzterStand = -1;
+		const messen = () => woerter.map((w) => {
+			const schritt = w.closest('[data-schritt]');
+			return { x: w.offsetLeft, y: w.offsetTop, h: w.offsetHeight, da: !schritt || schritt.classList.contains('sichtbar') };
+		});
+
+		document.addEventListener('folie:stand', (e) => {
+			if (e.detail.folie !== folie) { vorher = null; letzterStand = -1; return; }
+			const jetzt = messen();
+			const gleiten = vorher && e.detail.stand !== letzterStand && !ruhig.matches && !document.documentElement.classList.contains('standbild');
+			if (gleiten) {
+				woerter.forEach((w, i) => {
+					const a = vorher[i];
+					const b = jetzt[i];
+					w.getAnimations().forEach((an) => an.cancel());
+					if (!a.da || !b.da || !b.h) return;
+					const s = a.h / b.h;
+					const dx = a.x - b.x;
+					const dy = a.y - b.y;
+					if (Math.abs(dx) < .5 && Math.abs(dy) < .5 && Math.abs(s - 1) < .01) return;
+					w.animate([{ transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + s + ')' }, { transform: 'none' }],
+						{ duration: 900, easing: 'cubic-bezier(.65, 0, .35, 1)' });
+				});
+			}
+			vorher = jetzt;
+			letzterStand = e.detail.stand;
 		});
 	});
 

@@ -96,7 +96,45 @@
 			<p class="fussnote">Nachbau des PVS-Vergüten-Clients mit Beispieldaten</p>
 		</section>
 
-		<!-- ============ 03 Fünf Fenster ============ -->
+		<!-- ============ 03 Von Fenster zu Fenster ============ -->
+		<section class="folie folie--springen" data-p="weg" data-kulisse="leise" aria-label="Heute: von Fenster zu Fenster">
+			<p class="marke marke--heute" data-ein>Heute</p>
+			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s"><span class="falsch">Von Fenster zu Fenster</span>.</h2>
+			<p class="unter ort-unter" data-ein style="--d: .2s">Jede Ansicht ist ein eigenes Fenster. Wer von der Fehlerliste in den Geschäftsvorfall wechselt, verliert die Liste aus den Augen.</p>
+
+			<div class="ort" data-ein style="--d: .25s">
+				<!-- Schritt 0: der alte Client. Eine Navigation, je Klick ein neues Fenster, das vorige ist weg. -->
+				<div class="alt-fenster ort-alt">
+					<div class="alt-titel">PVS-Vergüten – Geschäftsvorfälle bearbeiten</div>
+					<div class="alt-band"></div>
+					<div class="ort-alt-rumpf">
+						<ul class="ort-nav">
+							<li class="ort-nav-kopf">Navigation</li>
+							<li>Fehlerliste</li>
+							<li>GV und VS</li>
+							<li>Vorgänge</li>
+							<li>Einzelprodukte</li>
+							<li>Vermittler</li>
+							<li>Übersteuerung</li>
+						</ul>
+						<div class="ort-alt-flaeche alt-stapel" data-alt-fenster="gv,vorgaenge,einzelprodukte">
+							<div class="alt-fenster alt-fenster--liste">
+								<div class="alt-titel">Fehlerliste – Auskunft und Bearbeitung</div>
+								<div class="alt-band"></div>
+								<div class="alt-anzahl">Fehlerliste: Anzahl 250</div>
+								<table class="alt-tabelle">
+									<thead><tr><th>Sparte</th><th>Vers.schein-Nr.</th><th>Art</th><th>Meldung</th><th>Datum</th></tr></thead>
+									<tbody data-alt-liste="12"></tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<p class="fussnote">Nachbau des PVS-Vergüten-Clients mit Beispieldaten</p>
+		</section>
+
+		<!-- ============ 04 Fünf Fenster ============ -->
 		<section class="folie" data-p="weg" data-kulisse="leise" aria-label="Heute: fünf Fenster">
 			<p class="marke marke--heute" data-ein>Heute</p>
 			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s">Für eine Korrektur: <span class="falsch">fünf Fenster</span>.</h2>
@@ -116,7 +154,7 @@
 			<p class="fussnote">Nachbau des PVS-Vergüten-Clients</p>
 		</section>
 
-		<!-- ============ 04 Wissen nur im Kopf ============ -->
+		<!-- ============ 05 Wissen nur im Kopf ============ -->
 		<section class="folie folie--wissen" data-p="weg" data-kulisse="leise" aria-label="Heute: Wissen nur im Kopf">
 			<p class="marke marke--heute" data-ein>Heute</p>
 			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s">Wie man einen Vorgang bearbeitet, <span class="falsch">steht nirgends</span>.</h2>
@@ -154,67 +192,36 @@
 			<p class="fussnote">Nachbau des PVS-Vergüten-Clients mit Beispieldaten</p>
 		</section>
 
-		<!-- ============ 05 Die Wende ============ -->
+		<!-- ============ 06 Die Wende ============ -->
 		<section class="folie" data-p="wende" data-kulisse="voll" aria-label="Die Idee">
 			<h2 class="wende" data-ein style="--d: .5s">Was wäre, wenn Ihr System von Ihren <em>Besten</em> lernt?</h2>
 		</section>
 
-		<!-- ============ 06 Überblick: unzählige Zeilen, weniger Verträge, eine Handvoll Meldungen ============ -->
+		<!-- ============ 07 Überblick: unzählige Zeilen, weniger Verträge, eine Handvoll Meldungen ============ -->
 		<section class="folie" data-p="weg" data-kulisse="leise" aria-label="Überblick">
 			<p class="marke marke--neu" data-ein>Mit Provinter</p>
-			<h2 class="zahlen" data-ein style="--d: .1s">
+			<h2 class="zahlen" data-fliessen data-ein style="--d: .1s">
 				<span class="zahlen-alt"><small>Provinter bündelt</small>unzählige Fehlerzeilen</span>
 				<span class="zahlen-neu" data-schritt="1">in weniger Verträgen</span>
 				<span class="zahlen-oder" data-schritt="2">und einer Handvoll Meldungen</span>
 			</h2>
-			<p class="unter" data-nur="1" style="top: 640px; width: 700px">Je Vertrag ein Paket, getrennt nach KV und LV. Nichts übersehen, nichts doppelt.</p>
+			<p class="unter" data-nur="1" style="top: 640px; width: 700px">Je Vertrag ein Paket, getrennt nach Sparte. Nichts übersehen, nichts doppelt.</p>
 			<p class="unter" data-nur="2" style="top: 620px; width: 700px">Nach Meldung gruppiert sieht man sofort, was sich häuft.</p>
 			<div class="pakete" data-pakete data-ein style="--d: .3s"></div>
 			<p class="pakete-legende"><span data-nur="0">Je Meldung eine Zeile</span><span data-nur="1">Je Vertrag ein Paket, mit der Zahl seiner Meldungen</span><span data-nur="2">Je Meldung eine Gruppe, mit der Zahl ihrer Zeilen</span></p>
 			<p class="fussnote">Testdaten im Prototyp</p>
 		</section>
 
-		<!-- ============ 07 Alles an einem Ort ============ -->
+		<!-- ============ 08 Alles an einem Ort ============ -->
 		<section class="folie folie--ort" data-p="weg" data-kulisse="leise" aria-label="Alles an einem Ort">
-			<p class="marke marke--heute" data-nur="0">Heute</p>
-			<p class="marke marke--neu" data-nur="1,2">Mit Provinter</p>
-			<h2 class="kopf kopf--schmal" data-nur="0">Heute: <span class="falsch">von Fenster zu Fenster</span>.</h2>
-			<h2 class="kopf kopf--schmal" data-nur="1,2">Alles an einem Ort.</h2>
-			<p class="unter ort-unter" data-nur="0">Jede Ansicht ist ein eigenes Fenster. Wer von der Fehlerliste in den Geschäftsvorfall wechselt, verliert die Liste aus den Augen.</p>
-			<p class="unter ort-unter" data-nur="1">Fehlerliste und Geschäftsvorfall liegen nebeneinander. „Zum Feld“ springt an die richtige Stelle.</p>
-			<p class="unter ort-unter" data-nur="2">Jedes Widget lässt sich verschieben und in der Größe ändern. So entsteht der Arbeitsplatz, den die Aufgabe braucht.</p>
+			<p class="marke marke--neu" data-ein>Mit Provinter</p>
+			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s">Alles an einem Ort.</h2>
+			<p class="unter ort-unter" data-nur="0">Fehlerliste und Geschäftsvorfall liegen nebeneinander. „Zum Feld“ springt an die richtige Stelle.</p>
+			<p class="unter ort-unter" data-nur="1">Widgets lassen sich verschieben und in der Größe ändern. Dazu der Versicherungsschein: die wichtigsten Widgets an einem Ort.</p>
 
 			<div class="ort" data-ein style="--d: .25s">
 
-				<!-- Schritt 0: der alte Client. Eine Navigation, je Klick ein neues Fenster, das vorige ist weg. -->
-				<div class="alt-fenster ort-alt">
-					<div class="alt-titel">PVS-Vergüten – Geschäftsvorfälle bearbeiten</div>
-					<div class="alt-band"></div>
-					<div class="ort-alt-rumpf">
-						<ul class="ort-nav">
-							<li class="ort-nav-kopf">Navigation</li>
-							<li>Fehlerliste</li>
-							<li>GV und VS</li>
-							<li>Vorgänge</li>
-							<li>Einzelprodukte</li>
-							<li>Vermittler</li>
-							<li>Übersteuerung</li>
-						</ul>
-						<div class="ort-alt-flaeche alt-stapel" data-alt-fenster="gv,vorgaenge,einzelprodukte">
-							<div class="alt-fenster alt-fenster--liste">
-								<div class="alt-titel">Fehlerliste – Auskunft und Bearbeitung</div>
-								<div class="alt-band"></div>
-								<div class="alt-anzahl">Fehlerliste: Anzahl 250</div>
-								<table class="alt-tabelle">
-									<thead><tr><th>Sparte</th><th>Vers.schein-Nr.</th><th>Art</th><th>Meldung</th><th>Datum</th></tr></thead>
-									<tbody data-alt-liste="12"></tbody>
-								</table>
-							</div>
-						</div>
-					</div>
-				</div>
-
-				<!-- Schritte 1 und 2: Provinter. Widgets nebeneinander, frei anordenbar. -->
+				<!-- Widgets nebeneinander, frei anordenbar. -->
 				<div class="ort-leiste"><span>Mein Arbeitsplatz</span><i>+</i></div>
 
 				<section class="ow ow--liste">
@@ -273,22 +280,26 @@
 					</div>
 				</section>
 
-				<section class="ow ow--notiz">
+				<section class="ow ow--vs">
 					<header class="gvw-kopf">
-						<svg class="ic gvw-symbol" viewBox="0 0 24 24"><use href="#i-einfuegen"/></svg>
-						<h3>Notizzettel</h3>
+						<svg class="ic gvw-symbol" viewBox="0 0 24 24"><use href="#i-vertrag"/></svg>
+						<h3>Versicherungsschein</h3>
+						<span class="gvw-aktion"><svg class="ic" viewBox="0 0 24 24"><use href="#i-pin"/></svg></span>
 					</header>
-					<p class="ow-notiz"><span>PBD: Wert im Versicherungsschein, Kopfdaten.</span><span>Rückfrage zu 0950468/2 offen.</span></p>
-					<p class="ow-zaehler">56 / 5.000 Zeichen</p>
+					<dl class="ow-vs">
+						<dt>VS-Nr.</dt><dd>0950131/1</dd>
+						<dt>Sparte</dt><dd>KV · K (Kranken)</dd>
+						<dt>Risikobeginn</dt><dd>01.10.2026</dd>
+						<dt>Zahlweise</dt><dd>monatlich</dd>
+					</dl>
 				</section>
 
 				<svg class="ort-zeiger" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zeiger"/></svg>
 			</div>
-			<p class="fussnote" data-nur="0">Nachbau des PVS-Vergüten-Clients mit Beispieldaten</p>
-			<p class="fussnote" data-nur="1,2">Nachbau der Widgets „Fehlerliste“, „Geschäftsvorfälle“ und „Notizzettel“ mit Beispieldaten</p>
+			<p class="fussnote">Nachbau der Widgets „Fehlerliste“, „Geschäftsvorfälle“ und „Versicherungsschein“ mit Beispieldaten</p>
 		</section>
 
-		<!-- ============ 08 Live-Demo ============ -->
+		<!-- ============ 09 Live-Demo ============ -->
 		<section class="folie folie--live" data-p="weg" data-thema="dunkel" data-kulisse="aus" aria-label="Live-Demo">
 			<!-- Zwei Rollen der Demo; Bilder sind stilisierte Personas, keine Fotos -->
 			<div class="persona persona--links" data-ein style="--d: .3s">
@@ -306,7 +317,7 @@
 			<p class="demo-zeile" data-ein style="--d: .35s">Provinter in der echten Anwendung, mit Beispieldaten.</p>
 		</section>
 
-		<!-- ============ 09 Der lernende Provinter ============ -->
+		<!-- ============ 10 Der lernende Provinter ============ -->
 		<section class="folie folie--schleife" data-p="weg" data-kulisse="leise" aria-label="Provinter lernt von Ihren Besten">
 			<p class="marke marke--neu" data-ein>Mit Provinter</p>
 			<h2 class="kopf kopf--schleife" data-ein style="--d: .1s">Provinter lernt von Ihren Besten.</h2>
@@ -481,7 +492,7 @@
 			<p class="fussnote">Ablauf wie im Prototyp, Beispieldaten</p>
 		</section>
 
-		<!-- ============ 10 Arbeitsplatz nach Maß ============ -->
+		<!-- ============ 11 Arbeitsplatz nach Maß ============ -->
 		<section class="folie folie--arbeitsplatz" data-p="weg" data-kulisse="leise" aria-label="Arbeitsplatz nach Maß">
 			<p class="marke marke--neu" data-ein>Mit Provinter</p>
 			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s">Ein Arbeitsplatz nach Maß.</h2>
@@ -543,7 +554,7 @@
 			<p class="fussnote">Nachbau aus dem Prototyp, Beispieldaten</p>
 		</section>
 
-		<!-- ============ 11 KI-Assistent: bewusst kein Agent ============ -->
+		<!-- ============ 12 KI-Assistent: bewusst kein Agent ============ -->
 		<section class="folie folie--ki" data-p="weg" data-kulisse="leise" aria-label="KI-Assistent">
 			<p class="marke marke--neu" data-ein>Mit Provinter</p>
 			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s">Bewusst ein Assistent. Kein Agent.</h2>
@@ -579,7 +590,7 @@
 			<p class="fussnote">Grundsätze, die die INTER vorgestellt hat: „Die Maschine bereitet vor. Der Mensch entscheidet.“ · „Kein Vorschlag ohne Fundstelle.“</p>
 		</section>
 
-		<!-- ============ 12 Passt in Ihre IT ============ -->
+		<!-- ============ 13 Passt in Ihre IT ============ -->
 		<section class="folie folie--inter" data-p="weg" data-kulisse="voll" aria-label="Passt in Ihre IT">
 			<p class="marke marke--neu" data-ein>Für INTER</p>
 			<h2 class="kopf" data-ein style="--d: .1s">Passt in Ihre IT.</h2>
@@ -604,7 +615,7 @@
 			<p class="ausblick" data-ein style="--d: .5s"><b>Als Nächstes</b> Echten Host anbinden · Lernstand dauerhaft speichern · Feinere Smart Tags</p>
 		</section>
 
-		<!-- ============ 13 Was es nur bei Provinter gibt ============ -->
+		<!-- ============ 14 Was es nur bei Provinter gibt ============ -->
 		<section class="folie folie--usp" data-p="usp" data-thema="dunkel" data-kulisse="aus" aria-label="Was es nur bei Provinter gibt">
 			<p class="marke marke--neu" data-ein>Was es nur bei Provinter gibt</p>
 			<ol class="drei-saetze">
@@ -615,11 +626,11 @@
 			<ul class="usp-saeulen" data-schritt="3">
 				<li style="--k: 0"><b>Smart Tags</b><span>Wissen, das mitlernt und sich belegen lässt</span></li>
 				<li style="--k: 1"><b>Arbeitsplatz nach Maß</b><span>Kacheln frei anordnen, dazu eigene wie Notizen und Kalender</span></li>
-				<li style="--k: 2"><b>Monitoring</b><span>Sehen, wo die Arbeit liegt und wo sich Fehler häufen</span></li>
+				<li style="--k: 2"><b>Dashboard</b><span>Sehen, wo die Arbeit liegt und wo sich Fehler häufen</span></li>
 			</ul>
 		</section>
 
-		<!-- ============ 14 Team advinters ============ -->
+		<!-- ============ 15 Team advinters ============ -->
 		<section class="folie folie--team" data-p="weg" data-kulisse="leise" aria-label="Team advinters">
 			<!-- Freigestelltes Gruppenfoto in Schwarzweiß. Ein Lichtkegel geht der Reihe nach zu jeder Person, ihr Name zieht an einer Linie heraus. -->
 			<div class="team-gruppe" role="img" aria-label="Das Team advinters: hinten Ahmad Luay Eleiwy, Shahnam Javidnia und Sungyoun Park, vorne auf dem Sofa Dennis Waltenberger und Vincent Laux">
@@ -638,7 +649,7 @@
 			<img class="advinters advinters--team" data-ein style="--d: 1s" src="assets/brand/advinters/advinters-logo-dunkel.svg" alt="advinters">
 		</section>
 
-		<!-- ============ 15 Wir haben noch mehr ============ -->
+		<!-- ============ 16 Wir haben noch mehr ============ -->
 		<section class="folie folie--mehr" data-p="weg" data-kulisse="leise" aria-label="Wir haben noch mehr">
 			<p class="marke marke--neu" data-ein>Mit Provinter</p>
 			<h2 class="kopf" data-ein style="--d: .1s">Wir haben noch mehr.</h2>
@@ -646,7 +657,7 @@
 			<p class="fussnote">Nachbauten aus dem Prototyp, Beispieldaten</p>
 		</section>
 
-		<!-- ============ 16 Schluss ============ -->
+		<!-- ============ 17 Schluss ============ -->
 		<section class="folie folie--schluss" data-p="weg" data-thema="dunkel" data-kulisse="aus" aria-label="Vielen Dank">
 			<!-- Provinter als schwebendes Fenster (Videoschleife der echten Anwendung, Beispieldaten), weich rund freigestellt -->
 			<div class="monitor monitor--flach" aria-hidden="true">
@@ -656,8 +667,8 @@
 				<span class="logo-zeichen"><img src="assets/brand/provinter-zeichen-flach.svg" alt=""></span>
 				<img class="logo-wortmarke" src="assets/brand/provinter-wortmarke-weiss.svg" alt="Provinter">
 			</h2>
-			<p class="schluss-satz" data-ein style="--d: .5s">Vielen Dank.</p>
-			<p class="schluss-zeile" data-ein style="--d: .7s">Überblick. Ein Klick zum Vorgang. Wissen, das bleibt.</p>
+			<p class="schluss-zeile" data-ein style="--d: .5s">Wissen, das bleibt.</p>
+			<p class="schluss-satz" data-ein style="--d: .7s">Vielen Dank.</p>
 			<p class="schluss-dank" data-ein style="--d: .9s">Danke für die Zusammenarbeit und Ihr Feedback.</p>
 			<img class="advinters advinters--schluss" data-ein style="--d: 1.1s" src="assets/brand/advinters/advinters-logo-hell.svg" alt="advinters">
 		</section>
