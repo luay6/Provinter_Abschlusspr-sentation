@@ -509,18 +509,18 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .folie.aktiv .logo-wortmarke { clip-path: inset(-4% 0 -4% 0); transition-delay: 1.3s; }
 
 /* Maße aus dem Logo: Zeichen 90 × 116, Abstand 30, Wortmarke 472 × 116 Einheiten */
-.logo--titel { left: 50%; top: 270px; transform: translateX(-50%); gap: 44px; }
-.logo--titel .logo-zeichen { width: 133px; height: 172px; }
-.logo--titel .logo-wortmarke { width: 700px; }
+.logo--titel { left: 50%; top: 214px; transform: translateX(-50%); gap: 34px; }
+.logo--titel .logo-zeichen { width: 100px; height: 129px; }
+.logo--titel .logo-wortmarke { width: 526px; }
 
 .titel-claim, .titel-thema { position: absolute; left: 0; right: 0; text-align: center; }
-.titel-claim { top: 500px; font-size: 52px; font-weight: 500; letter-spacing: -.01em; }
+.titel-claim { top: 400px; font-size: 52px; font-weight: 500; letter-spacing: -.01em; }
 /* Thema mit deutlichem Abstand zum Logo, durch eine kurze Linie abgesetzt */
-.titel-thema { top: 668px; font-size: 28px; font-weight: 500; color: var(--cosmic-65); }
+.titel-thema { top: 548px; font-size: 28px; font-weight: 500; color: var(--cosmic-65); }
 .titel-thema::before { content: ""; display: block; width: 72px; height: 4px; margin: 0 auto 30px; border-radius: 2px; background: var(--aurora); }
 .titel-datum { position: absolute; left: var(--rand); top: 92px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; font-size: 20px; font-weight: 500; color: var(--cosmic-65); }
 .titel-datum b { font-size: 28px; font-weight: 600; color: var(--cosmic); }
-.titel-namen { position: absolute; left: 0; right: 0; bottom: 92px; display: flex; justify-content: center; gap: 72px; }
+.titel-namen { position: absolute; left: 0; right: 0; bottom: 150px; display: flex; justify-content: center; gap: 72px; }
 .titel-spalte { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
 .titel-spalte p { margin: 0; font-size: 30px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; color: var(--cosmic); }
 .titel-spalte .titel-namen-label { margin-bottom: 6px; font-size: 18px; font-weight: 500; letter-spacing: 0; color: var(--cosmic-65); }
