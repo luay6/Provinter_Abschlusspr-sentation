@@ -134,14 +134,19 @@
 
 				<div class="chat" data-ein style="--d: .45s">
 					<div class="chat-kopf">
-						<span class="chat-status"></span>
-						<b>Kollegin aus der Vergütung</b>
-						<small class="chat-da">verfügbar</small>
-						<small class="chat-weg">abwesend · Urlaub bis 05.01.</small>
+						<span class="chat-avatar"><svg class="ic" viewBox="0 0 24 24"><use href="#i-person"/></svg></span>
+						<div class="chat-name">
+							<b>Kollegin aus der Vergütung</b>
+							<small class="chat-da"><i class="chat-status"></i>verfügbar</small>
+							<small class="chat-weg"><i class="chat-status"></i>abwesend · Urlaub bis 05.01.</small>
+						</div>
 					</div>
-					<p class="chat-msg chat-msg--ich" style="--k: 0">„PBD fehlt im Geschäftsvorfall“ – wie löse ich das noch mal?</p>
-					<p class="chat-msg chat-msg--sie" style="--k: 1">Kenne ich. Fenster „GV und VS“, Feld PBD. Den Wert findest du im Versicherungsschein, Kopfdaten.</p>
-					<p class="chat-msg chat-msg--ich chat-msg--offen">Und bei „Teilungssatz ungültig“?</p>
+					<div class="chat-verlauf">
+						<p class="chat-msg chat-msg--ich" style="--k: 0">„PBD fehlt im Geschäftsvorfall“ – wie löse ich das noch mal?<span class="chat-zeit">09:41</span></p>
+						<p class="chat-msg chat-msg--sie" style="--k: 1">Kenne ich. Fenster „GV und VS“, Feld PBD. Den Wert findest du im Versicherungsschein, Kopfdaten.<span class="chat-zeit">09:42</span></p>
+						<p class="chat-msg chat-msg--ich chat-msg--offen">Und bei „Teilungssatz ungültig“?<span class="chat-zeit">14:07</span></p>
+						<p class="chat-abwesend"><svg class="ic" viewBox="0 0 24 24"><use href="#i-warnung"/></svg>Abwesend: Urlaub bis 05.01.</p>
+					</div>
 				</div>
 
 				<p class="zettel" data-ein style="--d: .6s">PBD fehlt?<br>→ GV und VS<br>Wert: VS-Kopf!</p>
