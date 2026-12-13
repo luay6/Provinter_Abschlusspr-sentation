@@ -509,14 +509,15 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .folie.aktiv .logo-wortmarke { clip-path: inset(-4% 0 -4% 0); transition-delay: 1.3s; }
 
 /* Maße aus dem Logo: Zeichen 90 × 116, Abstand 30, Wortmarke 472 × 116 Einheiten */
-.logo--titel { left: 50%; top: 200px; transform: translateX(-50%); gap: 40px; }
-.logo--titel .logo-zeichen { width: 117px; height: 151px; }
-.logo--titel .logo-wortmarke { width: 614px; }
+.logo--titel { left: 50%; top: 190px; transform: translateX(-50%); gap: 45px; }
+.logo--titel .logo-zeichen { width: 130px; height: 168px; }
+.logo--titel .logo-wortmarke { width: 685px; }
 
+/* Logo, Claim und Thema gleich breit (860 px) */
 .titel-claim, .titel-thema { position: absolute; left: 0; right: 0; text-align: center; }
-.titel-claim { top: 400px; font-size: 52px; font-weight: 500; letter-spacing: -.01em; }
+.titel-claim { top: 402px; font-size: 63px; font-weight: 500; letter-spacing: -.01em; }
 /* Thema mit deutlichem Abstand zum Logo, durch eine kurze Linie abgesetzt */
-.titel-thema { top: 548px; font-size: 28px; font-weight: 500; color: var(--cosmic-65); }
+.titel-thema { top: 556px; font-size: 25px; font-weight: 500; color: var(--cosmic-65); }
 .titel-thema::before { content: ""; display: block; width: 72px; height: 4px; margin: 0 auto 30px; border-radius: 2px; background: var(--aurora); }
 .titel-datum { position: absolute; left: var(--rand); top: 92px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; font-size: 20px; font-weight: 500; color: var(--cosmic-65); }
 .titel-datum b { font-size: 28px; font-weight: 600; color: var(--cosmic); }
