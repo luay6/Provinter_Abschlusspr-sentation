@@ -173,8 +173,12 @@
 		if (flach) return;
 		const s = (ruhig.matches || standbild) ? 0 : 1;
 		const z = t / 1000;
-		kamera.position.set(Math.sin(z * 2 * Math.PI / 26) * 0.22 * s, 0.38 + Math.sin(z * 2 * Math.PI / 33) * 0.05 * s, 6.3);
+		kamera.position.set(0, 0.38, 6.3);
 		kamera.lookAt(0, -0.08, 0);
+		// Atmen: schwebt, kippt und dreht sich kaum merklich, jede Bewegung mit eigenem langsamen Takt
+		const w = (periode, phase) => Math.sin(z * 2 * Math.PI / periode + phase) * s;
+		geraet.position.y = 0.12 + w(7.2, 0) * 0.018;
+		geraet.rotation.set(w(9.1, 1.3) * 0.012, -0.36 + w(11.7, 0.4) * 0.022, w(13.3, 2.1) * 0.006);
 		renderer.render(szene, kamera);
 	}
 	function bildlauf(t) {

@@ -483,7 +483,7 @@
 		pNeueFolie = true;
 		titelAktiv = index === 0;
 		const jetzt = performance.now();
-		const sofort = standbild || ruhig.matches;
+		const sofort = standbild || ruhig.matches || erster; // erstes Laden: kein Auftritt
 
 		const deckkraft = KULISSE_DECKKRAFT[folie.dataset.kulisse || 'voll'];
 		kacheln.forEach((kachel, k) => {
@@ -516,7 +516,7 @@
 		const neueFolie = pNeueFolie;
 		pNeueFolie = false;
 
-		if (standbild || ruhig.matches) {
+		if (standbild || ruhig.matches || pErster) {
 			Object.assign(p.aktuell, ziel);
 			p.von = null;
 		} else if (pErster) {
