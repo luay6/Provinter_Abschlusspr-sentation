@@ -1153,6 +1153,7 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .anschluss { position: absolute; left: 1160px; top: 260px; width: 620px; display: flex; flex-direction: column; align-items: center; }
 .anschluss-block { display: flex; align-items: center; justify-content: center; gap: 18px; width: 440px; height: 132px; border-radius: 28px; background: #fff; box-shadow: var(--schatten-kachel); font-size: 34px; font-weight: 600; }
 .anschluss-block img { width: 48px; height: auto; }
+.anschluss-block .anschluss-logo { width: auto; height: 84px; }
 .anschluss-linie { display: block; width: 5px; height: 64px; border-radius: 2px; background: var(--cosmic-30); }
 .anschluss-stecker { padding: 14px 32px; border-radius: 999px; background: var(--cosmic); color: #fff; font-size: 25px; font-weight: 600; }
 .anschluss-schacht { position: relative; width: 440px; height: 132px; }
