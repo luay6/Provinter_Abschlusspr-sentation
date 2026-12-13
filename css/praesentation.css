@@ -94,7 +94,7 @@ body.maus-ruht, body.maus-ruht * { cursor: none !important; }
 	pointer-events: none;
 }
 #kulisse { z-index: 0; filter: blur(11px); opacity: 0; transition: filter 1.2s var(--hin-her); }
-body.titelfolie #kulisse { filter: blur(0); }
+body.titelfolie #kulisse { filter: blur(1.5px); } /* leicht unscharf: Kulisse, nicht Vordergrund */
 #p-zeichen { z-index: 3; opacity: 0; } /* über den Folien: das P zeigt auf Inhalte und darf über Fensterkanten liegen */
 #folien { position: absolute; inset: 0; z-index: 2; }
 

@@ -251,11 +251,11 @@
 		return new THREE.MeshPhysicalMaterial({ color: farbe, roughness: rauheit, metalness: 0, sheen: 0.2, sheenRoughness: 0.7, sheenColor: 0xffffff, envMapIntensity: 0.6 });
 	}
 	const TON = {
-		flaeche: ton(0xe9ecf2, 0.85),  // vertiefte Flächen: Tabellenkopf, Schreibfeld
-		text: ton(0xc3cad6, 0.8),      // Fließtext als feine Linien
-		tinte: ton(0x46566f, 0.7),     // Überschriften, Werte, Auswahl (Cosmic, gedämpft)
-		tag: ton(0xd5deec, 0.75),      // Smart Tag
-		auswahl: ton(0xeeedb8, 0.8)    // markierte Zeile (Aurora, sehr hell)
+		flaeche: ton(0xf0f2f6, 0.85),  // vertiefte Flächen: Tabellenkopf, Schreibfeld
+		text: ton(0xdde1e8, 0.8),      // Fließtext als feine Linien
+		tinte: ton(0xa4adbd, 0.75),     // Überschriften, Werte, Auswahl (Cosmic, gedämpft)
+		tag: ton(0xe5eaf2, 0.8),      // Smart Tag
+		auswahl: ton(0xf5f4d8, 0.85)    // markierte Zeile (Aurora, sehr hell)
 	};
 
 	// Smart-Tag-Form wie in Provinter: links gerundet, rechts eine Spitze.
@@ -389,8 +389,8 @@
 		const schritt = folienIndex - 6;
 		if (folienIndex === 0) {
 			// groß und vom Bildrand angeschnitten: links Fehlerliste und Notizzettel, rechts Trend und Kalender
-			const titel = [{ x: -870, y: -340 }, { x: 830, y: -20 }, { x: -880, y: 400 }, { x: 900, y: 420 }][i];
-			return { x: titel.x, y: titel.y, z: k.z + 3, rx: k.rx * 1.1, ry: k.ry * 1.2, rz: k.rz * 0.7, s: 1.15 };
+			const titel = [{ x: -900, y: -330 }, { x: 880, y: -30 }, { x: -900, y: 420 }, { x: 950, y: 430 }][i];
+			return { x: titel.x, y: titel.y, z: k.z + 3, rx: k.rx * 1.1, ry: k.ry * 1.2, rz: k.rz * 0.7, s: 1.35 };
 		}
 		return { x: k.x - schritt * SCHWENK_X * (1 + k.z / 20), y: k.y + Math.sin(folienIndex * 0.9 + i) * SCHWENK_Y, z: k.z, rx: k.rx, ry: k.ry, rz: k.rz, s: 1 };
 	}
