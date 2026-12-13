@@ -246,96 +246,121 @@
 
 	function zufall(saat) { const x = Math.sin(saat * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
 
-	// Zweiter Ton für vertiefte Flächen (Schreibfeld, Zeitraum): kaum dunkler, damit die Kacheln weiß bleiben.
-	const materialTief = new THREE.MeshPhysicalMaterial({
-		color: 0xe8ebf1, roughness: 0.82, metalness: 0, sheen: 0.25, sheenRoughness: 0.7, sheenColor: 0xffffff, envMapIntensity: 0.6
-	});
+	// Materialien der Widget-Details: Grundton weiß, dazu wenige Töne wie in der App (Tinte, Grau, Smart Tag, Auswahl).
+	function ton(farbe, rauheit) {
+		return new THREE.MeshPhysicalMaterial({ color: farbe, roughness: rauheit, metalness: 0, sheen: 0.2, sheenRoughness: 0.7, sheenColor: 0xffffff, envMapIntensity: 0.6 });
+	}
+	const TON = {
+		flaeche: ton(0xe9ecf2, 0.85),  // vertiefte Flächen: Tabellenkopf, Schreibfeld
+		text: ton(0xc3cad6, 0.8),      // Fließtext als feine Linien
+		tinte: ton(0x46566f, 0.7),     // Überschriften, Werte, Auswahl (Cosmic, gedämpft)
+		tag: ton(0xd5deec, 0.75),      // Smart Tag
+		auswahl: ton(0xeeedb8, 0.8)    // markierte Zeile (Aurora, sehr hell)
+	};
 
-	// Smart-Tag-Form wie in Provinter: links gerundet, rechts eine weiche Spitze.
+	// Smart-Tag-Form wie in Provinter: links gerundet, rechts eine Spitze.
 	function schildForm(b, h) {
-		const r = h / 2, s = h * 0.42, f = new THREE.Shape();
+		const r = 6, s = h * 0.45, f = new THREE.Shape();
 		f.moveTo(-b / 2 + r, -h / 2);
-		f.lineTo(b / 2 - s - 3, -h / 2);
-		f.quadraticCurveTo(b / 2 - s + 2, -h / 2, b / 2 - 2, -3);
-		f.quadraticCurveTo(b / 2 + 1, 0, b / 2 - 2, 3);
-		f.quadraticCurveTo(b / 2 - s + 2, h / 2, b / 2 - s - 3, h / 2);
+		f.lineTo(b / 2 - s, -h / 2);
+		f.lineTo(b / 2 - 2, -2);
+		f.quadraticCurveTo(b / 2, 0, b / 2 - 2, 2);
+		f.lineTo(b / 2 - s, h / 2);
 		f.lineTo(-b / 2 + r, h / 2);
-		f.quadraticCurveTo(-b / 2, h / 2, -b / 2, 0);
+		f.quadraticCurveTo(-b / 2, h / 2, -b / 2, h / 2 - r);
+		f.lineTo(-b / 2, -h / 2 + r);
 		f.quadraticCurveTo(-b / 2, -h / 2, -b / 2 + r, -h / 2);
 		return f;
 	}
 
-	// Erhabenes, weich gerundetes Detail auf der Vorderseite (Maße in Bühnenpixeln, Mitte x, y; y nach unten).
-	// opt.r: Eckradius, opt.z: Sockel (liegt auf einer anderen Fläche), opt.mat: Material, opt.form: eigene Kontur.
+	// Flaches Relief mit scharfer, kleiner Fase: liest sich wie gedruckte UI, nicht wie eine Tablette.
+	// Maße in Bühnenpixeln, Mitte x, y (y nach unten). opt: r Eckradius, z Sockel, mat Material, form eigene Kontur.
 	function knubbel(gruppe, b, h, x, y, hoehe, opt) {
 		opt = opt || {};
-		const r = opt.r !== undefined ? opt.r : Math.min(b, h) / 2;
-		const fase = Math.min(Math.min(b, h) * 0.4, hoehe * 0.8, 6);
-		const geo = new THREE.ExtrudeGeometry(opt.form || rundRechteck(b, h, r), {
-			depth: Math.max(0.4, hoehe - fase), curveSegments: 18, bevelEnabled: true, bevelThickness: fase, bevelSize: fase, bevelOffset: -fase, bevelSegments: 6
+		const r = opt.r !== undefined ? opt.r : 4;
+		const fase = Math.min(hoehe * 0.45, 1.4, Math.min(b, h) * 0.2);
+		const geo = new THREE.ExtrudeGeometry(opt.form || rundRechteck(b, h, Math.min(r, b / 2, h / 2)), {
+			depth: Math.max(0.3, hoehe - fase), curveSegments: 12, bevelEnabled: true, bevelThickness: fase, bevelSize: fase, bevelOffset: -fase, bevelSegments: 3
 		});
 		geo.scale(1 / PX, 1 / PX, 1 / PX);
-		glatteNormalen(geo);
 		const m = new THREE.Mesh(geo, opt.mat || materialKachel);
-		m.position.set(x / PX, -y / PX, (VORNE - 2 + (opt.z || 0)) / PX);
+		m.position.set(x / PX, -y / PX, (VORNE - 1 + (opt.z || 0)) / PX);
 		m.castShadow = true;
 		m.receiveShadow = true;
 		gruppe.add(m);
 	}
+	const linie = (g, b, x, y, mat, z) => knubbel(g, b, 7, x, y, 1.2, { r: 3, mat: mat || TON.text, z });
 
-	// Kopf jedes Widgets wie in Provinter: Symbol, Titel, drei runde Aktionen (Anheften, Vergrößern, Schließen), Trennlinie.
-	function widgetKopf(gruppe, k, titelBreite) {
-		const l = -k.b / 2, o = -k.h / 2, y = o + 48;
-		knubbel(gruppe, 30, 30, l + 56, y, 7);
-		knubbel(gruppe, titelBreite, 16, l + 84 + titelBreite / 2, y, 5);
-		for (let n = 0; n < 3; n++) knubbel(gruppe, 26, 26, l + k.b - 52 - n * 36, y, 5);
-		knubbel(gruppe, k.b - 72, 3, 0, o + 84, 1.2, { r: 1.5 });
+	// Kopf jedes Widgets wie in Provinter: Symbol, Titel, drei runde Aktionen, feine Trennlinie.
+	function widgetKopf(g, k, titel) {
+		const l = -k.b / 2, o = -k.h / 2, y = o + 46;
+		knubbel(g, 30, 30, l + 50, y, 2.5, { r: 9, mat: TON.flaeche });
+		knubbel(g, 12, 12, l + 50, y, 1.2, { r: 3, mat: TON.tinte, z: 2.5 });
+		knubbel(g, titel, 11, l + 78 + titel / 2, y, 1.4, { r: 3, mat: TON.tinte });
+		for (let n = 0; n < 3; n++) {
+			knubbel(g, 26, 26, l + k.b - 48 - n * 36, y, 2.5, { r: 13 });
+			knubbel(g, 8, 8, l + k.b - 48 - n * 36, y, 1, { r: 4, mat: TON.text, z: 2.5 });
+		}
+		knubbel(g, k.b - 64, 2, 0, o + 80, 0.8, { r: 1, mat: TON.flaeche });
 	}
 
 	// Die Details bilden Widgets aus Provinter nach (nur was es gibt): Fehlerliste, Trend, Notizzettel, Kalender.
-	// Erkennbar an der Form, nicht an Einzelheiten.
-	function details(gruppe, k) {
-		const l = -k.b / 2, o = -k.h / 2;
+	function details(g, k) {
+		const l = -k.b / 2, o = -k.h / 2, rechts = k.b / 2;
 		if (k.art === 'liste') {
-			widgetKopf(gruppe, k, 120);
+			widgetKopf(g, k, 120);
+			// Tabellenkopf als vertiefte Leiste
+			knubbel(g, k.b - 64, 30, 0, o + 110, 1.5, { r: 9, mat: TON.flaeche });
+			[[l + 66, 46], [l + 160, 60], [l + 342, 34], [rechts - 150, 52]].forEach(([x, b]) => linie(g, b, x + b / 2, o + 110, TON.text, 1.5));
 			for (let z = 0; z < 4; z++) {
-				const y = o + 124 + z * 56;
-				knubbel(gruppe, 72, 12, l + 56 + 36, y, 4);
-				knubbel(gruppe, 150 - (z % 2) * 44, 10, l + 150 + (150 - (z % 2) * 44) / 2, y, 3);
-				knubbel(gruppe, 24, 24, l + 352, y, 6);
-				if (z !== 2) knubbel(gruppe, 104, 28, l + k.b - 48 - 52, y, 8, { form: schildForm(104, 28) });
-				if (z < 3) knubbel(gruppe, k.b - 96, 2, 0, y + 28, 1, { r: 1 });
+				const y = o + 158 + z * 48;
+				if (z === 0) knubbel(g, k.b - 64, 40, 0, y, 1.2, { r: 10, mat: TON.auswahl });
+				const zb = z === 0 ? 1.2 : 0;
+				linie(g, 70, l + 66 + 35, y, TON.tinte, zb);
+				linie(g, 150 - (z % 2) * 46, l + 160 + (150 - (z % 2) * 46) / 2, y, TON.text, zb);
+				knubbel(g, 20, 20, l + 352, y, 2, { r: 10, mat: TON.tinte, z: zb });
+				if (z !== 2) {
+					knubbel(g, 108, 26, rechts - 150 + 54, y, 2.5, { form: schildForm(108, 26), mat: TON.tag, z: zb });
+					linie(g, 62, rechts - 150 + 14 + 31, y, TON.tinte, zb + 2.5);
+				}
+				if (z > 0 && z < 3) knubbel(g, k.b - 80, 1.5, 0, y + 24, 0.6, { r: 0.7, mat: TON.flaeche });
 			}
 		} else if (k.art === 'diagramm') {
-			widgetKopf(gruppe, k, 80);
+			widgetKopf(g, k, 76);
+			const unten = o + 232;
+			for (let n = 0; n < 4; n++) knubbel(g, k.b - 96, 1.5, 12, unten - n * 40, 0.6, { r: 0.7, mat: TON.flaeche });
+			for (let n = 0; n < 4; n++) linie(g, 16, l + 44, unten - n * 40, TON.text);
 			[[0.5, 0.34], [0.72, 0.5], [0.58, 0.62], [0.9, 0.56], [0.66, 0.46], [0.8, 0.7]].forEach(([a, b], n) => {
-				const x = l + 72 + n * 54;
-				knubbel(gruppe, 12, 132 * a, x, o + 236 - 66 * a, 9, { r: 6 });
-				knubbel(gruppe, 12, 132 * b, x + 18, o + 236 - 66 * b, 5, { r: 6 });
+				const x = l + 92 + n * 50;
+				knubbel(g, 14, 120 * a, x, unten - 60 * a, 3.5, { r: 3, mat: TON.tinte });
+				knubbel(g, 14, 120 * b, x + 17, unten - 60 * b, 2.5, { r: 3, mat: TON.text });
 			});
-			knubbel(gruppe, k.b - 96, 3, 0, o + 240, 1.5, { r: 1.5 });
-			knubbel(gruppe, 12, 12, l + 66, o + 266, 6);
-			knubbel(gruppe, 60, 8, l + 108, o + 266, 3);
-			knubbel(gruppe, 12, 12, l + 168, o + 266, 4);
-			knubbel(gruppe, 50, 8, l + 205, o + 266, 3);
+			knubbel(g, 12, 12, l + 92, o + 266, 1.5, { r: 3, mat: TON.tinte });
+			linie(g, 60, l + 108 + 30, o + 266);
+			knubbel(g, 12, 12, l + 200, o + 266, 1.5, { r: 3, mat: TON.text });
+			linie(g, 50, l + 216 + 25, o + 266);
 		} else if (k.art === 'notiz') {
-			widgetKopf(gruppe, k, 110);
-			const fb = k.b - 80, fy = o + 168;
-			knubbel(gruppe, fb, 124, 0, fy, 2.5, { r: 18, mat: materialTief });
-			[0.86, 0.62, 0.44].forEach((t, n) => knubbel(gruppe, (fb - 48) * t, 9, l + 64 + (fb - 48) * t / 2, fy - 36 + n * 26, 3, { z: 2 }));
-			knubbel(gruppe, 3, 20, l + 64 + (fb - 48) * 0.44 + 10, fy + 16, 4, { z: 2, r: 1.5 });
-			knubbel(gruppe, 80, 8, l + k.b - 40 - 40, o + k.h - 34, 3);
+			widgetKopf(g, k, 100);
+			const fb = k.b - 64, fy = o + 166;
+			knubbel(g, fb, 128, 0, fy, 1.5, { r: 14, mat: TON.flaeche });
+			[0.82, 0.6, 0.38].forEach((t, n) => linie(g, (fb - 48) * t, l + 56 + (fb - 48) * t / 2, fy - 38 + n * 26, TON.tinte, 1.5));
+			knubbel(g, 2.5, 20, l + 56 + (fb - 48) * 0.38 + 8, fy + 14, 1.5, { r: 1, mat: TON.tinte, z: 1.5 });
+			linie(g, 90, rechts - 32 - 45, o + k.h - 34);
 		} else if (k.art === 'kalender') {
-			widgetKopf(gruppe, k, 100);
-			const sx = (s) => l + 74 + s * 62, ry = (r) => o + 160 + r * 42;
-			for (let s = 0; s < 7; s++) knubbel(gruppe, 22, 8, sx(s), o + 120, 4);
-			// Markierter Zeitraum als durchgehendes Band unter den Tagen
-			knubbel(gruppe, sx(6) - sx(2) + 44, 34, (sx(2) + sx(6)) / 2, ry(1), 2.5, { r: 17, mat: materialTief });
-			knubbel(gruppe, sx(3) - sx(0) + 44, 34, (sx(0) + sx(3)) / 2, ry(2), 2.5, { r: 17, mat: materialTief });
+			widgetKopf(g, k, 104);
+			const sx = (s) => l + 70 + s * 63, ry = (r) => o + 152 + r * 44;
+			for (let s = 0; s < 7; s++) linie(g, 20, sx(s), o + 108, s > 4 ? TON.text : TON.tinte);
+			// Zeitraum: helles Band, Anfang und Ende dunkel wie die Auswahl in der App
+			knubbel(g, sx(6) - sx(2) + 40, 34, (sx(2) + sx(6)) / 2, ry(1), 1.2, { r: 10, mat: TON.tag });
+			knubbel(g, sx(3) - sx(0) + 40, 34, (sx(0) + sx(3)) / 2, ry(2), 1.2, { r: 10, mat: TON.tag });
 			for (let r = 0; r < 4; r++) {
 				for (let s = 0; s < 7; s++) {
-					const rand = (r === 1 && (s === 2 || s === 6)) || (r === 2 && (s === 0 || s === 3));
-					knubbel(gruppe, rand ? 32 : 28, rand ? 32 : 22, sx(s), ry(r), rand ? 9 : 5, { z: (r === 1 && s >= 2) || (r === 2 && s <= 3) ? 2 : 0 });
+					const imBand = (r === 1 && s >= 2) || (r === 2 && s <= 3);
+					const ende = (r === 1 && s === 2) || (r === 2 && s === 3);
+					const z = imBand ? 1.2 : 0;
+					if (ende) knubbel(g, 36, 30, sx(s), ry(r), 2.5, { r: 9, mat: TON.tinte, z });
+					else if (!imBand) knubbel(g, 36, 30, sx(s), ry(r), 1.5, { r: 9 });
+					knubbel(g, 12, 5, sx(s), ry(r), 1, { r: 2, mat: ende ? materialKachel : TON.text, z: z + (ende ? 2.5 : imBand ? 0 : 1.5) });
 				}
 			}
 		}
@@ -363,14 +388,14 @@
 		const k = KACHELN[i];
 		const schritt = folienIndex - 6;
 		if (folienIndex === 0) {
-			// ganz im Bild, etwas kleiner: links Fehlerliste und Notizzettel, rechts Trend und Kalender (Datum und Logo bleiben frei)
-			const titel = [{ x: -720, y: -360 }, { x: 760, y: -250 }, { x: -720, y: 390 }, { x: 770, y: 160 }][i];
-			return { x: titel.x, y: titel.y, z: k.z + 3, rx: k.rx * 1.1, ry: k.ry * 1.2, rz: k.rz * 0.7, s: 0.74 };
+			// groß und vom Bildrand angeschnitten: links Fehlerliste und Notizzettel, rechts Trend und Kalender
+			const titel = [{ x: -870, y: -340 }, { x: 830, y: -20 }, { x: -880, y: 400 }, { x: 900, y: 420 }][i];
+			return { x: titel.x, y: titel.y, z: k.z + 3, rx: k.rx * 1.1, ry: k.ry * 1.2, rz: k.rz * 0.7, s: 1.15 };
 		}
 		return { x: k.x - schritt * SCHWENK_X * (1 + k.z / 20), y: k.y + Math.sin(folienIndex * 0.9 + i) * SCHWENK_Y, z: k.z, rx: k.rx, ry: k.ry, rz: k.rz, s: 1 };
 	}
 
-	const KULISSE_DECKKRAFT = { voll: 1, leise: 0.4, aus: 0 };
+	const KULISSE_DECKKRAFT = { voll: 1, leise: 0.28, aus: 0 };
 	let kulisseDeckkraft = { aktuell: 0, von: 0, nach: 1, start: 0 };
 
 	/* ---- Ebene 2: das P ---- */

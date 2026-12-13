@@ -498,7 +498,7 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 /* Thema mit deutlichem Abstand zum Logo, durch eine kurze Linie abgesetzt */
 .titel-thema { top: 668px; font-size: 28px; font-weight: 500; color: var(--cosmic-65); }
 .titel-thema::before { content: ""; display: block; width: 72px; height: 4px; margin: 0 auto 30px; border-radius: 2px; background: var(--aurora); }
-.titel-datum { position: absolute; right: var(--rand); top: 92px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 20px; font-weight: 500; color: var(--cosmic-65); }
+.titel-datum { position: absolute; right: var(--rand); top: 196px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 20px; font-weight: 500; color: var(--cosmic-65); }
 .titel-datum b { font-size: 28px; font-weight: 600; color: var(--cosmic); }
 .titel-namen { position: absolute; left: 0; right: 0; bottom: 96px; display: flex; flex-direction: column; align-items: center; }
 .titel-namen-label { margin-bottom: 6px; font-size: 20px; font-weight: 500; color: var(--cosmic-65); }
@@ -506,7 +506,7 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .titel-namen span + span { position: relative; }
 .titel-namen span + span::before { content: ""; position: absolute; left: -22px; top: 50%; width: 5px; height: 5px; margin-top: -2px; border-radius: 50%; background: var(--cosmic-30); }
 .advinters { position: absolute; height: auto; }
-.advinters--titel { right: var(--rand); bottom: 100px; width: 170px; }
+.advinters--titel { right: var(--rand); top: 72px; width: 150px; }
 
 /* 9.4 Wissen nur im Kopf: im System nur die Meldung; die Lösung steht im Chat und auf einem Zettel. Ist die Kollegin
    nicht da, bleibt die nächste Frage offen. */
