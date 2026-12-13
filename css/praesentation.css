@@ -184,8 +184,13 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 	color: var(--cosmic);
 }
 .marke::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--cosmic-30); }
-.marke--heute { background: var(--cosmic); box-shadow: none; color: #fff; }
-.marke--heute::before { background: #fff; opacity: .55; }
+/* Heute = Problem: Fehlerrot mit Warndreieck wie in der Fehlerliste. Mit Provinter = Aurora. */
+.marke--heute { background: var(--fehler); box-shadow: none; color: #fff; }
+.marke--heute::before { width: 22px; height: 22px; border-radius: 0; background: #fff;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 4.2 2.6 17.6A2 2 0 0 0 4.3 20.6h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z'/%3E%3Cpath d='M12 9.5v4.5M12 17v.3'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 4.2 2.6 17.6A2 2 0 0 0 4.3 20.6h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z'/%3E%3Cpath d='M12 9.5v4.5M12 17v.3'/%3E%3C/svg%3E") center / contain no-repeat; }
+/* Problemstelle: rote Wellenlinie wie ein markierter Fehler */
+.falsch { text-decoration: underline wavy var(--fehler); text-decoration-thickness: .055em; text-underline-offset: .16em; text-decoration-skip-ink: none; }
 .marke--neu { background: var(--aurora); box-shadow: none; color: var(--cosmic); }
 .marke--neu::before { background: var(--cosmic); }
 
@@ -211,6 +216,8 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 	color: var(--cosmic-65);
 }
 
+.hinweis--problem { color: var(--fehler); }
+.hinweis--problem .ic { flex: none; width: 34px; height: 34px; align-self: center; stroke-width: 2; }
 .hinweis {
 	position: absolute;
 	left: var(--rand);
@@ -337,14 +344,16 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .urteil {
 	position: absolute;
 	left: var(--rand);
-	top: 410px;
+	top: 360px;
 	width: 560px;
 	font-size: 80px;
 	line-height: 1;
 	font-weight: 700;
 	letter-spacing: -.035em;
 }
-.urteil::after { content: ""; display: block; width: 96px; height: 8px; margin-top: 26px; border-radius: 4px; background: var(--fehler); }
+.urteil-marke { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; font-size: 26px; font-weight: 600; letter-spacing: 0; color: var(--fehler); }
+.urteil-marke .ic { width: 28px; height: 28px; stroke-width: 2; }
+.urteil-verlust { color: var(--cosmic-50); }
 
 /* ---------- 8 Nachbau Provinter ---------- */
 

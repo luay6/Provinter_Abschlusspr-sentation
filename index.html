@@ -38,6 +38,7 @@
 	<symbol id="i-gezaehlt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></symbol>
 	<symbol id="i-flagge" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
 	<symbol id="i-leeren" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+	<symbol id="i-warnung" viewBox="0 0 24 24"><path d="M10.3 4.2 2.6 17.6A2 2 0 0 0 4.3 20.6h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4.5M12 17v.3"/></symbol>
 	<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
 	<symbol id="i-zeiger" viewBox="0 0 24 24"><path transform="translate(-2.83 -0.92) scale(0.0456)" d="M128 111A45 45 0 0 1 202 74L433 265A39 39 0 0 1 409 335H325A75 75 0 0 0 265 365L213 432A39 39 0 0 1 142 411Z" fill="#001b41"/></symbol>
 	<symbol id="i-zeiger-kreuz" viewBox="0 0 24 24" fill="#001b41" stroke="#001b41" stroke-width="1.6" stroke-linejoin="round"><path d="M6.6 9.4L3.4 12L6.6 14.6Z"/><path d="M6.6 9.4L3.4 12L6.6 14.6Z" transform="rotate(90 12 12)"/><path d="M6.6 9.4L3.4 12L6.6 14.6Z" transform="rotate(180 12 12)"/><path d="M6.6 9.4L3.4 12L6.6 14.6Z" transform="rotate(270 12 12)"/><circle cx="12" cy="12" r="1.6" stroke="none"/></symbol>
@@ -74,7 +75,7 @@
 		<!-- ============ 02 Jede Meldung eine Zeile ============ -->
 		<section class="folie" data-p="weg" data-kulisse="leise" aria-label="Heute: jede Meldung eine Zeile">
 			<p class="marke marke--heute" data-ein>Heute</p>
-			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s">Heute ist jede Meldung eine eigene Zeile.</h2>
+			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s">Heute ist <span class="falsch">jede Meldung eine eigene Zeile</span>.</h2>
 			<p class="unter" data-ein style="top: 520px; --d: .2s">250 Meldungen untereinander. Was zu einem Vertrag gehört, steht verstreut in der Liste.</p>
 			<p class="hinweis" data-schritt="1" style="top: 720px"><i class="farbfleck farbfleck--altblau"></i>Fünf Meldungen, ein Vertrag – an fünf Stellen.</p>
 
@@ -98,7 +99,7 @@
 		<!-- ============ 03 Fünf Fenster ============ -->
 		<section class="folie" data-p="weg" data-kulisse="leise" aria-label="Heute: fünf Fenster">
 			<p class="marke marke--heute" data-ein>Heute</p>
-			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s">Für eine Korrektur: fünf Fenster.</h2>
+			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s">Für eine Korrektur: <span class="falsch">fünf Fenster</span>.</h2>
 			<p class="unter" data-nur="0,1" style="top: 420px; width: 520px">Jedes Fenster einzeln aufrufen. Was im letzten stand, muss man sich merken.</p>
 
 			<ul class="alt-nav" data-ein style="--d: .25s">
@@ -111,16 +112,16 @@
 			</ul>
 
 			<div class="alt-stapel alt-stapel--fuenf" data-schritt="1" data-alt-fenster="gv,vorgaenge,einzelprodukte,vermittler,uebersteuerung"></div>
-			<p class="urteil" data-schritt="2">Suchen statt Bearbeiten.</p>
+			<p class="urteil" data-schritt="2"><span class="urteil-marke"><svg class="ic"><use href="#i-warnung"/></svg>Die Folge</span><span class="falsch">Suchen</span> <span class="urteil-verlust">statt Bearbeiten</span>.</p>
 			<p class="fussnote">Nachbau des PVS-Vergüten-Clients</p>
 		</section>
 
 		<!-- ============ 04 Wissen nur im Kopf ============ -->
 		<section class="folie folie--wissen" data-p="weg" data-kulisse="leise" aria-label="Heute: Wissen nur im Kopf">
 			<p class="marke marke--heute" data-ein>Heute</p>
-			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s">Wie man es löst, steht nirgends.</h2>
+			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s">Wie man es löst, <span class="falsch">steht nirgends</span>.</h2>
 			<p class="unter" data-ein style="top: 420px; --d: .2s">Das System zeigt, was fehlt. Wie man es löst, weiß man aus Erfahrung.</p>
-			<p class="hinweis" data-schritt="1" style="top: 556px">Ist die Erfahrung nicht da, fehlt der Weg.</p>
+			<p class="hinweis hinweis--problem" data-schritt="1" style="top: 556px"><svg class="ic"><use href="#i-warnung"/></svg>Ist die Erfahrung nicht da, fehlt der Weg.</p>
 
 			<div class="wissen">
 				<div class="alt-fenster wissen-zeile" data-ein style="--d: .3s">
