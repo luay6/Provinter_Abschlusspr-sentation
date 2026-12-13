@@ -1566,7 +1566,6 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .folie--ort[data-stand="1"] .ow--gv { transform: translateX(-424px); }
 .folie--ort[data-stand="1"] .ow--vs { opacity: 1; transform: none; }
 .folie--ort[data-stand="1"] .ow { transition: none; }
-.ow-griff { position: absolute; right: 8px; bottom: 8px; width: 14px; height: 14px; border-right: 2px solid var(--cosmic-30); border-bottom: 2px solid var(--cosmic-30); border-radius: 0 0 6px 0; }
 @keyframes ort-liste {
 	0%, 17% { transform: none; height: 640px; box-shadow: var(--schatten-kachel); }
 	18% { transform: none; box-shadow: 0 28px 64px rgba(0, 27, 65, .22); animation-timing-function: var(--hin-her); }
@@ -1580,41 +1579,80 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .folie--ort.aktiv[data-stand="1"] .ow--liste { animation: ort-liste 3.6s linear both; }
 .folie--ort.aktiv[data-stand="1"] .ow--gv { animation: ort-gv 3.6s linear both; }
 .folie--ort.aktiv[data-stand="1"] .ow--vs { animation: ort-vs 3.6s linear both; }
-.ort-dock { position: absolute; left: 446px; top: 732px; display: grid; place-items: center; width: 88px; height: 80px; border-radius: 24px; background: #fff; box-shadow: var(--schatten-kachel); opacity: 0; transform: translateY(16px); transition: opacity .5s var(--aus), transform .8s var(--aus); }
-.ort-dock i { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 18px; background: var(--aurora); }
+.ort-dock { position: absolute; left: 446px; top: 732px; display: grid; place-items: center; width: 88px; height: 80px; opacity: 0; transform: translateY(16px); transition: opacity .5s var(--aus), transform .8s var(--aus); }
+.ort-dock i { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 18px; background: var(--aurora); box-shadow: 0 6px 16px rgba(0, 27, 65, .16); }
 .ort-dock .ic { width: 28px; height: 28px; stroke-width: 2; }
 .folie--ort.aktiv .ort-dock { opacity: 1; transform: none; transition-delay: .9s; }
 @keyframes ort-plus { 0%, 91% { transform: none; } 92%, 95% { transform: scale(.9); } 100% { transform: none; } }
 .folie--ort.aktiv[data-stand="1"] .ort-dock i { animation: ort-plus 3.6s linear both; }
 
-.ow .gvw-kopf { flex: none; }
-.ow .gvw-kopf h3 { font-size: 22px; }
-.ow .gvw-aktion { width: 34px; height: 34px; }
-.ow-zeilen { flex: 1; min-height: 0; padding: 4px 14px; overflow: hidden; }
-.ow-zeile { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 14px; }
-.ow-zeile--gewaehlt { background: var(--aurora-flaeche); }
-.ow-art { flex: none; width: 70px; padding: 0; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--cosmic-30); font-size: 13px; font-style: normal; font-weight: 600; line-height: 24px; text-align: center; color: var(--cosmic-65); }
-.ow-art--fehler { background: var(--cosmic); box-shadow: none; color: #fff; }
-.ow-text { min-width: 0; }
-.ow-text b { display: block; overflow: hidden; font-size: 17px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
-.ow-text small { display: block; font-size: 14px; color: var(--cosmic-65); font-variant-numeric: tabular-nums; }
+/* Widgets im Design der Anwendung (provinter.css, Stand 13.12.2026), etwa 1,2-fach für den Beamer:
+   Kachelkopf mit runden Knöpfen, graue Eingabeflächen, Pillen, Reiter auf grauer Leiste, Bogen als Größengriff. */
+.ow { border-radius: 28px; box-shadow: 0 0 2px rgba(0, 27, 65, .2), 0 18px 40px -20px rgba(0, 27, 65, .18); font-size: 16px; }
+.ow-kopf { flex: none; display: flex; align-items: center; gap: 10px; padding: 18px 18px 10px 24px; }
+.ow-symbol { flex: none; width: 24px; height: 24px; }
+.ow-kopf h3 { flex: 1; min-width: 0; margin: 0 0 0 2px; overflow: hidden; font-size: 23px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; text-overflow: ellipsis; }
+.ow-aktion { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--cosmic-10); border-radius: 50%; font-size: 22px; line-height: 1; }
+.ow-aktion .ic { width: 17px; height: 17px; }
+.ow--liste .ow-aktion--zu, .ow--vs .ow-aktion--zu { display: none; }
+/* Größengriff: Viertelbogen mit dem Mittelpunkt der Kachelecke */
+.ow-griff { position: absolute; right: 5px; bottom: 5px; width: 24px; height: 24px; background: var(--cosmic-30);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 22 22'%3E%3Cpath d='M16.5 0A16.5 16.5 0 0 1 0 16.5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 22 22'%3E%3Cpath d='M16.5 0A16.5 16.5 0 0 1 0 16.5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
 
+.ow-werkzeuge { flex: none; display: flex; align-items: center; gap: 10px; padding: 4px 24px 14px; }
+.ow-suche { display: flex; align-items: center; gap: 8px; flex: 1 1 0; min-width: 0; height: 36px; padding: 0 12px; border-radius: 12px; background: var(--flaeche-gedaempft); font-size: 15px; color: var(--cosmic-50); white-space: nowrap; }
+.ow-suche .ic { flex: none; width: 17px; height: 17px; color: var(--cosmic-65); }
+.ow-suche--wert { color: var(--cosmic); font-variant-numeric: tabular-nums; }
+.ow-auswahl { flex: none; height: 36px; padding: 0 34px 0 14px; border-radius: 12px; background: var(--flaeche-gedaempft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23465579' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 10px center / 16px no-repeat; font-size: 15px; line-height: 36px; }
+.ow-segmente { flex: none; display: flex; padding: 2px; border-radius: 999px; background: var(--flaeche-gedaempft); }
+.ow-segment { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--cosmic-65); }
+.ow-segment .ic { width: 17px; height: 17px; }
+.ow-segment--an { background: #fff; color: var(--cosmic); box-shadow: 0 0 2px rgba(0, 27, 65, .2); }
+
+.ow-tabelle { width: calc(100% - 32px); margin: 0 16px; border-collapse: collapse; font-size: 15px; }
+.ow-tabelle th { padding: 6px 8px; border-bottom: 1px solid var(--cosmic-10); font-weight: 600; text-align: left; white-space: nowrap; }
+.ow-tabelle td { padding: 9px 8px; border-bottom: 1px solid var(--cosmic-10); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ow-tabelle td:nth-child(3) { max-width: 0; width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.ow-tabelle u { text-decoration-color: var(--cosmic-30); text-underline-offset: 3px; }
+.ow-tabelle tr.ow-gewaehlt td { background: var(--aurora-flaeche); }
+.ow-art { display: block; width: 19px; height: 19px; }
+.ow-art--hinweis { color: var(--cosmic-65); }
+.ow-punkt { display: block; width: 10px; height: 10px; margin: 0 auto; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--cosmic-30); }
+.ow-tabelle--vs td:nth-child(2) { text-align: right; }
+.ow-tabelle--vs th:nth-child(2) { text-align: right; }
+.ow-tabelle--vs td:nth-child(3) { max-width: none; width: auto; }
+
+/* Geschäftsvorfall: Fall-Reiter oben auf grauer Leiste, Aktionsleiste, Meldung, Reiter, Feldgruppen */
+.ow-faelle { flex: none; display: flex; align-items: flex-end; gap: 4px; height: 54px; padding: 10px 18px 0; background: var(--cosmic-10); }
+.ow-fall { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 14px 14px 0 0; font-size: 16px; color: var(--cosmic-65); white-space: nowrap; }
+.ow-fall .ic { width: 15px; height: 15px; }
+.ow-fall--aktiv { background: #fff; color: var(--cosmic); font-weight: 600; }
+.ow-fall-stift { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: var(--aurora); }
 .ow-inhalt { display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 14px 22px 0; overflow: hidden; }
-.ow-aktionen { display: flex; gap: 10px; margin-top: auto; padding: 14px 0 20px; }
-.ow-aktionen .gvw-knopf { white-space: nowrap; }
-.ow .gvw-meldung { gap: 10px; font-size: 16px; padding: 8px 8px 8px 10px; }
-.ow .gvw-zum-feld { padding: 4px 14px; font-size: 14px; white-space: nowrap; }
-.ow .gvw-reiter { gap: 0; margin: 10px 0 12px; }
-.ow .gvw-reiter span { padding: 9px 10px; font-size: 15px; }
-.ow .gvw-reiter i { min-width: 20px; margin-left: 6px; padding: 0 5px; font-size: 12px; line-height: 20px; }
-.ow-gruppen { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
-.ow-gruppe { padding: 14px 16px 16px; background: var(--flaeche-gedaempft); border-radius: 20px; }
-.ow-gruppe h4 { margin-bottom: 8px; font-size: 17px; font-weight: 600; }
-.ow .gvw-feld > b { height: 32px; font-size: 15px; }
-.ow .gvw-feld--fehler > b { border: 2px solid var(--fehler); background: var(--fehler-flaeche); }
-.ow-vs { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; padding: 2px 24px 18px; font-size: 17px; line-height: 1.3; }
-.ow-vs dt { color: var(--cosmic-65); }
-.ow-vs dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ow-aktionen { flex: none; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.ow-knopf { display: inline-flex; align-items: center; height: 38px; padding: 0 18px; border-radius: 999px; background: var(--flaeche-gedaempft); font-size: 16px; font-weight: 500; white-space: nowrap; }
+.ow-knopf--primaer { background: var(--cosmic); color: #fff; }
+.ow-knopf--rechts { margin-left: auto; }
+.ow-knopf--klein { height: 32px; padding: 0 14px; margin-left: auto; background: #fff; font-size: 15px; }
+.ow-symbolknopf { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--flaeche-gedaempft); }
+.ow-symbolknopf .ic { width: 18px; height: 18px; }
+.ow-banner { flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 12px; border-left: 5px solid var(--aurora); border-radius: 14px; background: var(--aurora-flaeche); font-size: 15px; }
+.ow-banner-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ow-banner-text b { font-weight: 600; }
+.ow-marke { flex: none; padding: 0 12px; border-radius: 999px; background: var(--cosmic); color: #fff; font-size: 13px; font-weight: 600; line-height: 26px; }
+.ow-reiter { flex: none; display: flex; align-items: flex-end; margin: 14px 0 0; padding: 8px 6px 0; border-radius: 14px 14px 0 0; background: var(--flaeche-gedaempft); overflow: hidden; }
+.ow-reiter span { margin-bottom: 4px; padding: 8px 9px; border-radius: 12px; font-size: 15px; color: var(--cosmic-65); white-space: nowrap; }
+.ow-reiter .aktiv { margin-bottom: 0; padding-bottom: 12px; border-radius: 12px 12px 0 0; background: #fff; color: var(--cosmic); font-weight: 600; }
+.ow-reiter i { display: inline-block; min-width: 20px; margin-left: 6px; padding: 0 5px; border-radius: 999px; background: var(--aurora); font-size: 12px; font-style: normal; font-weight: 600; line-height: 20px; text-align: center; }
+.ow-gruppen { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; padding-top: 14px; }
+.ow-gruppe { padding: 14px 16px 16px; border-radius: 22px; background: var(--flaeche-gedaempft); }
+.ow-gruppe h4 { margin: 0 0 8px; font-size: 17px; font-weight: 600; }
+.ow-feld { display: block; }
+.ow-feld + .ow-feld { margin-top: 8px; }
+.ow-feld > span { display: block; margin-bottom: 5px; font-size: 14px; color: var(--cosmic-65); white-space: nowrap; }
+.ow-feld > b { display: flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 12px; background: #fff; font-size: 15px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.ow-feld--backend > b { background: var(--cosmic-10); color: var(--cosmic-65); }
 
 /* Der Zeiger (Spitze ca. 5/7 px): Kopf greifen und ziehen, Ecke greifen und kleiner ziehen, dann „+“ in der unteren Leiste klicken */
 .ort-zeiger { position: absolute; z-index: 6; left: 485px; top: 765px; width: 36px; height: 36px; opacity: 0; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 3px 4px rgba(0, 27, 65, .25)); pointer-events: none; }

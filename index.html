@@ -25,6 +25,11 @@
 	<symbol id="i-gv" viewBox="0 0 24 24"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
 	<symbol id="i-stift-linie" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></symbol>
 	<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol>
+	<symbol id="i-suche" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.34-4.34"/></symbol>
+	<symbol id="i-alle" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+	<symbol id="i-meldung-fehler" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+	<symbol id="i-meldung-hinweis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+	<symbol id="i-filter" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></symbol>
 	<symbol id="i-gross" viewBox="0 0 24 24"><path d="m15 15 6 6M15 9l6-6M21 16v5h-5M21 8V3h-5M3 16v5h5M3 21l6-6M3 8V3h5M3 3l6 6"/></symbol>
 	<symbol id="i-schloss" viewBox="0 0 24 24"><rect width="16" height="11" x="4" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
 	<symbol id="i-vertrag" viewBox="0 0 24 24"><path d="M13 22h5a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v3.3"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m7.69 16.479 1.29 4.88a.5.5 0 0 1-.698.591l-1.843-.849a1 1 0 0 0-.879.001l-1.846.85a.5.5 0 0 1-.692-.593l1.29-4.88"/><circle cx="6" cy="14" r="3"/></symbol>
@@ -220,75 +225,65 @@
 				<!-- Widgets nebeneinander, frei anordenbar. -->
 				<div class="ort-leiste"><span>Mein Arbeitsplatz</span></div>
 
+				<!-- Nachbau im Design der Anwendung (Stand 13.12.): Kachelkopf mit runden Knöpfen, Suchleiste, Schnellfilter, Tabelle -->
 				<section class="ow ow--liste">
-					<header class="gvw-kopf">
-						<svg class="ic gvw-symbol" viewBox="0 0 24 24"><use href="#i-warnung"/></svg>
-						<h3>Fehlerliste</h3>
-						<span class="gvw-aktion"><svg class="ic" viewBox="0 0 24 24"><use href="#i-pin"/></svg></span>
-					</header>
-					<ul class="ow-zeilen">
-						<li class="ow-zeile ow-zeile--gewaehlt"><i class="ow-art ow-art--fehler">Fehler</i><span class="ow-text"><b>PBD fehlt im Geschäftsvorfall</b><small>KV 0950131/1</small></span></li>
-						<li class="ow-zeile"><i class="ow-art">Hinweis</i><span class="ow-text"><b>Kondition zu Vermittler fehlt</b><small>KV 0950596/2</small></span></li>
-						<li class="ow-zeile"><i class="ow-art ow-art--fehler">Fehler</i><span class="ow-text"><b>Teilungssatz ungültig</b><small>KV 0950216/3</small></span></li>
-						<li class="ow-zeile"><i class="ow-art ow-art--fehler">Fehler</i><span class="ow-text"><b>Einzelprodukt ohne Tarif</b><small>LV 0950483/3</small></span></li>
-						<li class="ow-zeile"><i class="ow-art">Hinweis</i><span class="ow-text"><b>Vorgangsart nicht zulässig</b><small>LV 0950663/1</small></span></li>
-						<li class="ow-zeile"><i class="ow-art ow-art--fehler">Fehler</i><span class="ow-text"><b>Abrechnungs-BD fehlt</b><small>KV 0950273/2</small></span></li>
-						<li class="ow-zeile"><i class="ow-art">Hinweis</i><span class="ow-text"><b>Übersteuerung ohne Bewertung</b><small>LV 0950154/2</small></span></li>
-						<li class="ow-zeile"><i class="ow-art ow-art--fehler">Fehler</i><span class="ow-text"><b>Vermittlerrolle unbekannt</b><small>LV 0950877/2</small></span></li>
-					</ul>
+					<header class="ow-kopf"><svg class="ic ow-symbol" viewBox="0 0 24 24"><use href="#i-warnung"/></svg><h3>Fehlerliste</h3><span class="ow-aktion"><svg class="ic" viewBox="0 0 24 24"><use href="#i-pin"/></svg></span><span class="ow-aktion"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gross"/></svg></span><span class="ow-aktion ow-aktion--zu">×</span></header>
+					<div class="ow-werkzeuge">
+						<span class="ow-suche"><svg class="ic" viewBox="0 0 24 24"><use href="#i-suche"/></svg>VS-Nr. suchen</span>
+						<span class="ow-segmente"><span class="ow-segment ow-segment--an"><svg class="ic" viewBox="0 0 24 24"><use href="#i-alle"/></svg>Alle</span><span class="ow-segment"><svg class="ic" viewBox="0 0 24 24"><use href="#i-meldung-fehler"/></svg></span><span class="ow-segment"><svg class="ic" viewBox="0 0 24 24"><use href="#i-meldung-hinweis"/></svg></span></span>
+					</div>
+					<table class="ow-tabelle">
+						<thead><tr><th>VS-Nr.</th><th>Art</th><th>Meldung</th><th></th></tr></thead>
+						<tbody>
+							<tr class="ow-gewaehlt"><td><u>0950131/1</u></td><td><svg class="ic ow-art" viewBox="0 0 24 24"><use href="#i-meldung-fehler"/></svg></td><td>PBD fehlt im Geschäftsvorfall</td><td><i class="ow-punkt"></i></td></tr>
+							<tr><td><u>0950596/2</u></td><td><svg class="ic ow-art ow-art--hinweis" viewBox="0 0 24 24"><use href="#i-meldung-hinweis"/></svg></td><td>Kondition zu Vermittler fehlt</td><td><i class="ow-punkt"></i></td></tr>
+							<tr><td><u>0950216/3</u></td><td><svg class="ic ow-art" viewBox="0 0 24 24"><use href="#i-meldung-fehler"/></svg></td><td>Teilungssatz ungültig</td><td><i class="ow-punkt"></i></td></tr>
+							<tr><td><u>0950483/3</u></td><td><svg class="ic ow-art" viewBox="0 0 24 24"><use href="#i-meldung-fehler"/></svg></td><td>Einzelprodukt ohne Tarif</td><td><i class="ow-punkt"></i></td></tr>
+							<tr><td><u>0950663/1</u></td><td><svg class="ic ow-art ow-art--hinweis" viewBox="0 0 24 24"><use href="#i-meldung-hinweis"/></svg></td><td>Vorgangsart nicht zulässig</td><td><i class="ow-punkt"></i></td></tr>
+							<tr><td><u>0950273/2</u></td><td><svg class="ic ow-art" viewBox="0 0 24 24"><use href="#i-meldung-fehler"/></svg></td><td>Abrechnungs-BD fehlt</td><td><i class="ow-punkt"></i></td></tr>
+							<tr><td><u>0950154/2</u></td><td><svg class="ic ow-art ow-art--hinweis" viewBox="0 0 24 24"><use href="#i-meldung-hinweis"/></svg></td><td>Übersteuerung ohne Bewertung</td><td><i class="ow-punkt"></i></td></tr>
+							<tr><td><u>0950877/2</u></td><td><svg class="ic ow-art" viewBox="0 0 24 24"><use href="#i-meldung-fehler"/></svg></td><td>Vermittlerrolle unbekannt</td><td><i class="ow-punkt"></i></td></tr>
+						</tbody>
+					</table>
 					<i class="ow-griff" aria-hidden="true"></i>
 				</section>
 
 				<section class="ow ow--gv">
-					<header class="gvw-kopf">
-						<svg class="ic gvw-symbol" viewBox="0 0 24 24"><use href="#i-gv"/></svg>
-						<h3>Geschäftsvorfälle</h3>
-						<span class="gvw-aktion"><svg class="ic" viewBox="0 0 24 24"><use href="#i-pin"/></svg></span>
-						<span class="gvw-aktion"><svg class="ic" viewBox="0 0 24 24"><use href="#i-leeren"/></svg></span>
-					</header>
-					<div class="gvw-faelle">
-						<span class="gvw-fall gvw-fall--aktiv">GV-8100131<i class="gvw-fall-stift"><svg class="ic" viewBox="0 0 24 24"><use href="#i-stift-linie"/></svg></i></span>
-						<span class="gvw-fall">GV-8100094<svg class="ic gvw-schloss" viewBox="0 0 24 24"><use href="#i-schloss"/></svg></span>
-					</div>
+					<header class="ow-kopf"><svg class="ic ow-symbol" viewBox="0 0 24 24"><use href="#i-gv"/></svg><h3>Geschäftsvorfälle</h3><span class="ow-aktion"><svg class="ic" viewBox="0 0 24 24"><use href="#i-pin"/></svg></span><span class="ow-aktion"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gross"/></svg></span><span class="ow-aktion ow-aktion--zu">×</span></header>
+					<div class="ow-faelle"><span class="ow-fall ow-fall--aktiv">GV-8100131<i class="ow-fall-stift"><svg class="ic" viewBox="0 0 24 24"><use href="#i-stift-linie"/></svg></i></span><span class="ow-fall">GV-8100094<svg class="ic" viewBox="0 0 24 24"><use href="#i-schloss"/></svg></span></div>
 					<div class="ow-inhalt">
-						<div class="gvw-meldung"><span class="gvw-marke-fehler">Fehler</span><span><b>PBD fehlt</b> im Geschäftsvorfall</span><span class="gvw-zum-feld">Zum Feld</span></div>
-						<nav class="gvw-reiter">
-							<span class="aktiv">GV und VS<i>!</i></span>
-							<span>Vorgänge</span>
-							<span>Einzelprodukte</span>
-							<span>Vermittler</span>
-							<span>Übersteuerung</span>
-						</nav>
+						<div class="ow-aktionen"><span class="ow-knopf ow-knopf--primaer">Übernehmen</span><span class="ow-knopf">Abschließen</span><span class="ow-symbolknopf"><svg class="ic" viewBox="0 0 24 24"><use href="#i-neustart"/></svg></span><span class="ow-knopf ow-knopf--rechts">Verwerfen</span></div>
+						<div class="ow-banner"><span class="ow-marke">Fehler</span><span class="ow-banner-text"><b>Meldung 986766</b> · PBD fehlt im Geschäftsvorfall</span><span class="ow-knopf ow-knopf--klein">Zum Feld</span></div>
+						<nav class="ow-reiter"><span class="aktiv">GV und VS<i>1</i></span><span>Vorgänge</span><span>Einzelprodukte</span><span>Vermittler</span><span>Übersteuerung</span></nav>
 						<div class="ow-gruppen">
 							<section class="ow-gruppe">
 								<h4>Zuordnung</h4>
-								<label class="gvw-feld"><span>IBD</span><b>20417</b></label>
-								<label class="gvw-feld gvw-feld--fehler"><span>PBD</span><b></b></label>
-								<label class="gvw-feld gvw-feld--backend"><span>OBD</span><b>20400</b></label>
+								<label class="ow-feld"><span>IBD</span><b>20417</b></label>
+								<label class="ow-feld"><span>PBD</span><b></b></label>
+								<label class="ow-feld ow-feld--backend"><span>OBD</span><b>20400</b></label>
 							</section>
 							<section class="ow-gruppe">
 								<h4>Termine</h4>
-								<label class="gvw-feld"><span>Vertragsbeginn</span><b>01.10.2026</b></label>
-								<label class="gvw-feld"><span>Antragsdatum</span><b>12.09.2026</b></label>
-								<label class="gvw-feld"><span>Policierungsdatum</span><b>28.09.2026</b></label>
+								<label class="ow-feld"><span>Vertragsbeginn</span><b>01.10.2026</b></label>
+								<label class="ow-feld"><span>Antragsdatum</span><b>12.09.2026</b></label>
+								<label class="ow-feld"><span>Policierungsdatum</span><b>28.09.2026</b></label>
 							</section>
 						</div>
-						<div class="ow-aktionen"><span class="gvw-knopf gvw-knopf--gefahr">Verwerfen</span><span class="gvw-knopf gvw-knopf--rand">Abschließen</span><span class="gvw-knopf">Übernehmen</span></div>
 					</div>
+					<i class="ow-griff" aria-hidden="true"></i>
 				</section>
 
 				<section class="ow ow--vs">
-					<header class="gvw-kopf">
-						<svg class="ic gvw-symbol" viewBox="0 0 24 24"><use href="#i-vertrag"/></svg>
-						<h3>Versicherungsschein</h3>
-						<span class="gvw-aktion"><svg class="ic" viewBox="0 0 24 24"><use href="#i-pin"/></svg></span>
-					</header>
-					<dl class="ow-vs">
-						<dt>VS-Nr.</dt><dd>0950131/1</dd>
-						<dt>Sparte</dt><dd>KV · K (Kranken)</dd>
-						<dt>Risikobeginn</dt><dd>01.10.2026</dd>
-						<dt>Zahlweise</dt><dd>monatlich</dd>
-					</dl>
+					<header class="ow-kopf"><svg class="ic ow-symbol" viewBox="0 0 24 24"><use href="#i-vertrag"/></svg><h3>Versicherungsschein</h3><span class="ow-aktion"><svg class="ic" viewBox="0 0 24 24"><use href="#i-pin"/></svg></span><span class="ow-aktion"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gross"/></svg></span><span class="ow-aktion ow-aktion--zu">×</span></header>
+					<div class="ow-werkzeuge"><span class="ow-suche ow-suche--wert"><svg class="ic" viewBox="0 0 24 24"><use href="#i-suche"/></svg>0950131/1</span><span class="ow-auswahl">KV</span></div>
+					<table class="ow-tabelle ow-tabelle--vs">
+						<thead><tr><th>Anspruchsart</th><th>Anspruch</th><th>Fälligkeit</th></tr></thead>
+						<tbody>
+							<tr><td>Abschlussprovision</td><td>412,50 €</td><td>01.10.2026</td></tr>
+							<tr><td>Bestandsprovision</td><td>18,20 €</td><td>01.11.2026</td></tr>
+						</tbody>
+					</table>
+					<i class="ow-griff" aria-hidden="true"></i>
 				</section>
 
 				<!-- Untere Leiste des Arbeitsplatzes, nur der Knopf „Widget hinzufügen“ -->
