@@ -322,11 +322,9 @@
 			<h2 class="kopf kopf--schleife" data-ein style="--d: .1s">Provinter lernt von Ihren Besten.</h2>
 
 			<ol class="schleife-liste" data-ein style="--d: .25s">
-				<li data-n="1"><b>Mitschreiben</b><span>Eine Meldung wird gelöst. Provinter merkt sich den Weg, nicht die Person.</span></li>
-				<li data-n="2"><b>Erkennen</b><span>Dreimal derselbe Weg? Dann geht er zur Prüfung.</span></li>
-				<li data-n="3"><b>Freigeben</b><span>Die Fachadministration prüft die Fälle und gibt den Weg frei.</span></li>
-				<li data-n="4"><b>Führen</b><span>Der Smart Tag zeigt das Feld, der Lotse führt hin.</span></li>
-				<li data-n="5"><b>„Passt hier nicht“</b><span>Drei Widersprüche, und der Weg wird neu geprüft.</span></li>
+				<li data-n="1"><b>Lösungsweg erfassen</b><span>Eine Meldung wird gelöst. Provinter schreibt den Weg mit, nicht die Person.</span></li>
+				<li data-n="2"><b>Fachlich freigeben</b><span>Hat sich ein Weg bewährt, prüft die Fachadministration ihn und gibt ihn frei.</span></li>
+				<li data-n="3"><b>Beim nächsten Fall vorschlagen</b><span>Der Smart Tag zeigt das Feld, der Lotse führt hin.</span></li>
 			</ol>
 
 			<div class="schleife-buehne">
@@ -348,7 +346,7 @@
 					<p class="szene-text">Ein Fehler, den die Erfahrenen schon oft gelöst haben.</p>
 				</div>
 
-				<!-- 1: Mitschreiben – Ausschnitt aus dem Widget „Geschäftsvorfälle“ -->
+				<!-- 1: Erfassen – Ausschnitt aus dem Widget „Geschäftsvorfälle“ -->
 				<div class="szene szene--mitschreiben" data-nur="1">
 					<div class="gvw gvw--ausschnitt sichtbar">
 						<div class="gvw-inhalt">
@@ -365,20 +363,8 @@
 					<div class="notiz"><svg class="ic"><use href="#i-stift"/></svg><span><small>Provinter schreibt mit</small>übernommen: PBD</span></div>
 				</div>
 
-				<!-- 2: Erkennen -->
-				<div class="szene szene--erkennen" data-nur="2">
-					<div class="sb-zeile" style="--k: 0"><span class="sb-avatar"><svg class="ic"><use href="#i-gv"/></svg></span><span class="sb-name">Lösung 1</span><span class="sb-meldung"><span class="gvw-marke-fehler">Fehler</span>PBD fehlt im Geschäftsvorfall</span><svg class="ic sb-haken"><use href="#i-haken"/></svg></div>
-					<div class="sb-zeile" style="--k: 1"><span class="sb-avatar"><svg class="ic"><use href="#i-gv"/></svg></span><span class="sb-name">Lösung 2</span><span class="sb-meldung"><span class="gvw-marke-fehler">Fehler</span>PBD fehlt im Geschäftsvorfall</span><svg class="ic sb-haken"><use href="#i-haken"/></svg></div>
-					<div class="sb-zeile" style="--k: 2"><span class="sb-avatar"><svg class="ic"><use href="#i-gv"/></svg></span><span class="sb-name">Lösung 3</span><span class="sb-meldung"><span class="gvw-marke-fehler">Fehler</span>PBD fehlt im Geschäftsvorfall</span><svg class="ic sb-haken"><use href="#i-haken"/></svg></div>
-					<div class="erkannt">
-						<span class="lern-stufen"><i style="--k: 0"></i><i style="--k: 1"></i><i style="--k: 2"></i></span>
-						<span class="erkannt-zahl">3<small>/3</small></span>
-						<span class="erkannt-text">gleiche Lösungen.<br>Der Weg liegt im Prüfkorb.</span>
-					</div>
-				</div>
-
-				<!-- 3: Prüfen – Lern-Monitor „Lösungswege“ der Fachadministration -->
-				<div class="szene szene--pruefen" data-nur="3">
+				<!-- 2: Freigeben – Lern-Monitor „Lösungswege“ der Fachadministration -->
+				<div class="szene szene--pruefen" data-nur="2">
 					<div class="lm">
 						<header class="gvw-kopf"><svg class="ic gvw-symbol"><use href="#i-loesungswege"/></svg><h3>Lösungswege</h3><span class="lm-rolle">Fachadministration</span></header>
 						<div class="lm-inhalt">
@@ -417,8 +403,8 @@
 					<svg class="zeiger zeiger--pruefen"><use href="#i-zeiger"/></svg>
 				</div>
 
-				<!-- 4: Führen -->
-				<div class="szene szene--fuehren" data-nur="4">
+				<!-- 3: Vorschlagen -->
+				<div class="szene szene--fuehren" data-nur="3">
 					<div class="pv-kachel pv-kachel--liste">
 						<div class="pv-kachel-kopf"><span>Fehlerliste</span><small>je Vertrag</small></div>
 						<table class="pv-liste">
@@ -465,28 +451,6 @@
 					<svg class="zeiger zeiger--fuehren"><use href="#i-zeiger"/></svg>
 				</div>
 
-				<!-- 5: Passt hier nicht -->
-				<div class="szene szene--widerspruch" data-nur="5">
-					<div class="ww-tafel tafel--widerspruch">
-						<div class="ww-tafel-kopf"><strong>1 Schritt</strong><small>in 3 von 3 Fällen gelöst</small></div>
-						<ol class="ww-pfosten"><li><span class="ww-nr">1</span><span class="ww-schild ww-schild--klein ww-farbe-0"><span class="ww-koerper"><svg class="ic"><use href="#i-vertrag"/></svg><span class="ww-bereich">Vertragsdaten</span><span class="ww-feld">PBD</span></span><svg class="ww-spitze"><use href="#ww-spitze"/></svg></span></li></ol>
-						<div class="ww-tafel-fuss"><span class="ww-start">Weg starten</span><span class="ww-nein"><svg class="ic"><use href="#i-daumen"/></svg> Passt hier nicht</span></div>
-						<div class="ww-kommentar">
-							<p class="ww-kommentar-label">Was stimmt hier nicht?<small>Kurz und ohne Namen oder Vertragsnummern.</small></p>
-							<p class="ww-kommentar-feld"><span class="tippen tippen--lang">Hier fehlt der Schritt Vorgang.</span></p>
-							<div class="ww-kommentar-aktionen"><span>Abbrechen</span><b>Senden</b></div>
-						</div>
-					</div>
-					<div class="widerspruch">
-						<div class="widerspruch-punkte"><i style="--k: 0"><svg class="ic"><use href="#i-daumen"/></svg></i><i style="--k: 1"><svg class="ic"><use href="#i-daumen"/></svg></i><i style="--k: 2"><svg class="ic"><use href="#i-daumen"/></svg></i></div>
-						<div class="lm-karte lm-karte--zurueck">
-							<p class="lm-grund">Zurück aus dem Betrieb: 3× „Passt hier nicht“</p>
-							<div class="lm-karte-titel"><strong>PBD fehlt im Geschäftsvorfall</strong><span>KV · Meldung 986766</span></div>
-							<div class="lm-weg"><span class="ww-schild ww-schild--klein ww-farbe-0"><span class="ww-koerper"><svg class="ic"><use href="#i-vertrag"/></svg><span class="ww-bereich">Vertragsdaten</span><span class="ww-feld">PBD</span></span><svg class="ww-spitze"><use href="#ww-spitze"/></svg></span></div>
-						</div>
-						<p class="widerspruch-text">Der Weg liegt wieder im Prüfkorb. Die Fachadministration entscheidet neu.</p>
-					</div>
-				</div>
 			</div>
 			<p class="fussnote">Ablauf wie im Prototyp, Beispieldaten</p>
 		</section>
@@ -650,14 +614,6 @@
 			<img class="advinters advinters--team" data-ein style="--d: 1s" src="assets/brand/advinters/advinters-logo-dunkel.svg" alt="advinters">
 		</section>
 
-		<!-- ============ 16 Wir haben noch mehr ============ -->
-		<section class="folie folie--mehr" data-p="weg" data-kulisse="leise" aria-label="Wir haben noch mehr">
-			<p class="marke marke--neu" data-ein>Mit Provinter</p>
-			<h2 class="kopf" data-ein style="--d: .1s">Wir haben noch mehr.</h2>
-			<div class="clips" data-clips></div>
-			<p class="fussnote">Nachbauten aus dem Prototyp, Beispieldaten</p>
-		</section>
-
 		<!-- ============ 17 Schluss ============ -->
 		<section class="folie folie--schluss" data-p="weg" data-thema="dunkel" data-kulisse="aus" aria-label="Vielen Dank">
 			<!-- Provinter als schwebendes Fenster (Videoschleife der echten Anwendung, Beispieldaten), weich rund freigestellt -->
@@ -672,6 +628,45 @@
 			<p class="schluss-satz" data-ein style="--d: .7s">Vielen Dank.</p>
 			<p class="schluss-dank" data-ein style="--d: .9s">Danke für die Zusammenarbeit und Ihr Feedback.</p>
 			<img class="advinters advinters--schluss" data-ein style="--d: 1.1s" src="assets/brand/advinters/advinters-logo-hell.svg" alt="advinters">
+		</section>
+
+		<!-- ============ Reserve: Wir haben noch mehr ============ -->
+		<section class="folie folie--mehr" data-p="weg" data-kulisse="leise" aria-label="Wir haben noch mehr">
+			<p class="marke marke--neu" data-ein>Mit Provinter</p>
+			<h2 class="kopf" data-ein style="--d: .1s">Wir haben noch mehr.</h2>
+			<div class="clips" data-clips></div>
+			<p class="fussnote">Nachbauten aus dem Prototyp, Beispieldaten</p>
+		</section>
+
+		<!-- ============ Reserve: „Passt hier nicht“ (nur bei Fragen) ============ -->
+		<section class="folie folie--schleife folie--reserve" data-p="weg" data-kulisse="leise" aria-label="Passt hier nicht">
+			<p class="marke marke--neu" data-ein>Mit Provinter</p>
+			<h2 class="kopf kopf--schleife" data-ein style="--d: .1s">„Passt hier nicht“.</h2>
+			<p class="unter reserve-unter" data-ein style="--d: .2s">Ein freigegebener Weg bleibt nicht für immer. Nach drei Widersprüchen geht er zurück in den Prüfkorb.</p>
+			<div class="schleife-buehne">
+				<div class="szene szene--widerspruch" data-nur="0">
+					<div class="ww-tafel tafel--widerspruch">
+						<div class="ww-tafel-kopf"><strong>1 Schritt</strong><small>in 3 von 3 Fällen gelöst</small></div>
+						<ol class="ww-pfosten"><li><span class="ww-nr">1</span><span class="ww-schild ww-schild--klein ww-farbe-0"><span class="ww-koerper"><svg class="ic"><use href="#i-vertrag"/></svg><span class="ww-bereich">Vertragsdaten</span><span class="ww-feld">PBD</span></span><svg class="ww-spitze"><use href="#ww-spitze"/></svg></span></li></ol>
+						<div class="ww-tafel-fuss"><span class="ww-start">Weg starten</span><span class="ww-nein"><svg class="ic"><use href="#i-daumen"/></svg> Passt hier nicht</span></div>
+						<div class="ww-kommentar">
+							<p class="ww-kommentar-label">Was stimmt hier nicht?<small>Kurz und ohne Namen oder Vertragsnummern.</small></p>
+							<p class="ww-kommentar-feld"><span class="tippen tippen--lang">Hier fehlt der Schritt Vorgang.</span></p>
+							<div class="ww-kommentar-aktionen"><span>Abbrechen</span><b>Senden</b></div>
+						</div>
+					</div>
+					<div class="widerspruch">
+						<div class="widerspruch-punkte"><i style="--k: 0"><svg class="ic"><use href="#i-daumen"/></svg></i><i style="--k: 1"><svg class="ic"><use href="#i-daumen"/></svg></i><i style="--k: 2"><svg class="ic"><use href="#i-daumen"/></svg></i></div>
+						<div class="lm-karte lm-karte--zurueck">
+							<p class="lm-grund">Zurück aus dem Betrieb: 3× „Passt hier nicht“</p>
+							<div class="lm-karte-titel"><strong>PBD fehlt im Geschäftsvorfall</strong><span>KV · Meldung 986766</span></div>
+							<div class="lm-weg"><span class="ww-schild ww-schild--klein ww-farbe-0"><span class="ww-koerper"><svg class="ic"><use href="#i-vertrag"/></svg><span class="ww-bereich">Vertragsdaten</span><span class="ww-feld">PBD</span></span><svg class="ww-spitze"><use href="#ww-spitze"/></svg></span></div>
+						</div>
+						<p class="widerspruch-text">Der Weg liegt wieder im Prüfkorb. Die Fachadministration entscheidet neu.</p>
+					</div>
+				</div>
+			</div>
+			<p class="fussnote">Ablauf wie im Prototyp, Beispieldaten</p>
 		</section>
 
 	</main>

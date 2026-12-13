@@ -819,6 +819,7 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .folie--schleife[data-stand="5"] li[data-n="5"]::before { background: var(--cosmic); border-color: var(--cosmic); color: #fff; box-shadow: 0 0 0 6px var(--aurora); }
 
 .schleife-buehne { position: absolute; left: 780px; top: 150px; width: 1000px; height: 820px; }
+.reserve-unter { top: 400px; width: 560px; }
 .szene { position: absolute; inset: 0; }
 .szene .pv-kachel--liste { position: absolute; left: 0; top: 130px; width: 1000px; }
 .szene-text { position: absolute; left: 0; top: 540px; font-size: 30px; font-weight: 500; color: var(--cosmic-65); }
