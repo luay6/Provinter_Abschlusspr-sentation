@@ -1399,14 +1399,12 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 }
 .folie--schluss.aktiv .monitor { opacity: 1; transform: none; }
 .monitor::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle closest-side, rgba(170, 196, 255, .12), rgba(170, 196, 255, .04) 60%, transparent 100%); }
-.monitor-leinwand { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* Ersatz ohne WebGL-Video (Datei direkt geöffnet): dasselbe Video flach in einem hellen Rahmen, perspektivisch gedreht */
+/* Schwebendes Fenster: das Video in einem hellen Rahmen, perspektivisch gedreht, atmet kaum merklich */
 .monitor-flach { position: absolute; left: 140px; top: 360px; width: 780px; height: 326px; padding: 12px; border-radius: 18px; background: #f3f4f7;
 	box-shadow: 0 30px 60px rgba(0, 0, 0, .35); transform: perspective(1800px) rotateY(-21deg) rotateX(4deg); visibility: hidden; }
 .monitor-video { display: block; width: 100%; height: 100%; border-radius: 6px; background: #0a0f1a; object-fit: cover; }
 .monitor--flach .monitor-flach { visibility: visible;  animation: monitor-atmen 9s ease-in-out infinite; }
 @keyframes monitor-atmen { 50% { transform: perspective(1800px) rotateY(-19.6deg) rotateX(4.6deg) rotateZ(.25deg) translateY(-7px); } }
-.monitor--flach .monitor-leinwand { display: none; }
 .schluss-satz { position: absolute; left: var(--rand); top: 400px; font-size: 140px; line-height: 1; font-weight: 600; letter-spacing: -.04em; color: #fff; }
 .schluss-zeile { position: absolute; left: var(--rand); top: 590px; font-size: 40px; font-weight: 600; letter-spacing: -.01em; color: var(--aurora); }
 .schluss-dank { position: absolute; left: var(--rand); top: 666px; font-size: 30px; font-weight: 500; color: rgba(255, 255, 255, .82); }
