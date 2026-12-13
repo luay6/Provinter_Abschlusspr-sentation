@@ -169,67 +169,118 @@
 			<p class="fussnote">Testdaten im Prototyp</p>
 		</section>
 
-		<!-- ============ 07 Ein Klick zum Vertrag ============ -->
-		<section class="folie" data-p="weg" data-kulisse="leise" aria-label="Ein Klick zum Vertrag">
-			<p class="marke marke--neu" data-ein>Mit Provinter</p>
-			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s">Ein Klick. Alles an einem Ort.</h2>
-			<p class="unter" data-ein style="top: 420px; width: 560px; --d: .2s">Von der Meldung direkt in den Geschäftsvorfall. Fünf Reiter statt fünf Fenster, „Zum Feld“ springt an die richtige Stelle.</p>
+		<!-- ============ 07 Alles an einem Ort ============ -->
+		<section class="folie folie--ort" data-p="weg" data-kulisse="leise" aria-label="Alles an einem Ort">
+			<p class="marke marke--heute" data-nur="0">Heute</p>
+			<p class="marke marke--neu" data-nur="1,2">Mit Provinter</p>
+			<h2 class="kopf kopf--schmal" data-nur="0">Heute: <span class="falsch">von Fenster zu Fenster</span>.</h2>
+			<h2 class="kopf kopf--schmal" data-nur="1,2">Alles an einem Ort.</h2>
+			<p class="unter ort-unter" data-nur="0">Jede Ansicht ist ein eigenes Fenster. Wer von der Fehlerliste in den Geschäftsvorfall wechselt, verliert die Liste aus den Augen.</p>
+			<p class="unter ort-unter" data-nur="1">Fehlerliste und Geschäftsvorfall liegen nebeneinander. „Zum Feld“ springt an die richtige Stelle.</p>
+			<p class="unter ort-unter" data-nur="2">Jedes Widget lässt sich verschieben und in der Größe ändern. So entsteht der Arbeitsplatz, den die Aufgabe braucht.</p>
 
-			<div class="zusammen">
-				<div class="alt-stapel alt-stapel--mini" data-alt-fenster="gv,vorgaenge,einzelprodukte,vermittler,uebersteuerung" data-ein style="--d: .3s"></div>
+			<div class="ort" data-ein style="--d: .25s">
 
-				<!-- Nachbau des Widgets „Geschäftsvorfälle“ in der Bearbeitung (Aufbau wie in der App, Beispieldaten) -->
-				<div class="gvw" data-schritt="1">
+				<!-- Schritt 0: der alte Client. Eine Navigation, je Klick ein neues Fenster, das vorige ist weg. -->
+				<div class="alt-fenster ort-alt">
+					<div class="alt-titel">PVS-Vergüten – Geschäftsvorfälle bearbeiten</div>
+					<div class="alt-band"></div>
+					<div class="ort-alt-rumpf">
+						<ul class="ort-nav">
+							<li class="ort-nav-kopf">Navigation</li>
+							<li>Fehlerliste</li>
+							<li>GV und VS</li>
+							<li>Vorgänge</li>
+							<li>Einzelprodukte</li>
+							<li>Vermittler</li>
+							<li>Übersteuerung</li>
+						</ul>
+						<div class="ort-alt-flaeche alt-stapel" data-alt-fenster="gv,vorgaenge,einzelprodukte">
+							<div class="alt-fenster alt-fenster--liste">
+								<div class="alt-titel">Fehlerliste – Auskunft und Bearbeitung</div>
+								<div class="alt-band"></div>
+								<div class="alt-anzahl">Fehlerliste: Anzahl 250</div>
+								<table class="alt-tabelle">
+									<thead><tr><th>Sparte</th><th>Vers.schein-Nr.</th><th>Art</th><th>Meldung</th><th>Datum</th></tr></thead>
+									<tbody data-alt-liste="12"></tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Schritte 1 und 2: Provinter. Widgets nebeneinander, frei anordenbar. -->
+				<div class="ort-leiste"><span>Mein Arbeitsplatz</span><i>+</i></div>
+
+				<section class="ow ow--liste">
+					<header class="gvw-kopf">
+						<svg class="ic gvw-symbol" viewBox="0 0 24 24"><use href="#i-warnung"/></svg>
+						<h3>Fehlerliste</h3>
+						<span class="gvw-aktion"><svg class="ic" viewBox="0 0 24 24"><use href="#i-pin"/></svg></span>
+					</header>
+					<ul class="ow-zeilen">
+						<li class="ow-zeile ow-zeile--gewaehlt"><i class="ow-art ow-art--fehler">Fehler</i><span class="ow-text"><b>PBD fehlt im Geschäftsvorfall</b><small>KV 0950131/1</small></span></li>
+						<li class="ow-zeile"><i class="ow-art">Hinweis</i><span class="ow-text"><b>Kondition zu Vermittler fehlt</b><small>KV 0950596/2</small></span></li>
+						<li class="ow-zeile"><i class="ow-art ow-art--fehler">Fehler</i><span class="ow-text"><b>Teilungssatz ungültig</b><small>KV 0950216/3</small></span></li>
+						<li class="ow-zeile"><i class="ow-art ow-art--fehler">Fehler</i><span class="ow-text"><b>Einzelprodukt ohne Tarif</b><small>LV 0950483/3</small></span></li>
+						<li class="ow-zeile"><i class="ow-art">Hinweis</i><span class="ow-text"><b>Vorgangsart nicht zulässig</b><small>LV 0950663/1</small></span></li>
+						<li class="ow-zeile"><i class="ow-art ow-art--fehler">Fehler</i><span class="ow-text"><b>Abrechnungs-BD fehlt</b><small>KV 0950273/2</small></span></li>
+						<li class="ow-zeile"><i class="ow-art">Hinweis</i><span class="ow-text"><b>Übersteuerung ohne Bewertung</b><small>LV 0950154/2</small></span></li>
+						<li class="ow-zeile"><i class="ow-art ow-art--fehler">Fehler</i><span class="ow-text"><b>Vermittlerrolle unbekannt</b><small>LV 0950877/2</small></span></li>
+					</ul>
+				</section>
+
+				<section class="ow ow--gv">
 					<header class="gvw-kopf">
 						<svg class="ic gvw-symbol" viewBox="0 0 24 24"><use href="#i-gv"/></svg>
 						<h3>Geschäftsvorfälle</h3>
 						<span class="gvw-aktion"><svg class="ic" viewBox="0 0 24 24"><use href="#i-pin"/></svg></span>
-						<span class="gvw-aktion"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gross"/></svg></span>
 						<span class="gvw-aktion"><svg class="ic" viewBox="0 0 24 24"><use href="#i-leeren"/></svg></span>
 					</header>
 					<div class="gvw-faelle">
-						<span class="gvw-fall gvw-fall--aktiv">GV-8100131<i class="gvw-fall-stift"><svg class="ic" viewBox="0 0 24 24"><use href="#i-stift-linie"/></svg></i><svg class="ic gvw-zu" viewBox="0 0 24 24"><use href="#i-leeren"/></svg></span>
-						<span class="gvw-fall">GV-8100094<svg class="ic gvw-schloss" viewBox="0 0 24 24"><use href="#i-schloss"/></svg><svg class="ic gvw-zu" viewBox="0 0 24 24"><use href="#i-leeren"/></svg></span>
+						<span class="gvw-fall gvw-fall--aktiv">GV-8100131<i class="gvw-fall-stift"><svg class="ic" viewBox="0 0 24 24"><use href="#i-stift-linie"/></svg></i></span>
+						<span class="gvw-fall">GV-8100094<svg class="ic gvw-schloss" viewBox="0 0 24 24"><use href="#i-schloss"/></svg></span>
 					</div>
-					<div class="gvw-inhalt">
-						<div class="gvw-meldung"><span class="gvw-marke-fehler">Fehler</span><span><b>Meldung 986766</b> · PBD fehlt im Geschäftsvorfall</span><span class="gvw-zum-feld">Zum Feld</span></div>
-						<div class="gvw-kopfzeile"><b>GV-8100131 · 0950131/1 · Krankenversicherung · Beitragsänderung</b><span class="gvw-status"><svg class="ic" viewBox="0 0 24 24"><use href="#i-stift-linie"/></svg>In Bearbeitung</span></div>
+					<div class="ow-inhalt">
+						<div class="gvw-meldung"><span class="gvw-marke-fehler">Fehler</span><span><b>PBD fehlt</b> im Geschäftsvorfall</span><span class="gvw-zum-feld">Zum Feld</span></div>
 						<nav class="gvw-reiter">
-							<span class="aktiv" style="--n: 0">GV und VS<i>!</i></span>
-							<span style="--n: 1">Vorgänge</span>
-							<span style="--n: 2">Einzelprodukte</span>
-							<span style="--n: 3">Vermittler</span>
-							<span style="--n: 4">Übersteuerung</span>
+							<span class="aktiv">GV und VS<i>!</i></span>
+							<span>Vorgänge</span>
+							<span>Einzelprodukte</span>
+							<span>Vermittler</span>
+							<span>Übersteuerung</span>
 						</nav>
-						<div class="gvw-gruppen">
-							<section class="gvw-gruppe" style="--n: 0">
-								<h4>Versicherungsnehmer</h4>
-								<label class="gvw-feld"><span>VN-Name</span><b>Mustermann</b></label>
-								<label class="gvw-feld"><span>VN-Vorname</span><b>Erika</b></label>
-								<label class="gvw-feld"><span>Geburtsdatum</span><b>14.03.1979</b></label>
-								<label class="gvw-feld"><span>Partner-Nr. VN</span><b>4711023</b></label>
+						<div class="ow-gruppen">
+							<section class="ow-gruppe">
+								<h4>Zuordnung</h4>
+								<label class="gvw-feld"><span>IBD</span><b>20417</b></label>
+								<label class="gvw-feld gvw-feld--fehler"><span>PBD</span><b></b></label>
+								<label class="gvw-feld gvw-feld--backend"><span>OBD</span><b>20400</b></label>
 							</section>
-							<section class="gvw-gruppe" style="--n: 1">
+							<section class="ow-gruppe">
 								<h4>Termine</h4>
 								<label class="gvw-feld"><span>Vertragsbeginn</span><b>01.10.2026</b></label>
 								<label class="gvw-feld"><span>Antragsdatum</span><b>12.09.2026</b></label>
 								<label class="gvw-feld"><span>Policierungsdatum</span><b>28.09.2026</b></label>
 							</section>
-							<section class="gvw-gruppe" style="--n: 2">
-								<h4>Zuordnung</h4>
-								<label class="gvw-feld"><span>IBD</span><b>20417</b></label>
-								<label class="gvw-feld gvw-feld--fehler"><span>PBD</span><b></b></label>
-								<label class="gvw-feld gvw-feld--backend"><span>OBD</span><b>20400</b></label>
-								<label class="gvw-feld"><span>Rückbezug zu GV</span><b></b></label>
-								<label class="gvw-feld"><span>Mehrfachvertragsnr. (kurz)</span><b></b></label>
-								<label class="gvw-feld"><span>Mehrfachvertragsnr. (lang)</span><b></b></label>
-							</section>
 						</div>
-						<div class="gvw-aktionen"><span class="gvw-knopf gvw-knopf--gefahr">Verwerfen</span><span class="gvw-knopf gvw-knopf--rand">Abschließen</span><span class="gvw-knopf">Übernehmen</span></div>
+						<div class="ow-aktionen"><span class="gvw-knopf gvw-knopf--gefahr">Verwerfen</span><span class="gvw-knopf gvw-knopf--rand">Abschließen</span><span class="gvw-knopf">Übernehmen</span></div>
 					</div>
-				</div>
+				</section>
+
+				<section class="ow ow--notiz">
+					<header class="gvw-kopf">
+						<svg class="ic gvw-symbol" viewBox="0 0 24 24"><use href="#i-einfuegen"/></svg>
+						<h3>Notizzettel</h3>
+					</header>
+					<p class="ow-notiz"><span>PBD: Wert im Versicherungsschein, Kopfdaten.</span><span>Rückfrage zu 0950468/2 offen.</span></p>
+					<p class="ow-zaehler">56 / 5.000 Zeichen</p>
+				</section>
+
+				<svg class="ort-zeiger" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zeiger"/></svg>
 			</div>
-			<p class="fussnote">Nachbau des Widgets „Geschäftsvorfälle“ mit Beispieldaten</p>
+			<p class="fussnote" data-nur="0">Nachbau des PVS-Vergüten-Clients mit Beispieldaten</p>
+			<p class="fussnote" data-nur="1,2">Nachbau der Widgets „Fehlerliste“, „Geschäftsvorfälle“ und „Notizzettel“ mit Beispieldaten</p>
 		</section>
 
 		<!-- ============ 08 Live-Demo ============ -->

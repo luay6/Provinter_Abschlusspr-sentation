@@ -1418,6 +1418,115 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .schluss-dank { position: absolute; left: var(--rand); top: 666px; font-size: 30px; font-weight: 500; color: rgba(255, 255, 255, .82); }
 .advinters--schluss { right: 140px; bottom: 104px; width: 170px; }
 
+/* 9.8 Alles an einem Ort: der alte Client zeigt ein Fenster nach dem anderen, Provinter alles nebeneinander */
+.ort { position: absolute; left: 800px; top: 110px; width: 980px; height: 860px; }
+.ort-unter { top: 400px; width: 600px; }
+
+/* Schritt 0: eine Navigation, je Klick ein Fenster – das vorige ist sofort weg */
+.ort-alt { position: absolute; left: 0; top: 40px; width: 980px; height: 740px; display: flex; flex-direction: column; filter: saturate(.7) sepia(.1); transition: opacity .5s var(--hin-her), transform .8s var(--aus); }
+.ort-alt .alt-titel { padding: 8px 90px 8px 12px; font-size: 17px; }
+.ort-alt .alt-band { height: 26px; }
+.ort-alt-rumpf { display: flex; flex: 1; min-height: 0; }
+.ort-nav { flex: none; width: 236px; background: #e6e3da; border-right: 1px solid #8f8c84; font: 21px/1.2 var(--alt-schrift); color: #1d1d1d; }
+.ort-nav li { padding: 13px 18px; border-top: 1px solid #c4c1b8; }
+.ort-nav li:first-child { border-top: 0; background: linear-gradient(90deg, #26457a, #8aa3c4); color: #fff; font-weight: bold; }
+.ort-alt-flaeche { position: relative; flex: 1; background: #c9c6bc; overflow: hidden; }
+.ort-alt-flaeche .alt-fenster { position: absolute; width: 480px; transform: scale(1.25); transform-origin: 0 0; opacity: 0; filter: none; }
+.ort-alt-flaeche .alt-fenster:nth-child(1) { left: 18px; top: 22px; }
+.ort-alt-flaeche .alt-fenster:nth-child(2) { left: 62px; top: 70px; }
+.ort-alt-flaeche .alt-fenster:nth-child(3) { left: 24px; top: 120px; }
+.ort-alt-flaeche .alt-fenster:nth-child(4) { left: 70px; top: 40px; }
+.ort-alt-flaeche .alt-tabelle { font-size: 12px; }
+
+/* Harte Schnitte, wie im alten Client: das nächste Fenster ersetzt das vorige ohne Übergang. */
+@keyframes ort-blitz { from { opacity: 1; } to { opacity: 0; } }
+@keyframes ort-bleibt { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ort-nav-blitz { from { background: var(--alt-blau); } to { background: transparent; } }
+@keyframes ort-nav-bleibt { from { background: transparent; } to { background: var(--alt-blau); } }
+.folie--ort[data-stand="0"].aktiv .ort-alt-flaeche .alt-fenster { animation: ort-blitz 1.4s steps(1, end) forwards; }
+.folie--ort[data-stand="0"].aktiv .ort-alt-flaeche .alt-fenster:nth-child(1) { animation-delay: 1.1s; }
+.folie--ort[data-stand="0"].aktiv .ort-alt-flaeche .alt-fenster:nth-child(2) { animation-delay: 2.5s; }
+.folie--ort[data-stand="0"].aktiv .ort-alt-flaeche .alt-fenster:nth-child(3) { animation-delay: 3.9s; }
+.folie--ort[data-stand="0"].aktiv .ort-alt-flaeche .alt-fenster:nth-child(4) { animation: ort-bleibt .01s linear 5.3s forwards; }
+.folie--ort[data-stand="0"].aktiv .ort-nav li:nth-child(n+2) { animation: ort-nav-blitz 1.4s steps(1, end) forwards; }
+.folie--ort[data-stand="0"].aktiv .ort-nav li:nth-child(2) { animation-delay: 1.1s; }
+.folie--ort[data-stand="0"].aktiv .ort-nav li:nth-child(3) { animation-delay: 2.5s; }
+.folie--ort[data-stand="0"].aktiv .ort-nav li:nth-child(4) { animation-delay: 3.9s; }
+.folie--ort[data-stand="0"].aktiv .ort-nav li:nth-child(5) { animation: ort-nav-bleibt .01s linear 5.3s forwards; }
+.folie--ort:not([data-stand="0"]) .ort-alt { opacity: 0; transform: translateX(-36px) scale(.97); pointer-events: none; }
+
+/* Schritte 1 und 2: Widgets in einem Arbeitsplatz */
+.ort-leiste { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 8px; opacity: 0; transform: translateY(-10px); transition: opacity .4s var(--aus), transform .6s var(--aus); }
+.ort-leiste span { padding: 0 20px; border-radius: 999px; background: var(--cosmic); color: #fff; font-size: 19px; font-weight: 600; line-height: 40px; }
+.ort-leiste i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--cosmic-30); font-size: 22px; font-style: normal; color: var(--cosmic-65); }
+.folie--ort:not([data-stand="0"]) .ort-leiste { opacity: 1; transform: none; transition-delay: .2s; }
+
+.ow {
+	position: absolute;
+	display: flex;
+	flex-direction: column;
+	background: #fff;
+	border-radius: 28px;
+	box-shadow: var(--schatten-kachel);
+	overflow: hidden;
+	font-size: 16px;
+	opacity: 0;
+	transform: translateY(28px) scale(.98);
+	transition: opacity .5s var(--aus), transform .9s var(--aus), left 1.1s var(--hin-her), top 1.1s var(--hin-her), width 1.1s var(--hin-her), height 1.1s var(--hin-her);
+}
+.ow--liste { left: 0; top: 64px; width: 400px; height: 640px; }
+.ow--gv { left: 424px; top: 64px; width: 556px; height: 640px; }
+.ow--notiz { left: 624px; top: 488px; width: 356px; height: 216px; }
+.folie--ort:not([data-stand="0"]) .ow--liste, .folie--ort:not([data-stand="0"]) .ow--gv { opacity: 1; transform: none; }
+.folie--ort[data-stand="1"] .ow--liste { transition-delay: .15s; }
+.folie--ort[data-stand="1"] .ow--gv { transition-delay: .35s; }
+.folie--ort[data-stand="2"] .ow--liste { left: 624px; width: 356px; height: 400px; transition-delay: 0s, 0s, .55s, .55s, .55s, .55s; }
+.folie--ort[data-stand="2"] .ow--gv { left: 0; width: 600px; height: 640px; transition-delay: 0s, 0s, .55s, .55s, .55s, .55s; }
+.folie--ort[data-stand="2"] .ow--notiz { opacity: 1; transform: none; left: 624px; top: 488px; transition-delay: 1.7s, 1.7s, 0s, 0s, 0s, 0s; }
+
+.ow .gvw-kopf { flex: none; }
+.ow .gvw-kopf h3 { font-size: 22px; }
+.ow .gvw-aktion { width: 34px; height: 34px; }
+.ow-zeilen { flex: 1; min-height: 0; padding: 4px 14px; overflow: hidden; }
+.ow-zeile { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 14px; }
+.ow-zeile--gewaehlt { background: var(--aurora-flaeche); }
+.ow-art { flex: none; width: 70px; padding: 0; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--cosmic-30); font-size: 13px; font-style: normal; font-weight: 600; line-height: 24px; text-align: center; color: var(--cosmic-65); }
+.ow-art--fehler { background: var(--cosmic); box-shadow: none; color: #fff; }
+.ow-text { min-width: 0; }
+.ow-text b { display: block; overflow: hidden; font-size: 17px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.ow-text small { display: block; font-size: 14px; color: var(--cosmic-65); font-variant-numeric: tabular-nums; }
+
+.ow-inhalt { display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 14px 22px 0; overflow: hidden; }
+.ow-aktionen { display: flex; gap: 10px; margin-top: auto; padding: 14px 0 20px; }
+.ow-aktionen .gvw-knopf { white-space: nowrap; }
+.ow .gvw-meldung { gap: 10px; font-size: 16px; padding: 8px 8px 8px 10px; }
+.ow .gvw-zum-feld { padding: 4px 14px; font-size: 14px; white-space: nowrap; }
+.ow .gvw-reiter { gap: 0; margin: 10px 0 12px; }
+.ow .gvw-reiter span { padding: 9px 10px; font-size: 15px; }
+.ow .gvw-reiter i { min-width: 20px; margin-left: 6px; padding: 0 5px; font-size: 12px; line-height: 20px; }
+.ow-gruppen { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.ow-gruppe { padding: 14px 16px 16px; background: var(--flaeche-gedaempft); border-radius: 20px; }
+.ow-gruppe h4 { margin-bottom: 8px; font-size: 17px; font-weight: 600; }
+.ow .gvw-feld > b { height: 32px; font-size: 15px; }
+.ow .gvw-feld--fehler > b { border: 2px solid var(--fehler); background: var(--fehler-flaeche); }
+.ow-notiz { flex: 1; padding: 2px 24px 0; font-size: 18px; line-height: 1.35; }
+.ow-notiz span { display: block; margin-bottom: 8px; }
+.ow-zaehler { padding: 0 24px 18px; font-size: 14px; color: var(--cosmic-65); font-variant-numeric: tabular-nums; }
+
+/* Der Zeiger packt die Fehlerliste und schiebt sie an einen anderen Platz */
+.ort-zeiger { position: absolute; z-index: 6; left: 230px; top: 98px; width: 36px; height: 36px; opacity: 0; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 3px 4px rgba(0, 27, 65, .25)); pointer-events: none; }
+@keyframes ort-greifen {
+	0% { left: 230px; top: 98px; opacity: 0; transform: none; }
+	12% { left: 230px; top: 98px; opacity: 1; transform: none; }
+	16% { transform: scale(.82); }
+	18% { left: 230px; top: 98px; transform: scale(.82); animation-timing-function: var(--hin-her); }
+	52% { left: 854px; top: 98px; transform: scale(.82); }
+	56% { left: 854px; top: 98px; transform: none; }
+	88% { left: 854px; top: 98px; opacity: 1; }
+	100% { left: 854px; top: 98px; opacity: 0; }
+}
+.folie--ort[data-stand="2"].aktiv .ort-zeiger { animation: ort-greifen 3.4s linear .1s forwards; }
+
 /* ---------- 10 Reduzierte Bewegung, Prüfbilder ---------- */
 
 @media (prefers-reduced-motion: reduce) {
