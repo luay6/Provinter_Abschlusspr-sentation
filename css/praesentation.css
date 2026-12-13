@@ -1558,9 +1558,9 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .folie--ort.aktiv .ow--liste, .folie--ort.aktiv .ow--gv { opacity: 1; transform: none; }
 .folie--ort[data-stand="0"] .ow--liste { transition-delay: .55s; }
 .folie--ort[data-stand="0"] .ow--gv { transition-delay: .75s; }
-/* Schritt 1: wie in der Anwendung. Ein Zeitstrahl (5 s) für Zeiger und Widgets, damit alles genau zusammen läuft:
+/* Schritt 1: wie in der Anwendung. Ein Zeitstrahl (3,6 s) für Zeiger und Widgets, damit alles genau zusammen läuft:
    Kopf greifen, Fehlerliste nach rechts ziehen (der GV rückt nach links), loslassen; an der Ecke kleiner ziehen;
-   mit „+“ den Versicherungsschein dazuholen. Kein Ausblenden beim Verschieben. */
+   mit „+“ unten den Versicherungsschein dazuholen. Kein Ausblenden beim Verschieben. */
 .ow--vs { left: 580px; width: 400px; transform-origin: 0 0; }
 .folie--ort[data-stand="1"] .ow--liste { z-index: 3; height: 380px; transform: translateX(580px); }
 .folie--ort[data-stand="1"] .ow--gv { transform: translateX(-424px); }
@@ -1577,11 +1577,15 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 }
 @keyframes ort-gv { 0%, 24% { transform: none; animation-timing-function: var(--hin-her); } 44%, 100% { transform: translateX(-424px); } }
 @keyframes ort-vs { 0%, 94% { opacity: 0; transform: scale(.96); } 99%, 100% { opacity: 1; transform: none; } }
-.folie--ort.aktiv[data-stand="1"] .ow--liste { animation: ort-liste 5s linear both; }
-.folie--ort.aktiv[data-stand="1"] .ow--gv { animation: ort-gv 5s linear both; }
-.folie--ort.aktiv[data-stand="1"] .ow--vs { animation: ort-vs 5s linear both; }
-@keyframes ort-plus { 0%, 91% { background: transparent; } 92%, 96% { background: var(--cosmic-10); } 100% { background: transparent; } }
-.folie--ort.aktiv[data-stand="1"] .ort-leiste i { animation: ort-plus 5s linear both; }
+.folie--ort.aktiv[data-stand="1"] .ow--liste { animation: ort-liste 3.6s linear both; }
+.folie--ort.aktiv[data-stand="1"] .ow--gv { animation: ort-gv 3.6s linear both; }
+.folie--ort.aktiv[data-stand="1"] .ow--vs { animation: ort-vs 3.6s linear both; }
+.ort-dock { position: absolute; left: 446px; top: 732px; display: grid; place-items: center; width: 88px; height: 80px; border-radius: 24px; background: #fff; box-shadow: var(--schatten-kachel); opacity: 0; transform: translateY(16px); transition: opacity .5s var(--aus), transform .8s var(--aus); }
+.ort-dock i { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 18px; background: var(--aurora); }
+.ort-dock .ic { width: 28px; height: 28px; stroke-width: 2; }
+.folie--ort.aktiv .ort-dock { opacity: 1; transform: none; transition-delay: .9s; }
+@keyframes ort-plus { 0%, 91% { transform: none; } 92%, 95% { transform: scale(.9); } 100% { transform: none; } }
+.folie--ort.aktiv[data-stand="1"] .ort-dock i { animation: ort-plus 3.6s linear both; }
 
 .ow .gvw-kopf { flex: none; }
 .ow .gvw-kopf h3 { font-size: 22px; }
@@ -1612,8 +1616,8 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .ow-vs dt { color: var(--cosmic-65); }
 .ow-vs dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 
-/* Der Zeiger (Spitze ca. 5/7 px): Kopf greifen und ziehen, Ecke greifen und kleiner ziehen, dann „+“ klicken */
-.ort-zeiger { position: absolute; z-index: 6; left: 209px; top: 14px; width: 36px; height: 36px; opacity: 0; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 3px 4px rgba(0, 27, 65, .25)); pointer-events: none; }
+/* Der Zeiger (Spitze ca. 5/7 px): Kopf greifen und ziehen, Ecke greifen und kleiner ziehen, dann „+“ in der unteren Leiste klicken */
+.ort-zeiger { position: absolute; z-index: 6; left: 485px; top: 765px; width: 36px; height: 36px; opacity: 0; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 3px 4px rgba(0, 27, 65, .25)); pointer-events: none; }
 @keyframes ort-greifen {
 	0% { left: 420px; top: 520px; opacity: 0; transform: none; }
 	6% { left: 420px; top: 520px; opacity: 1; transform: none; animation-timing-function: var(--hin-her); }
@@ -1625,12 +1629,12 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 	60% { left: 967px; top: 691px; transform: scale(.85); animation-timing-function: var(--hin-her); }
 	78% { left: 967px; top: 431px; transform: scale(.85); }
 	80% { left: 967px; top: 431px; transform: none; animation-timing-function: var(--hin-her); }
-	90% { left: 209px; top: 14px; transform: none; }
-	92% { left: 209px; top: 14px; transform: scale(.85); }
-	94%, 100% { left: 209px; top: 14px; transform: none; opacity: 1; }
+	90% { left: 485px; top: 765px; transform: none; }
+	92% { left: 485px; top: 765px; transform: scale(.85); }
+	94%, 100% { left: 485px; top: 765px; transform: none; opacity: 1; }
 }
 .folie--ort[data-stand="1"] .ort-zeiger { opacity: 1; }
-.folie--ort.aktiv[data-stand="1"] .ort-zeiger { animation: ort-greifen 5s linear both; }
+.folie--ort.aktiv[data-stand="1"] .ort-zeiger { animation: ort-greifen 3.6s linear both; }
 
 /* 9.9 Übersicht: Vorschaubilder aller Folien, Schritte zum Anspringen (js/uebersicht.js) */
 #uebersicht {
