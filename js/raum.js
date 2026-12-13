@@ -251,11 +251,11 @@
 		return new THREE.MeshPhysicalMaterial({ color: farbe, roughness: rauheit, metalness: 0, sheen: 0.2, sheenRoughness: 0.7, sheenColor: 0xffffff, envMapIntensity: 0.6 });
 	}
 	const TON = {
-		flaeche: ton(0xf0f2f6, 0.85),  // vertiefte Flächen: Tabellenkopf, Schreibfeld
-		text: ton(0xdde1e8, 0.8),      // Fließtext als feine Linien
-		tinte: ton(0xa4adbd, 0.75),     // Überschriften, Werte, Auswahl (Cosmic, gedämpft)
-		tag: ton(0xe5eaf2, 0.8),      // Smart Tag
-		auswahl: ton(0xf5f4d8, 0.85)    // markierte Zeile (Aurora, sehr hell)
+		flaeche: ton(0xf3f5f8, 0.85),  // vertiefte Flächen: Tabellenkopf, Schreibfeld
+		text: ton(0xe6e9ee, 0.8),      // Fließtext als feine Linien
+		tinte: ton(0xc0c7d3, 0.75),     // Überschriften, Werte, Auswahl (Cosmic, gedämpft)
+		tag: ton(0xebeff5, 0.8),      // Smart Tag
+		auswahl: ton(0xf7f6e2, 0.85)    // markierte Zeile (Aurora, sehr hell)
 	};
 
 	// Smart-Tag-Form wie in Provinter: links gerundet, rechts eine Spitze.
@@ -388,8 +388,8 @@
 		const k = KACHELN[i];
 		const schritt = folienIndex - 6;
 		if (folienIndex === 0) {
-			// groß und vom Bildrand angeschnitten: links Fehlerliste und Notizzettel, rechts Trend und Kalender
-			const titel = [{ x: -900, y: -330 }, { x: 880, y: -30 }, { x: -900, y: 420 }, { x: 950, y: 430 }][i];
+			// zwei Kacheln, groß und vom Bildrand angeschnitten: Fehlerliste unten links, Trend oben rechts; Notizzettel und Kalender außerhalb des Bildes
+			const titel = [{ x: -930, y: 440 }, { x: 870, y: -170 }, { x: -1700, y: 900 }, { x: 1750, y: 950 }][i];
 			return { x: titel.x, y: titel.y, z: k.z + 3, rx: k.rx * 1.1, ry: k.ry * 1.2, rz: k.rz * 0.7, s: 1.35 };
 		}
 		return { x: k.x - schritt * SCHWENK_X * (1 + k.z / 20), y: k.y + Math.sin(folienIndex * 0.9 + i) * SCHWENK_Y, z: k.z, rx: k.rx, ry: k.ry, rz: k.rz, s: 1 };

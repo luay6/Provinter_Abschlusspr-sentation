@@ -498,7 +498,7 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 /* Thema mit deutlichem Abstand zum Logo, durch eine kurze Linie abgesetzt */
 .titel-thema { top: 668px; font-size: 28px; font-weight: 500; color: var(--cosmic-65); }
 .titel-thema::before { content: ""; display: block; width: 72px; height: 4px; margin: 0 auto 30px; border-radius: 2px; background: var(--aurora); }
-.titel-datum { position: absolute; right: var(--rand); top: 196px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 20px; font-weight: 500; color: var(--cosmic-65); }
+.titel-datum { position: absolute; right: var(--rand); top: 92px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 20px; font-weight: 500; color: var(--cosmic-65); }
 .titel-datum b { font-size: 28px; font-weight: 600; color: var(--cosmic); }
 .titel-namen { position: absolute; left: 0; right: 0; bottom: 96px; display: flex; flex-direction: column; align-items: center; }
 .titel-namen-label { margin-bottom: 6px; font-size: 20px; font-weight: 500; color: var(--cosmic-65); }
@@ -506,7 +506,9 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .titel-namen span + span { position: relative; }
 .titel-namen span + span::before { content: ""; position: absolute; left: -22px; top: 50%; width: 5px; height: 5px; margin-top: -2px; border-radius: 50%; background: var(--cosmic-30); }
 .advinters { position: absolute; height: auto; }
-.advinters--titel { right: var(--rand); top: 72px; width: 150px; }
+.advinters--titel { right: var(--rand); bottom: 96px; width: 170px; }
+.titel-namen p.titel-technik { display: block; margin-top: 14px; font-size: 20px; font-weight: 500; letter-spacing: 0; color: var(--cosmic-65); }
+.titel-technik b { margin-left: 8px; font-size: 24px; font-weight: 600; color: var(--cosmic); }
 
 /* 9.4 Wissen nur im Kopf: im System nur die Meldung; die Lösung steht im Chat und auf einem Zettel. Ist die Kollegin
    nicht da, bleibt die nächste Frage offen. */
@@ -981,16 +983,17 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 
 /* 9.9 Live-Demo */
 /* Personas der Live-Demo: rundes 3D-Porträt, Rolle, wer sie spielt, was sie in der Demo tut */
-.personas { position: absolute; left: 960px; top: 280px; display: flex; gap: 80px; margin: 0; padding: 0; list-style: none; }
-.persona { display: flex; flex-direction: column; width: 360px; color: #fff; }
+.persona { position: absolute; top: 250px; display: flex; flex-direction: column; align-items: center; width: 380px; text-align: center; color: #fff; }
+.persona--links { left: 150px; }
+.persona--rechts { right: 150px; }
 .persona img { width: 300px; height: 300px; margin-bottom: 32px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 6px rgba(255, 255, 255, .08), 0 24px 48px rgba(0, 0, 0, .35); }
 .persona b { font-size: 40px; line-height: 1.1; font-weight: 600; letter-spacing: -.015em; }
 .persona-name { margin-top: 8px; font-size: 24px; font-weight: 500; color: var(--aurora); }
 .persona-tut { margin-top: 16px; font-size: 24px; line-height: 1.35; color: rgba(255, 255, 255, .78); }
-.demo-logo { position: absolute; left: calc(var(--rand) - 12px); top: 330px; height: 76px; }
-.demo-wort { position: absolute; left: var(--rand); top: 452px; margin: 0; font-size: 96px; line-height: 1; font-weight: 600; letter-spacing: -.03em; color: #fff; }
-.demo-zeile { position: absolute; left: var(--rand); top: 580px; width: 780px; margin: 0; font-size: 30px; line-height: 1.35; font-weight: 500; color: rgba(255, 255, 255, .82); }
-.demo-einladung { position: absolute; left: var(--rand); top: 644px; margin: 0; font-size: 32px; font-weight: 600; color: var(--aurora); }
+.demo-logo { position: absolute; left: 50%; top: 330px; height: 76px; transform: translateX(-50%); }
+.demo-wort { position: absolute; left: 560px; right: 560px; top: 452px; margin: 0; font-size: 96px; line-height: 1; font-weight: 600; letter-spacing: -.03em; text-align: center; color: #fff; }
+.demo-zeile { position: absolute; left: 560px; right: 560px; top: 580px; margin: 0; font-size: 28px; line-height: 1.35; font-weight: 500; text-align: center; color: rgba(255, 255, 255, .82); }
+.demo-einladung { position: absolute; left: 560px; right: 560px; top: 680px; margin: 0; font-size: 32px; font-weight: 600; text-align: center; color: var(--aurora); }
 
 /* 9.10 Arbeitsplatz nach Maß */
 .vorteile { position: absolute; left: var(--rand); top: 330px; width: 560px; }
@@ -1205,19 +1208,17 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 	mask-image: radial-gradient(circle var(--sr) at var(--sx) var(--sy), #000 68%, transparent 100%);
 }
 .folie--team.aktiv .team-gruppe { animation: team-auftritt .9s var(--aus) both; }
-.folie--team.aktiv .team-gruppe-licht { animation: team-licht 7s var(--hin-her) both; }
-.folie--team.aktiv .team-gruppe-grund { animation: team-grund 7s linear both; }
+/* Lichtkegel je Aufbauschritt: 1–5 je eine Person, 0 und 6 alle. Übergang über die registrierten Eigenschaften. */
+.team-gruppe-licht { transition: --sx .8s var(--hin-her), --sy .8s var(--hin-her), --sr .8s var(--hin-her); }
+.team-gruppe-grund { transition: opacity .6s var(--hin-her); }
+.folie--team[data-stand="1"] .team-gruppe-licht { --sx: 35%; --sy: 10%; --sr: 140px; }
+.folie--team[data-stand="2"] .team-gruppe-licht { --sx: 55.5%; --sy: 13%; --sr: 140px; }
+.folie--team[data-stand="3"] .team-gruppe-licht { --sx: 89%; --sy: 15%; --sr: 130px; }
+.folie--team[data-stand="4"] .team-gruppe-licht { --sx: 33.5%; --sy: 36%; --sr: 170px; }
+.folie--team[data-stand="5"] .team-gruppe-licht { --sx: 76%; --sy: 36%; --sr: 170px; }
+.folie--team:is([data-stand="0"], [data-stand="6"]) .team-gruppe-grund { opacity: 1; }
+.team-alle { display: none; }
 @keyframes team-auftritt { from { opacity: 0; transform: translateY(40px); } }
-@keyframes team-grund { 0%, 85% { opacity: .22; } 100% { opacity: 1; } }
-@keyframes team-licht {
-	0% { --sx: 35%; --sy: 10%; --sr: 0px; }
-	12.9%, 25.7% { --sx: 35%; --sy: 10%; --sr: 140px; }
-	30%, 41.4% { --sx: 55.5%; --sy: 13%; --sr: 140px; }
-	45.7%, 57.1% { --sx: 89%; --sy: 15%; --sr: 130px; }
-	61.4%, 72.9% { --sx: 33.5%; --sy: 36%; --sr: 170px; }
-	77.1%, 88.6% { --sx: 76%; --sy: 36%; --sr: 170px; }
-	100% { --sx: 55%; --sy: 45%; --sr: 1400px; }
-}
 
 /* Namen: Punkt auf dem Gesicht, Linie zieht heraus, Name und Rolle folgen. Jede Person zu ihrer Zeit --t. */
 .team-namen { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
@@ -1229,23 +1230,21 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .tn-linie { position: absolute; display: block; height: 2px; background: var(--cosmic); }
 .tn--oben .tn-linie { width: 2px; }
 .tn-punkt { position: absolute; display: block; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--aurora); box-shadow: 0 0 0 3px var(--cosmic); }
-.folie--team.aktiv .tn-punkt { animation: tn-punkt .35s var(--aus) var(--t) both; }
-.folie--team.aktiv .tn-linie { animation: tn-linie .4s var(--aus) calc(var(--t) + .12s) both; }
-.folie--team.aktiv .tn-text b { animation: tn-name .5s var(--aus) calc(var(--t) + .3s) both; }
-.folie--team.aktiv .tn-text span { animation: tn-rolle .5s var(--aus) calc(var(--t) + .42s) both; }
+.tn-punkt { transform: scale(0); transition: transform .3s var(--aus); }
+.tn-linie { transform: scale(0); transition: transform .35s var(--aus); }
+.tn-text b, .tn-text span { opacity: 0; transform: translate(var(--weg, 0), var(--weg-y, 0)); transition: opacity .35s var(--aus), transform .45s var(--aus); }
+.tn.sichtbar .tn-punkt { transform: none; }
+.tn.sichtbar .tn-linie { transform: none; transition-delay: .12s; }
+.tn.sichtbar .tn-text b { opacity: 1; transform: none; transition-delay: .3s; }
+.tn.sichtbar .tn-text span { opacity: 1; transform: none; transition-delay: .42s; }
 .tn--links .tn-linie { transform-origin: 100% 50%; }
 .tn--rechts .tn-linie { transform-origin: 0 50%; }
 .tn--oben .tn-linie { transform-origin: 50% 100%; }
-@keyframes tn-punkt { from { transform: scale(0); } }
-@keyframes tn-linie { from { transform: scale(0); } }
-@keyframes tn-name { from { opacity: 0; transform: translateX(var(--weg, 0)) translateY(var(--weg-y, 0)); } }
-@keyframes tn-rolle { from { opacity: 0; } }
 .tn--links { --weg: 24px; }
 .tn--rechts { --weg: -24px; }
 .tn--oben { --weg-y: 16px; }
 
 .team-titel { position: absolute; left: var(--rand); top: 790px; margin: 0; font-size: 84px; line-height: 1; font-weight: 600; letter-spacing: -.03em; }
-.folie--team.aktiv .team-titel { animation: tn-rolle .8s var(--aus) 6.2s both; }
 .team-stern { display: inline-block; width: .42em; height: .42em; margin-left: .06em; vertical-align: top; }
 .advinters--team { right: var(--rand); bottom: 96px; width: 170px; }
 
