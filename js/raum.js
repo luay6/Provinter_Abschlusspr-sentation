@@ -401,22 +401,150 @@
 	/* ---- Ebene 2: das P ---- */
 
 	const szeneP = new THREE.Scene();
-	szeneP.environment = studio(rendererP, 0x8890a8);
+	// Umgebung: siehe folienStudio weiter unten
 	szeneP.add(new THREE.HemisphereLight(0xfffdf2, 0x8e96ad, 0.5));
 	{
 		const licht = new THREE.DirectionalLight(0xfffaf0, 0.55);
 		licht.position.set(-6, 9, 11);
 		szeneP.add(licht);
 	}
-	// Runde, weiche Kanten: tiefe Fase, die tangential in Deckel und Seiten übergeht.
-	const geoP = glatteNormalen(normieren(new THREE.ExtrudeGeometry(formenAusPfad(PFAD), {
-		depth: 8, curveSegments: 64, bevelEnabled: true, bevelThickness: 7, bevelSize: 7, bevelOffset: -7, bevelSegments: 16
-	})));
+	/* Das P als aufgeblasener Folienballon: Vorder- und Rückseite als Höhenfeld über dem echten Umriss
+	   (kissenförmig, zur Naht hin mit Falten), dazu eine gekräuselte Schweißnaht rundum. Höhe 1, zentriert. */
+	function ballonP(formen) {
+		let polys = formen.map((f) => f.getPoints(90));
+		const alle = polys.flat();
+		const minX = Math.min(...alle.map((p) => p.x)), maxX = Math.max(...alle.map((p) => p.x));
+		const minY = Math.min(...alle.map((p) => p.y)), maxY = Math.max(...alle.map((p) => p.y));
+		const hoehe = maxY - minY, mx = (minX + maxX) / 2, my = (minY + maxY) / 2;
+		polys = polys.map((pl) => pl.map((p) => new THREE.Vector2((p.x - mx) / hoehe, (p.y - my) / hoehe)));
+		const breite = (maxX - minX) / hoehe;
+		// Bogenlänge je Umrisspunkt (für die Falten entlang der Naht)
+		const laengen = polys.map((pl) => { const l = [0]; for (let i = 1; i < pl.length; i++) l.push(l[i - 1] + pl[i].distanceTo(pl[i - 1])); return l; });
+
+		function innen(x, y) {
+			let drin = false;
+			for (const pl of polys) {
+				for (let i = 0, j = pl.length - 1; i < pl.length; j = i++) {
+					const a = pl[i], b = pl[j];
+					if ((a.y > y) !== (b.y > y) && x < (b.x - a.x) * (y - a.y) / (b.y - a.y) + a.x) drin = !drin;
+				}
+			}
+			return drin;
+		}
+		function abstand(x, y) {
+			let best = Infinity, bogen = 0;
+			polys.forEach((pl, k) => {
+				for (let i = 0; i < pl.length - 1; i++) {
+					const a = pl[i], b = pl[i + 1];
+					const dx = b.x - a.x, dy = b.y - a.y, ll = dx * dx + dy * dy || 1e-9;
+					const u = Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / ll));
+					const qx = a.x + u * dx - x, qy = a.y + u * dy - y, d = qx * qx + qy * qy;
+					if (d < best) { best = d; bogen = laengen[k][i] + u * Math.sqrt(ll) + k * 10; }
+				}
+			});
+			return [Math.sqrt(best), bogen];
+		}
+
+		const R = 0.0045, D = 0.2, HOCH = 0.11;
+		const nx = Math.ceil((breite + 0.04) / R), ny = Math.ceil(1.04 / R);
+		const x0 = -breite / 2 - 0.02, y0 = -0.52;
+		const pos = [], idx = [], drin = new Int8Array((nx + 1) * (ny + 1)), hoehen = new Float32Array((nx + 1) * (ny + 1));
+		for (let j = 0; j <= ny; j++) {
+			for (let i = 0; i <= nx; i++) {
+				const x = x0 + i * R, y = y0 + j * R, k = j * (nx + 1) + i;
+				if (!innen(x, y)) continue;
+				drin[k] = 1;
+				const [d, bogen] = abstand(x, y);
+				const t = Math.min(1, d / D);
+				let h = HOCH * Math.sqrt(1 - (1 - t) * (1 - t));           // kissenförmig: flache Mitte, weicher Abfall
+				h *= 1 - 0.05 * Math.pow(1 - t, 4) * (0.5 + 0.5 * Math.cos(bogen * 2 * Math.PI / 0.055)); // feine Falten nur direkt an der Naht
+				hoehen[k] = h;
+			}
+		}
+		// Glätten: nimmt die Grate der Abstandsfunktion (Mittelachsen) heraus, die Hülle wirkt prall statt kissenartig.
+		{
+			const w = nx + 1, tmp = new Float32Array(hoehen.length);
+			for (let n = 0; n < 45; n++) {
+				for (let k = 0; k < hoehen.length; k++) {
+					if (!drin[k]) { tmp[k] = 0; continue; }
+					const l = (k % w) ? hoehen[k - 1] * drin[k - 1] : 0, r = ((k + 1) % w) ? hoehen[k + 1] * drin[k + 1] : 0;
+					const o = k >= w ? hoehen[k - w] * drin[k - w] : 0, u = k + w < hoehen.length ? hoehen[k + w] * drin[k + w] : 0;
+					tmp[k] = (hoehen[k] * 2 + l + r + o + u) / 6;
+				}
+				hoehen.set(tmp);
+			}
+			for (let k = 0; k < hoehen.length; k++) if (drin[k]) hoehen[k] += 0.004;
+		}
+		// Vorder- und Rückseite aus denselben Rasterpunkten
+		const nummer = new Int32Array((nx + 1) * (ny + 1)).fill(-1);
+		for (let k = 0; k < drin.length; k++) if (drin[k]) { nummer[k] = pos.length / 3; const i = k % (nx + 1), j = (k / (nx + 1)) | 0; pos.push(x0 + i * R, y0 + j * R, hoehen[k]); }
+		const vorn = pos.length / 3;
+		for (let k = 0; k < drin.length; k++) if (drin[k]) { const i = k % (nx + 1), j = (k / (nx + 1)) | 0; pos.push(x0 + i * R, y0 + j * R, -hoehen[k]); }
+		for (let j = 0; j < ny; j++) {
+			for (let i = 0; i < nx; i++) {
+				const a = nummer[j * (nx + 1) + i], b = nummer[j * (nx + 1) + i + 1], c = nummer[(j + 1) * (nx + 1) + i], d = nummer[(j + 1) * (nx + 1) + i + 1];
+				if (a >= 0 && b >= 0 && d >= 0) { idx.push(a, b, d); idx.push(vorn + a, vorn + d, vorn + b); }
+				if (a >= 0 && d >= 0 && c >= 0) { idx.push(a, d, c); idx.push(vorn + a, vorn + c, vorn + d); }
+			}
+		}
+		const huelle = new THREE.BufferGeometry();
+		huelle.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+		huelle.setIndex(idx);
+		huelle.computeVertexNormals();
+
+		// Gekräuselte Schweißnaht entlang des Umrisses
+		const naehte = polys.map((pl) => {
+			const kurve = new THREE.CatmullRomCurve3(pl.slice(0, -1).map((p) => new THREE.Vector3(p.x, p.y, 0)), true, 'centripetal');
+			const segmente = Math.round(kurve.getLength() / 0.0025), rund = 10, r = 0.0125;
+			const geo = new THREE.TubeGeometry(kurve, segmente, r, rund, true);
+			const p = geo.attributes.position, mitte = new THREE.Vector3(), v = new THREE.Vector3();
+			for (let s = 0; s <= segmente; s++) {
+				const u = s / segmente;
+				kurve.getPointAt(u % 1, mitte);
+				const faktor = 1 + 0.14 * Math.cos(u * segmente * 2 * Math.PI / 7);
+				for (let q = 0; q <= rund; q++) {
+					const n = s * (rund + 1) + q;
+					v.fromBufferAttribute(p, n).sub(mitte).multiplyScalar(faktor).add(mitte);
+					p.setXYZ(n, v.x, v.y, v.z);
+				}
+			}
+			geo.computeVertexNormals();
+			return geo;
+		});
+		return { huelle, naehte };
+	}
+
+	// Studio mit Lichtstreifen: Folie lebt von den Spiegelungen.
+	function folienStudio(renderer) {
+		const szene = new THREE.Scene();
+		szene.add(new THREE.Mesh(new THREE.SphereGeometry(60, 32, 16), new THREE.MeshBasicMaterial({ color: 0x8e96aa, side: THREE.BackSide })));
+		const streifen = (b, h, x, y, z, st) => {
+			const m = new THREE.Mesh(new THREE.PlaneGeometry(b, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(st, st, st), side: THREE.DoubleSide }));
+			m.position.set(x, y, z); m.lookAt(0, 0, 0); szene.add(m);
+		};
+		streifen(60, 16, 0, 40, 6, 3.2);      // große Fläche oben
+		streifen(6, 50, -30, 6, 22, 4.5);     // schmaler Streifen vorn links
+		streifen(4, 46, 32, 4, 18, 3.4);      // Streifen rechts
+		streifen(40, 5, 0, -14, 34, 1.6);     // Bodenreflex vorn
+		streifen(8, 30, 6, 10, -40, 2.2);     // Gegenlicht hinten
+		const pmrem = new THREE.PMREMGenerator(renderer);
+		const t = pmrem.fromScene(szene, 0.02).texture;
+		pmrem.dispose();
+		return t;
+	}
+	szeneP.environment = folienStudio(rendererP);
+
+	const ballon = ballonP(formenAusPfad(PFAD));
 	const materialP = new THREE.MeshPhysicalMaterial({
-		color: 0xdedc00, roughness: 0.66, metalness: 0, sheen: 0.35, sheenRoughness: 0.6, sheenColor: 0xfffbe0, envMapIntensity: 0.7
+		color: 0xe6e33c, metalness: 0.74, roughness: 0.17, envMapIntensity: 1.45,
+		iridescence: 0.45, iridescenceIOR: 1.35, iridescenceThicknessRange: [180, 520],
+		clearcoat: 0.6, clearcoatRoughness: 0.12
 	});
+	const materialNaht = materialP.clone();
+	materialNaht.roughness = 0.3;
 	const traeger = new THREE.Group();
-	traeger.add(new THREE.Mesh(geoP, materialP));
+	traeger.add(new THREE.Mesh(ballon.huelle, materialP));
+	ballon.naehte.forEach((g) => traeger.add(new THREE.Mesh(g, materialNaht)));
 	szeneP.add(traeger);
 	// Nahes Licht oben links, das dem P folgt: Der Abfall über die Fläche ergibt den weichen Verlauf wie bei Ton.
 	const nahlicht = new THREE.PointLight(0xfffcf0, 120, 0, 2);
@@ -589,7 +717,7 @@
 		{
 			const g = a.h / 380; // Abstand des Nahlichts wächst mit der Größe des P
 			nahlicht.position.set(a.x / PX - 4.2 * g, -y / PX + 5.2 * g, a.z + 8.5 * g);
-			nahlicht.intensity = 70 * g * g;
+			nahlicht.intensity = 14 * g * g;
 		}
 		traeger.position.set(a.x / PX, -y / PX, a.z);
 		traeger.rotation.set(
