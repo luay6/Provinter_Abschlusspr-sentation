@@ -81,8 +81,11 @@
 		return geo;
 	}
 
-	function platte(b, h, r, tiefe, fase, z) {
-		const geo = new THREE.ExtrudeGeometry(rundform(b, h, r, 90), {
+	function platte(b, h, r, tiefe, fase, z, loch) {
+		const form = rundform(b, h, r, 90);
+		// Mit Loch wird die Platte zum Rahmen: Ihre Flächen bestehen dann nur aus schmalen Streifen, die sich sauber mitbiegen.
+		if (loch) form.holes.push(rundform(loch[0], loch[1], loch[2], 90));
+		const geo = new THREE.ExtrudeGeometry(form, {
 			depth: tiefe, bevelEnabled: true, bevelThickness: fase, bevelSize: fase, bevelOffset: -fase, bevelSegments: 5, curveSegments: 10
 		});
 		geo.translate(0, 0, z);
@@ -92,9 +95,12 @@
 	const geraet = new THREE.Group();
 
 	// Gehäuse: dünne Front, dahinter die flachere Wölbung für die Technik
-	const front = new THREE.Mesh(biegen(platte(B + 2 * RAND, H + 2 * RAND, 0.04, 0.035, 0.012, -0.047)), ton);
-	const ruecken = new THREE.Mesh(biegen(platte(B * 0.62, H * 0.62, 0.16, 0.06, 0.05, -0.16)), ton);
-	geraet.add(front, ruecken);
+	// Front als Rahmen um die Bildfläche; dahinter eine geschlossene Rückwand (nur von hinten sichtbar)
+	const front = new THREE.Mesh(biegen(platte(B + 2 * RAND, H + 2 * RAND, 0.04, 0.035, 0.012, -0.047, [B + 0.02, H + 0.02, 0.006])), ton);
+	const wand = new THREE.Mesh(biegen(new THREE.PlaneGeometry(B + 2 * RAND, H + 2 * RAND, 160, 8).translate(0, 0, -0.06)), ton);
+	wand.material = ton.clone(); wand.material.side = THREE.BackSide;
+	const ruecken = new THREE.Mesh(biegen(platte(B * 0.62, H * 0.62, 0.16, 0.06, 0.05, -0.24)), ton);
+	geraet.add(front, wand, ruecken);
 
 	// Dunkler Glasrand und Bildfläche
 	const glas = new THREE.Mesh(biegen(new THREE.PlaneGeometry(B + 0.018, H + 0.018, 120, 1).translate(0, 0, 0.0005)),
