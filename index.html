@@ -592,7 +592,12 @@
 		</section>
 
 		<!-- ============ 16 Schluss ============ -->
-		<section class="folie folie--schluss" data-p="schluss" data-thema="dunkel" data-kulisse="aus" aria-label="Vielen Dank">
+		<section class="folie folie--schluss" data-p="weg" data-thema="dunkel" data-kulisse="aus" aria-label="Vielen Dank">
+			<!-- Provinter auf einem 34-Zoll-Ultrawide (Videoschleife der echten Anwendung, Beispieldaten), weich rund freigestellt -->
+			<div class="monitor" aria-hidden="true">
+				<canvas class="monitor-leinwand"></canvas>
+				<div class="monitor-flach"><video class="monitor-video" src="assets/video/provinter-tour.mp4" muted loop playsinline preload="auto"></video></div>
+			</div>
 			<h2 class="logo logo--schluss">
 				<span class="logo-zeichen"><img src="assets/brand/provinter-zeichen-flach.svg" alt=""></span>
 				<img class="logo-wortmarke" src="assets/brand/provinter-wortmarke-weiss.svg" alt="Provinter">
@@ -612,6 +617,7 @@
 <script src="js/vendor/three.min.js"></script>
 <script src="js/folien.js"></script>
 <script src="js/raum.js"></script>
+<script src="js/monitor.js"></script>
 <script src="js/deck.js"></script>
 </body>
 </html>

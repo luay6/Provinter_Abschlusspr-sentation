@@ -14,6 +14,9 @@ python -m http.server 8000
 
 und `http://localhost:8000` öffnen.
 
+**Für die Dankfolie den Server verwenden:** Nur dann läuft das Provinter-Video auf dem gebogenen 3D-Monitor.
+Direkt aus dem Dateisystem geöffnet erlaubt der Browser WebGL keinen Zugriff auf das Video; die Folie zeigt es dann flach.
+
 ## Bedienung
 
 | Taste | Wirkung |
@@ -41,8 +44,10 @@ ein Neuladen bleibt also an derselben Stelle.
 - `css/praesentation.css` – Gestaltung
 - `js/deck.js` – Steuerung, Aufbauschritte, Skalierung der 16:9-Bühne
 - `js/folien.js` – erzeugt Beispielinhalte (alte Fehlerliste, alte Fenster, Pakete, Gruppen je Fehlermeldung, Feature-Clips der Folie „Wir haben noch mehr“)
+- `js/monitor.js` – Dankfolie: 34-Zoll-Ultrawide aus weißem Ton (gebogenes 21:9-Panel), spielt `assets/video/provinter-tour.mp4` in Schleife
 - `js/raum.js` – 3D-Ebenen: ruhige, unscharfe Kacheln am Rand und das weiche, matte P mit Schatten, das ab der Wende erscheint (Three.js r159, lokal unter `js/vendor/`)
   Das P steht nur auf den Aussagefolien (Wende, Alleinstellung, Dank) und bewegt sich nicht; auf der Titelfolie atmen die Kacheln.
 - `assets/brand/` – Logos, Wortmarke, advinters-Stern (auch Tab-Symbol), Schrift Barlow (SIL OFL)
+- `assets/video/` – Aufnahme der echten Anwendung (Mock-Profil, Beispieldaten), 75 s, nahtlose Schleife
 - `assets/personas/` – stilisierte 3D-Porträts der zwei Demo-Rollen (KI-generiert, keine Fotos)
 - `assets/team/` – advinters-Logo, Teamfoto, freigestellt und schwarzweiß (`team-freigestellt.png`; Ausgangsbild `Team-Photo.jpeg`)
