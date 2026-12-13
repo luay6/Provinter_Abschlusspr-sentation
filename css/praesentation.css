@@ -509,9 +509,9 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .folie.aktiv .logo-wortmarke { clip-path: inset(-4% 0 -4% 0); transition-delay: 1.3s; }
 
 /* Maße aus dem Logo: Zeichen 90 × 116, Abstand 30, Wortmarke 472 × 116 Einheiten */
-.logo--titel { left: 50%; top: 214px; transform: translateX(-50%); gap: 34px; }
-.logo--titel .logo-zeichen { width: 100px; height: 129px; }
-.logo--titel .logo-wortmarke { width: 526px; }
+.logo--titel { left: 50%; top: 200px; transform: translateX(-50%); gap: 40px; }
+.logo--titel .logo-zeichen { width: 117px; height: 151px; }
+.logo--titel .logo-wortmarke { width: 614px; }
 
 .titel-claim, .titel-thema { position: absolute; left: 0; right: 0; text-align: center; }
 .titel-claim { top: 400px; font-size: 52px; font-weight: 500; letter-spacing: -.01em; }
