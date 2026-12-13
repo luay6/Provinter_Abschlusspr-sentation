@@ -59,7 +59,7 @@
 		const erster = index === -1;
 		// Erstes Laden und Neuladen: alles steht sofort, ohne Auftritt. Ab dem ersten Wechsel laufen die Übergänge.
 		if (erster) document.body.classList.add('erstbild');
-		else if (neuerIndex !== index) document.body.classList.remove('erstbild');
+		else document.body.classList.remove('erstbild');
 
 		if (neuerIndex !== index) {
 			folien.forEach((f, i) => {

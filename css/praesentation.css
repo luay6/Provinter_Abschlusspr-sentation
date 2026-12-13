@@ -1207,32 +1207,30 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .grenze-linie { position: absolute; left: 437px; top: -10px; bottom: 130px; width: 6px; border-radius: 3px; background: var(--aurora); }
 /* Unter jeder Bahn ihr Zeichen, groß: links die KI (sie läuft gegen die Linie), rechts der Mensch (bleibt, schaut kurz hinüber). */
 .grenze-versuch { position: absolute; left: 140px; top: 424px; }
-.grenze-versuch span { display: grid; place-items: center; width: 120px; height: 120px; border-radius: 30px; border: 2px dashed var(--cosmic-30); color: var(--cosmic-65); opacity: 0; transition: opacity .5s var(--aus); }
+.grenze-versuch span { display: block; width: 120px; height: 120px; color: var(--cosmic); opacity: 0; transition: opacity .5s var(--aus); }
 .folie--ki.aktiv .grenze-versuch span { opacity: 1; transition-delay: 1.3s; }
-.grenze-versuch .ic { width: 64px; height: 64px; stroke-width: 1.7; }
-.folie--ki.aktiv[data-stand="1"] .grenze-versuch span { animation: versuch 2.6s var(--hin-her) .2s both; }
+.grenze-versuch .ic { display: block; width: 120px; height: 120px; stroke-width: 1.5; }
+.folie--ki.aktiv[data-stand="1"] .grenze-versuch span { opacity: 1; animation: versuch 2.6s linear .2s both; }
 .grenze-mensch { position: absolute; left: 620px; top: 424px; width: 120px; height: 120px; fill: none; stroke: var(--cosmic); stroke-width: 1.5; stroke-linecap: round; opacity: 0; transition: opacity .5s var(--aus); }
 .grenze-augen { fill: var(--cosmic); stroke: none; }
 .folie--ki.aktiv .grenze-mensch { opacity: 1; transition-delay: 1.4s; }
-.folie--ki.aktiv[data-stand="1"] .grenze-augen { animation: hinschauen 1s var(--hin-her) 1.3s both; }
+.folie--ki.aktiv[data-stand="1"] .grenze-augen { animation: hinschauen 1s var(--hin-her) 1.2s both; }
 @keyframes hinschauen { 0% { transform: none; } 18%, 70% { transform: translate(-1.9px, .3px); } 100% { transform: none; } }
-/* Läuft gegen die Linie und schüttelt sich dort wie ein abgewiesenes Eingabefeld, dann tritt es zurück. */
+/* Die KI will auf die Seite des Menschen, prallt an der Linie ab, schüttelt sich (rot wie ein abgewiesenes Feld)
+   und kehrt an ihren Platz zurück: Menschenarbeit macht sie nicht. */
 @keyframes versuch {
-	0% { opacity: 1; transform: none; }
-	15% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.55, 0, .9, .5); }
-	44% { transform: translateX(173px); border-color: var(--cosmic-30); color: var(--cosmic-65); animation-timing-function: ease-in-out; }
-	46% { transform: translateX(149px); border-color: var(--fehler); color: var(--fehler); }
-	49% { transform: translateX(167px); }
-	52% { transform: translateX(143px); }
-	55% { transform: translateX(161px); }
-	58% { transform: translateX(147px); }
-	61% { transform: translateX(157px); }
-	64% { transform: translateX(149px); border-color: var(--fehler); color: var(--fehler); }
-	68% { transform: translateX(151px); }
-	82% { opacity: 1; border-color: var(--cosmic-30); color: var(--cosmic-65); }
-	100% { transform: translateX(151px); opacity: .45; border-color: var(--cosmic-30); color: var(--cosmic-65); }
+	0%, 10% { transform: none; color: var(--cosmic); animation-timing-function: cubic-bezier(.55, 0, .9, .5); }
+	40% { transform: translateX(184px); color: var(--cosmic); animation-timing-function: ease-in-out; }
+	42% { transform: translateX(160px); color: var(--fehler); }
+	45% { transform: translateX(178px); }
+	48% { transform: translateX(156px); }
+	51% { transform: translateX(172px); }
+	54% { transform: translateX(160px); }
+	57% { transform: translateX(168px); }
+	62% { transform: translateX(164px); color: var(--fehler); animation-timing-function: var(--hin-her); }
+	92%, 100% { transform: none; color: var(--cosmic); }
 }
-.folie--ki.aktiv[data-stand="1"] .grenze-linie { animation: linie-hält .9s var(--aus) 1.32s both; }
+.folie--ki.aktiv[data-stand="1"] .grenze-linie { animation: linie-hält .9s var(--aus) 1.24s both; }
 @keyframes linie-hält { 0% { box-shadow: 0 0 0 0 rgba(222, 220, 0, .7); } 40% { box-shadow: 0 0 0 10px rgba(222, 220, 0, .35); } 100% { box-shadow: 0 0 0 0 rgba(222, 220, 0, 0); } }
 .grenze-text { position: absolute; left: 0; top: 590px; width: 880px; font-size: 28px; font-weight: 600; }
 
