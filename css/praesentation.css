@@ -587,15 +587,16 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 }
 .folie.aktiv .wende em { background-size: 100% .3em; transition-delay: 1.6s; }
 
-/* 9.6 250 Fehlerzeilen werden 50 Verträge – oder 10 Fehlermeldungen */
-.zahlen { position: absolute; left: var(--rand); top: 196px; width: 720px; line-height: 1; font-weight: 600; letter-spacing: -.035em; }
+/* 9.6 Unzählige Fehlerzeilen werden 50 Verträge (KV | LV) – und eine Handvoll Meldungen */
+.zahlen { position: absolute; left: var(--rand); top: 196px; width: 760px; line-height: 1; font-weight: 600; letter-spacing: -.035em; }
 .zahlen > span { display: block; width: fit-content; } /* eng am Text: dort landet die Spitze des P */
-.zahlen-alt { font-size: 112px; line-height: 1.02; color: var(--cosmic); transition: font-size .9s var(--hin-her), color .9s var(--hin-her), margin .9s var(--hin-her); }
-.zahlen-neu { font-size: 120px; white-space: nowrap; transition: opacity .6s var(--aus), transform .9s var(--aus), font-size .9s var(--hin-her), color .9s var(--hin-her) !important; }
-.zahlen-oder { margin-top: 14px; font-size: 76px; white-space: nowrap; }
-.zahlen-oder small { display: block; margin-bottom: 4px; font-size: 36px; font-weight: 500; letter-spacing: -.01em; color: var(--cosmic-65); }
+.zahlen-alt { font-size: 104px; line-height: 1.02; color: var(--cosmic); transition: font-size .9s var(--hin-her), color .9s var(--hin-her), margin .9s var(--hin-her); }
+.zahlen-alt small { display: block; margin-bottom: 14px; font-size: 36px; font-weight: 500; letter-spacing: -.01em; color: var(--cosmic-65); transition: font-size .9s var(--hin-her); }
+.zahlen-neu { font-size: 104px; line-height: 1.02; transition: opacity .6s var(--aus), transform .9s var(--aus), font-size .9s var(--hin-her), color .9s var(--hin-her) !important; }
+.zahlen-oder { margin-top: 18px; font-size: 76px; line-height: 1.04; }
 .folie:not([data-stand="0"]) .zahlen-alt { font-size: 44px; letter-spacing: -.015em; color: var(--cosmic-50); margin-bottom: 22px; }
-.folie[data-stand="2"] .zahlen-neu { font-size: 76px; color: var(--cosmic-50); }
+.folie:not([data-stand="0"]) .zahlen-alt small { font-size: 28px; margin-bottom: 6px; }
+.folie[data-stand="2"] .zahlen-neu { font-size: 52px; color: var(--cosmic-50); }
 .zahlen-neu:not(.sichtbar), .zahlen-oder:not(.sichtbar) { max-height: 0; }
 
 .pakete { position: absolute; left: 940px; top: 240px; width: 840px; height: 560px; }
@@ -622,10 +623,10 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	width: 156px;
-	height: 44px;
-	padding: 0 8px 0 14px;
-	border-radius: 12px;
+	width: 128px;
+	height: 38px;
+	padding: 0 6px 0 12px;
+	border-radius: 11px;
 	background: #fff;
 	box-shadow: var(--schatten-karte);
 	font-size: 14px;
@@ -646,12 +647,12 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 	align-items: center;
 	justify-content: space-between;
 	width: 840px;
-	height: 44px;
-	padding: 0 10px 0 18px;
-	border-radius: 12px;
+	height: 64px;
+	padding: 0 14px 0 22px;
+	border-radius: 14px;
 	background: #fff linear-gradient(var(--flaeche-gedaempft), var(--flaeche-gedaempft)) no-repeat 0 0 / var(--w) 100%;
 	box-shadow: var(--schatten-karte);
-	font-size: 18px;
+	font-size: 24px;
 	font-weight: 600;
 	opacity: 0;
 	transform: translate(0, var(--y2)) scaleX(.6);
@@ -662,6 +663,13 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .gruppe-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .folie[data-stand="2"] .gruppe { opacity: 1; transform: translate(0, var(--y2)); transition: opacity .5s var(--aus) var(--d), transform .8s var(--aus) var(--d); }
 .paket-zahl { display: grid; place-items: center; min-width: 26px; height: 24px; padding: 0 6px; border-radius: 12px; background: var(--cosmic); color: #fff; font-size: 13px; }
+/* Überschrift je Sparte über den Paketen (nur im Schritt „Verträge“) */
+.sparte { position: absolute; left: 0; top: 0; width: 404px; display: flex; align-items: baseline; gap: 10px; padding-bottom: 10px; border-bottom: 2px solid var(--cosmic); transform: translate(var(--x1), 0); opacity: 0; transition: opacity .3s linear; white-space: nowrap; }
+.sparte b { font-size: 30px; font-weight: 700; }
+.sparte span { font-size: 20px; font-weight: 500; color: var(--cosmic-65); }
+.sparte em { margin-left: auto; font-size: 17px; font-style: normal; font-variant-numeric: tabular-nums; color: var(--cosmic-65); }
+.folie[data-stand="1"] .sparte { opacity: 1; transition: opacity .5s var(--aus) var(--d); }
+.paket--lv .paket-zahl { background: var(--cosmic-80); }
 .pakete-legende { position: absolute; left: 940px; top: 840px; width: 840px; height: 30px; font-size: 20px; color: var(--cosmic-65); }
 .pakete-legende span { position: absolute; left: 0; top: 0; }
 

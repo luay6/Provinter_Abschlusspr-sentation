@@ -1,7 +1,7 @@
 /* Erzeugt die wiederholten Bildteile der Folien, damit index.html lesbar bleibt:
    - [data-alt-liste]    Zeilen der alten PVS-Fehlerliste (Nachbau, Beispieldaten)
    - [data-alt-fenster]  die Fenster des alten Clients (GV und VS, Vorgänge, Einzelprodukte, Vermittler, Übersteuerung)
-   - [data-pakete]       250 Zeilen, die sich zu 50 Paketen je Vertrag und zu 10 Fehlermeldungen bündeln
+   - [data-pakete]       250 Zeilen, die sich zu 50 Verträgen (KV | LV) und zu sechs Meldungen bündeln
    - [data-clips]        acht kurze Schleifen für „Wir haben noch mehr“ (Nachbauten aus der App)
    Alle Daten sind erfunden. Läuft vor deck.js. */
 (function () {
@@ -108,11 +108,19 @@
 		});
 	});
 
-	/* ---- 250 Zeilen werden 50 Pakete ---- */
+	/* ---- Unzählige Zeilen werden 50 Verträge (KV | LV) und sechs Meldungen ---- */
 
 	document.querySelectorAll('[data-pakete]').forEach((feld) => {
 		const ZEILEN = 250;
 		const PAKETE = 50;
+		const KV_ANZAHL = 30;      // die ersten 30 Verträge sind KV, die übrigen 20 LV
+		const SPALTEN = 3;
+		const SPALTE_B = 128;      // Breite eines Pakets
+		const RASTER_X = 138;
+		const RASTER_Y = 46;
+		const KOPF = 62;           // Platz für die Überschrift der Sparte
+		const FELD_B = { KV: 0, LV: 436 };
+
 		// Paketgrößen zwischen 2 und 9, zusammen genau 250.
 		const groessen = new Array(PAKETE).fill(ZEILEN / PAKETE);
 		for (let i = 0; i < 400; i++) {
@@ -131,46 +139,58 @@
 			const j = Math.floor(zufall(i + 101) * (i + 1));
 			[plaetze[i], plaetze[j]] = [plaetze[j], plaetze[i]];
 		}
+
+		// Sechs Meldungen, zusammen 250 Zeilen (Testdaten), absteigend.
+		const GRUPPEN = [['Meldung A', 78], ['Meldung B', 61], ['Meldung C', 49], ['Meldung D', 32], ['Meldung E', 20], ['Meldung F', 10]];
+		const RASTER_G = 84;
+		const summen = { KV: 0, LV: 0 };
+
 		let zeiger = 0;
 		groessen.forEach((groesse, g) => {
-			const spalteP = g % 5;
-			const reiheP = Math.floor(g / 5);
-			const x1 = spalteP * 168;
-			const y1 = reiheP * 56;
+			const sparte = g < KV_ANZAHL ? 'KV' : 'LV';
+			const platzNr = sparte === 'KV' ? g : g - KV_ANZAHL;
+			summen[sparte] += groesse;
+			const x1 = FELD_B[sparte] + (platzNr % SPALTEN) * RASTER_X;
+			const y1 = KOPF + Math.floor(platzNr / SPALTEN) * RASTER_Y;
 			for (let j = 0; j < groesse; j++) {
 				const platz = plaetze[zeiger++];
 				const balken = element('i', 'balken');
 				balken.style.setProperty('--x0', (platz % 10) * 84 + 'px');
 				balken.style.setProperty('--y0', Math.floor(platz / 10) * 22 + 'px');
-				balken.style.setProperty('--x1', x1 + 43 + 'px');
-				balken.style.setProperty('--y1', y1 + 18 + 'px');
+				balken.style.setProperty('--x1', x1 + SPALTE_B / 2 - 35 + 'px');
+				balken.style.setProperty('--y1', y1 + 16 + 'px');
 				balken.style.setProperty('--d', (g * 14 + j * 8) + 'ms');
 				feld.appendChild(balken);
 			}
-			const paket = element('span', 'paket');
+			const paket = element('span', 'paket paket--' + sparte.toLowerCase());
 			paket.style.setProperty('--x1', x1 + 'px');
 			paket.style.setProperty('--y1', y1 + 'px');
 			paket.style.setProperty('--d', (g * 14 + 520) + 'ms');
-			paket.appendChild(element('span', 'paket-vs', (g === 0 ? 'KV ' + VERTRAG : SPARTEN[g % SPARTEN.length] + ' ' + vsNummer(g + 300))));
+			paket.appendChild(element('span', 'paket-vs', g === 0 ? VERTRAG : vsNummer(g + 300)));
 			paket.appendChild(element('span', 'paket-zahl', String(groesse)));
-			// Schritt 2: Jedes Paket fliegt in die Zeile „seiner“ Fehlermeldung und geht dort auf.
-			paket.style.setProperty('--x2', 700 + (g % 3) * 20 + 'px');
-			paket.style.setProperty('--y2', (g % 10) * 56 + 'px');
+			// Schritt 2: Jedes Paket fliegt in die Zeile „seiner“ Meldung und geht dort auf.
+			paket.style.setProperty('--x2', 640 + (g % 3) * 20 + 'px');
+			paket.style.setProperty('--y2', (g % GRUPPEN.length) * RASTER_G + 12 + 'px');
 			paket.style.setProperty('--d2', (g * 10) + 'ms');
 			feld.appendChild(paket);
 		});
 
-		// Zehn Fehlermeldungen, zusammen 250 Zeilen (Testdaten), absteigend wie in „Top-Meldungen“.
-		const GRUPPEN = [
-			['PBD fehlt im Geschäftsvorfall', 48], ['Kondition zu Vermittler fehlt', 38], ['Teilungssatz ungültig', 33],
-			['Einzelprodukt ohne Tarif', 29], ['IBD fehlt im Geschäftsvorfall', 25], ['Vorgangsart nicht zulässig', 22],
-			['Abrechnungs-BD fehlt', 19], ['Übersteuerung ohne Bewertung', 15], ['Vermittlerrolle unbekannt', 12], ['Vorgang fehlt', 9]
-		];
+		// Überschriften der beiden Sparten (nur in Schritt 1 sichtbar). Die Zahlen folgen aus den Testdaten.
+		[['KV', 'Krankenversicherung', KV_ANZAHL], ['LV', 'Lebensversicherung', PAKETE - KV_ANZAHL]].forEach(([kurz, lang, anzahl]) => {
+			const kopf = element('p', 'sparte');
+			kopf.style.setProperty('--x1', FELD_B[kurz] + 'px');
+			kopf.style.setProperty('--d', kurz === 'KV' ? '300ms' : '420ms');
+			kopf.appendChild(element('b', '', kurz));
+			kopf.appendChild(element('span', '', lang));
+			kopf.appendChild(element('em', '', anzahl + ' Verträge · ' + summen[kurz] + ' Zeilen'));
+			feld.appendChild(kopf);
+		});
+
 		GRUPPEN.forEach(([text, zahl], r) => {
 			const gruppe = element('span', r === 0 ? 'gruppe gruppe--erste' : 'gruppe');
-			gruppe.style.setProperty('--y2', r * 56 + 'px');
+			gruppe.style.setProperty('--y2', r * RASTER_G + 'px');
 			gruppe.style.setProperty('--w', (zahl / GRUPPEN[0][1] * 100).toFixed(1) + '%');
-			gruppe.style.setProperty('--d', (r * 45 + 600) + 'ms');
+			gruppe.style.setProperty('--d', (r * 70 + 600) + 'ms');
 			gruppe.appendChild(element('span', 'gruppe-text', text));
 			gruppe.appendChild(element('span', 'paket-zahl', String(zahl)));
 			feld.appendChild(gruppe);
