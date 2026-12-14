@@ -33,7 +33,8 @@
 	/* ---- Folien und Aufbauschritte ---- */
 
 	function schritteVon(folie) {
-		let max = 0;
+		// data-schritte an der Folie: Schritte, die nur über data-stand im CSS wirken (ohne eigenes Element)
+		let max = Number(folie.dataset.schritte) || 0;
 		folie.querySelectorAll('[data-schritt]').forEach((el) => { max = Math.max(max, Number(el.dataset.schritt)); });
 		folie.querySelectorAll('[data-nur]').forEach((el) => {
 			el.dataset.nur.split(',').forEach((n) => { max = Math.max(max, Number(n)); });
