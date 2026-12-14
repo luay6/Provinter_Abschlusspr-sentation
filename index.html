@@ -560,26 +560,20 @@
 				<li><b>Parallelbetrieb morgen machbar.</b><span>PVS-Vergüten und Provinter am selben Host.</span></li>
 			</ul>
 
-			<!-- Links PVS-Vergüten am Host. Rechts Provinter über den Adapter am Mock-Host, verbunden in UML-Schreibweise:
-			     der Host bietet die Schnittstelle (Kreis), der Adapter nutzt sie (Halbkreis). Beide Hosts bieten dieselbe.
-			     Schritt 1: Der Mock-Host zieht ab, die Leitung läuft vom Adapter zum echten Host, beide arbeiten parallel. -->
+			<!-- Links PVS-Vergüten am Host. Rechts Provinter mit dem Adapter (Halbkreis, UML) am Mock-Host (Kreis).
+			     Schritt 1: Der Mock-Host zieht ab, vom Host wächst eine Leitung zum Adapter und rastet als Kreis ein. -->
 			<div class="anschluss" data-ein style="--d: .35s" aria-hidden="true">
 				<svg class="as-netz" viewBox="0 0 640 500">
 					<path class="as-pvs" d="M145 108V392"/>
-					<path class="as-oben" d="M495 108V150"/>
-					<g class="as-bietet"><path d="M240 392V352"/><circle cx="240" cy="340" r="12"/></g>
-					<g class="as-mockteil">
-						<g class="as-bietet"><path d="M495 392V352"/><circle cx="495" cy="340" r="12"/></g>
-						<path class="as-nutzt" d="M495 202V320M475 340A20 20 0 0 1 515 340"/>
-					</g>
-					<path class="as-neu" pathLength="1" d="M495 202V270H240V320"/>
-					<path class="as-nutzt as-neu-schale" d="M220 340A20 20 0 0 1 260 340"/>
+					<path class="as-oben" d="M495 108V280M475 300A20 20 0 0 1 515 300"/>
+					<g class="as-mockteil"><path d="M495 392V312"/><circle cx="495" cy="300" r="12"/></g>
+					<path class="as-neu" pathLength="1" d="M240 392V350H495V312"/>
+					<circle class="as-neu-kreis" cx="495" cy="300" r="12"/>
 				</svg>
 				<i class="as-signal as-signal--pvs"></i>
 				<i class="as-signal as-signal--provinter"></i>
 				<div class="as-block as-block--pvs">PVS-Vergüten</div>
 				<div class="as-block as-block--provinter"><img src="assets/brand/26-11-16_Provinter_Logo_Farbe_SEP_advinters_V01.svg" alt=""></div>
-				<div class="as-adapter">Adapter</div>
 				<div class="as-block as-block--host">Host</div>
 				<div class="as-block as-block--mock">Mock-Host</div>
 			</div>

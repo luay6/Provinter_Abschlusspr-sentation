@@ -1174,35 +1174,33 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .aussagen b { display: block; font-size: 44px; line-height: 1.15; font-weight: 600; letter-spacing: -.015em; }
 .aussagen span { display: block; margin-top: 6px; font-size: 26px; color: var(--cosmic-65); }
 
-/* Anschluss in UML-Schreibweise: Kreis = Host bietet die Schnittstelle, Halbkreis = Adapter nutzt sie.
-   Schritt 1: Mock-Host zieht nach unten ab, die Leitung zeichnet sich vom Adapter zum echten Host, dann laufen
+/* Anschluss in UML-Schreibweise: Halbkreis = Adapter an Provinter, Kreis = Host, der einrastet.
+   Schritt 1: Mock-Host zieht nach unten ab, vom echten Host wächst eine Leitung zum Adapter und rastet als Kreis ein, dann laufen
    auf beiden Leitungen gleichzeitig Signale in den Host. */
 .anschluss { position: absolute; left: 1140px; top: 250px; width: 640px; height: 500px; }
 .as-netz { position: absolute; inset: 0; width: 640px; height: 500px; overflow: visible; fill: none; stroke: var(--cosmic-30); stroke-width: 4; stroke-linecap: round; }
-.as-bietet circle { fill: #fff; stroke: var(--cosmic); stroke-width: 3; }
-.as-bietet path { stroke: var(--cosmic); stroke-width: 3; }
-.as-nutzt { stroke: var(--cosmic); stroke-width: 3; }
+.as-mockteil path { stroke: var(--cosmic); stroke-width: 3; }
+.as-mockteil circle, .as-neu-kreis { fill: #fff; stroke: var(--cosmic); stroke-width: 3; }
 .as-oben, .as-pvs { stroke: var(--cosmic); stroke-width: 3; }
-.as-neu { stroke: var(--cosmic); stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset .8s cubic-bezier(.65, 0, .35, 1) .6s; }
-.as-neu-schale { opacity: 0; transition: opacity .3s var(--aus) 1.35s; }
+.as-neu { stroke: var(--cosmic); stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset .9s cubic-bezier(.65, 0, .35, 1) .7s; }
+.as-neu-kreis { opacity: 0; transform: scale(.3); transform-origin: 495px 300px; transition: opacity .25s linear 1.55s, transform .5s var(--aus) 1.55s; }
 .as-mockteil { transition: transform .8s cubic-bezier(.65, 0, .35, 1), opacity .5s linear .2s; }
 .as-block { position: absolute; display: flex; align-items: center; justify-content: center; width: 290px; height: 108px; border-radius: 24px; background: #fff; box-shadow: var(--schatten-kachel); font-size: 30px; font-weight: 600; }
 .as-block--pvs { left: 0; top: 0; color: var(--cosmic-65); }
 .as-block--provinter { left: 350px; top: 0; }
 .as-block--provinter img { height: 70px; width: auto; }
-.as-block--host { left: 0; top: 392px; color: var(--cosmic); transition: box-shadow .5s var(--aus) 1.5s; }
+.as-block--host { left: 0; top: 392px; color: var(--cosmic); transition: box-shadow .5s var(--aus) 1.9s; }
 .as-block--mock { left: 350px; top: 392px; color: var(--cosmic-65); background: rgba(255, 255, 255, .6); box-shadow: none; outline: 2px dashed var(--cosmic-30); outline-offset: -2px;
 	transition: transform .8s cubic-bezier(.65, 0, .35, 1), opacity .5s linear .2s; }
-.as-adapter { position: absolute; left: 495px; top: 150px; transform: translateX(-50%); height: 52px; padding: 0 28px; display: flex; align-items: center; border-radius: 26px; background: var(--cosmic); color: #fff; font-size: 24px; font-weight: 600; white-space: nowrap; }
 .as-signal { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--aurora); box-shadow: 0 0 10px var(--aurora); opacity: 0; offset-rotate: 0deg; offset-anchor: center; }
 .as-signal--pvs { offset-path: path("M145 108V392"); }
-.as-signal--provinter { offset-path: path("M495 108V270H240V340"); }
+.as-signal--provinter { offset-path: path("M495 108V350H240V392"); }
 .folie--inter[data-stand="1"] .as-mockteil,
 .folie--inter[data-stand="1"] .as-block--mock { transform: translateY(48px); opacity: 0; }
 .folie--inter[data-stand="1"] .as-neu { stroke-dashoffset: 0; }
-.folie--inter[data-stand="1"] .as-neu-schale { opacity: 1; }
+.folie--inter[data-stand="1"] .as-neu-kreis { opacity: 1; transform: none; }
 .folie--inter[data-stand="1"] .as-block--host { box-shadow: var(--schatten-kachel), inset 0 0 0 3px var(--aurora); }
-.folie--inter.aktiv[data-stand="1"] .as-signal { animation: as-signal 1.1s cubic-bezier(.45, 0, .55, 1) 1.7s 2 both; }
+.folie--inter.aktiv[data-stand="1"] .as-signal { animation: as-signal 1.1s cubic-bezier(.45, 0, .55, 1) 2.1s 2 both; }
 @keyframes as-signal { 0% { offset-distance: 0%; opacity: 0; } 15%, 85% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
 .anschluss-text { position: absolute; left: 1140px; top: 790px; width: 640px; text-align: center; font-size: 36px; font-weight: 600; letter-spacing: -.01em; }
 /* 9.11b Ausblick: die Smart Tags als Wegweiser auf einem Weg. Gebaut = voll, vorbereitet = Kontur, Idee = gestrichelt. */
