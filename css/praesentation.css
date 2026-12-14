@@ -1041,10 +1041,10 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 
 /* 9.10 Arbeitsplatz nach Maß */
 .vorteile { position: absolute; left: var(--rand); top: 330px; width: 560px; }
-.vorteile li { padding: 18px 0; border-top: 1px solid var(--cosmic-10); }
+.vorteile li { padding: 16px 0; border-top: 1px solid var(--cosmic-10); }
 .vorteile b { display: block; font-size: 30px; font-weight: 600; }
-.vorteile span { display: block; font-size: 22px; color: var(--cosmic-65); }
-.brett-hinweis { top: 850px; width: 560px; font-size: 24px; }
+.vorteile span { display: block; margin-top: 4px; font-size: 22px; line-height: 1.3; color: var(--cosmic-65); }
+.brett-hinweis { top: 800px; width: 560px; font-size: 24px; }
 
 .pv-board { position: absolute; left: 800px; top: 226px; width: 1000px; height: 770px; border-radius: 30px; background: var(--cosmic-10); box-shadow: inset 0 0 0 1px rgba(0, 27, 65, .1); }
 .pv-reiter { position: absolute; left: 24px; top: 14px; display: flex; gap: 6px; font-size: 16px; font-weight: 600; color: var(--cosmic-65); }
