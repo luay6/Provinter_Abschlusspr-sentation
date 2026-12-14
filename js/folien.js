@@ -232,10 +232,21 @@
 		const folie = block.closest('.folie');
 		let vorher = null;
 		let letzterStand = -1;
-		const messen = () => woerter.map((w) => {
-			const schritt = w.closest('[data-schritt]');
-			return { x: w.offsetLeft, y: w.offsetTop, h: w.offsetHeight, da: !schritt || schritt.classList.contains('sichtbar') };
-		});
+		// Je Wort: Lage, Höhe, ob sichtbar und in welcher Zeile seines Absatzes es steht.
+		const messen = () => {
+			const m = woerter.map((w) => {
+				const schritt = w.closest('[data-schritt]');
+				// Lage relativ zur Überschrift: Ein Absatz im Übergang (transform) wird sonst zum Bezugsrahmen.
+				let x = 0, y = 0;
+				for (let el = w; el && el !== block; el = el.offsetParent) { x += el.offsetLeft; y += el.offsetTop; }
+				return { x, y, h: w.offsetHeight, da: !schritt || schritt.classList.contains('sichtbar'), absatz: w.closest('.zahlen > span') };
+			});
+			m.forEach((a) => {
+				const zeilen = Array.from(new Set(m.filter((b) => b.absatz === a.absatz).map((b) => Math.round(b.y)))).sort((x, y) => x - y);
+				a.zeile = zeilen.indexOf(Math.round(a.y));
+			});
+			return m;
+		};
 
 		document.addEventListener('folie:stand', (e) => {
 			if (e.detail.folie !== folie) { vorher = null; letzterStand = -1; return; }
@@ -251,8 +262,22 @@
 					const dx = a.x - b.x;
 					const dy = a.y - b.y;
 					if (Math.abs(dx) < .5 && Math.abs(dy) < .5 && Math.abs(s - 1) < .01) return;
-					w.animate([{ transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + s + ')' }, { transform: 'none' }],
-						{ duration: 900, easing: 'cubic-bezier(.65, 0, .35, 1)' });
+					const alt = 'translate(' + dx + 'px, ' + dy + 'px) scale(' + s + ')';
+					if (a.zeile === b.zeile) {
+						// bleibt in seiner Zeile: gleitet und schrumpft an den neuen Platz
+						w.animate([{ transform: alt }, { transform: 'none' }], { duration: 1000, easing: 'cubic-bezier(.45, 0, .2, 1)' });
+					} else {
+						// wechselt die Zeile: Auf dem Weg würde es andere Wörter kreuzen. Es blendet am alten Platz aus
+						// (schrumpft dabei mit) und am neuen ein.
+						const halb = 'translate(' + dx + 'px, ' + dy + 'px) scale(' + (1 + (s - 1) * .5) + ')';
+						// Einblenden erst, wenn die Nachbarn fast an ihrem Platz sind.
+						w.animate([
+							{ transform: alt, opacity: 1, easing: 'ease-in' },
+							{ transform: halb, opacity: 0, offset: .3 },
+							{ transform: 'translateY(8px)', opacity: 0, offset: .72, easing: 'cubic-bezier(.2, .6, .3, 1)' },
+							{ transform: 'none', opacity: 1 }
+						], { duration: 1100 });
+					}
 				});
 			}
 			vorher = jetzt;
