@@ -808,7 +808,7 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 
 /* 9.8 Der lernende Provinter */
 .kopf--schleife { width: 600px; font-size: 64px; }
-.schleife-liste { position: absolute; left: var(--rand); top: 400px; width: 540px; counter-reset: schritt; }
+.schleife-liste { position: absolute; left: var(--rand); top: 320px; width: 540px; counter-reset: schritt; }
 .schleife-liste li {
 	position: relative;
 	padding: 13px 0 13px 60px;
