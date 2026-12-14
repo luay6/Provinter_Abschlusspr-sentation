@@ -78,44 +78,25 @@
 			<img class="advinters advinters--titel" data-ein style="--d: 1.9s" src="assets/brand/advinters/advinters-logo-dunkel.svg" alt="advinters">
 		</section>
 
-		<!-- ============ 02 Jede Meldung eine Zeile ============ -->
-		<section class="folie" data-p="weg" data-kulisse="leise" aria-label="Heute: jede Meldung eine Zeile">
+		<!-- ============ 02 Heute: Suchen statt Bearbeiten ============ -->
+		<!-- Ein Fenster des alten Clients, drei Hürden nacheinander: kein Überblick, Navigation von Fenster zu Fenster, fünf Fenster je Korrektur. -->
+		<section class="folie folie--heute" data-p="weg" data-kulisse="leise" aria-label="Heute: Suchen statt Bearbeiten">
 			<p class="marke marke--heute" data-ein>Heute</p>
-			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s">Heute ist <span class="falsch">jede Meldung eine eigene Zeile</span>.</h2>
-			<p class="unter" data-ein style="top: 520px; --d: .2s">250 Meldungen untereinander. Was zu einem Vertrag gehört, steht verstreut in der Liste.</p>
-			<p class="hinweis" data-schritt="1" style="top: 720px"><i class="farbfleck farbfleck--altblau"></i>Fünf Meldungen, ein Vertrag – an fünf Stellen.</p>
+			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s"><span class="falsch">Suchen</span> statt Bearbeiten.</h2>
 
-			<div class="alt-fenster alt-liste" data-ein style="--d: .25s">
-				<div class="alt-titel">Fehlerliste – Auskunft und Bearbeitung</div>
-				<div class="alt-band"></div>
-				<div class="alt-felder alt-felder--auswahl">
-					<span class="alt-beschriftung">Selektionskriterium</span><span class="alt-wert alt-wert--lang">Alle offenen Versicherungsscheine</span>
-					<span class="alt-beschriftung">Produktanbieter</span><span class="alt-wert alt-wert--lang">K (Kranken)</span>
-				</div>
-				<div class="alt-anzahl">Fehlerliste: Anzahl 250</div>
-				<table class="alt-tabelle">
-					<thead><tr><th>Sparte</th><th>Vers.schein-Nr.</th><th>Art</th><th>Meldung</th><th>Datum</th></tr></thead>
-					<tbody data-alt-liste="30"></tbody>
-				</table>
-				<div class="alt-aktionen"><span>» Anzeigen</span><span>» Bearbeiten</span><span>» Zurücksetzen</span><span>» Fehlerstatus</span></div>
-			</div>
-			<p class="fussnote">Nachbau des PVS-Vergüten-Clients mit Beispieldaten</p>
-		</section>
+			<ol class="huerden" data-ein style="--d: .25s">
+				<li data-n="1"><b>Kein Überblick</b><span>250 Meldungen, je eine Zeile. Ein Vertrag steht an fünf Stellen.</span></li>
+				<li data-n="2"><b>Von Fenster zu Fenster</b><span>Jede Ansicht ist ein eigenes Fenster. Die Liste ist dann weg.</span></li>
+				<li data-n="3"><b>Fünf Fenster je Korrektur</b><span>Was im letzten stand, muss man sich merken.</span></li>
+			</ol>
 
-		<!-- ============ 03 Von Fenster zu Fenster ============ -->
-		<section class="folie folie--springen" data-p="weg" data-kulisse="leise" aria-label="Heute: von Fenster zu Fenster">
-			<p class="marke marke--heute" data-ein>Heute</p>
-			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s"><span class="falsch">Von Fenster zu Fenster</span>.</h2>
-			<p class="unter ort-unter" data-ein style="--d: .2s">Jede Ansicht ist ein eigenes Fenster. Wer von der Fehlerliste in den Geschäftsvorfall wechselt, verliert die Liste aus den Augen.</p>
-
-			<div class="ort" data-ein style="--d: .25s">
-				<!-- Schritt 0: der alte Client. Eine Navigation, je Klick ein neues Fenster, das vorige ist weg. -->
-				<div class="alt-fenster ort-alt">
-					<div class="alt-titel">PVS-Vergüten – Geschäftsvorfälle bearbeiten</div>
+			<div class="heute" data-ein style="--d: .25s">
+				<div class="alt-fenster heute-client">
+					<div class="alt-titel">PVS-Vergüten – Fehlerliste und Geschäftsvorfälle</div>
 					<div class="alt-band"></div>
-					<div class="ort-alt-rumpf">
-						<ul class="ort-nav">
-							<li class="ort-nav-kopf">Navigation</li>
+					<div class="heute-rumpf">
+						<ul class="heute-nav">
+							<li class="heute-nav-kopf">Navigation</li>
 							<li>Fehlerliste</li>
 							<li>GV und VS</li>
 							<li>Vorgänge</li>
@@ -123,41 +104,24 @@
 							<li>Vermittler</li>
 							<li>Übersteuerung</li>
 						</ul>
-						<div class="ort-alt-flaeche alt-stapel" data-alt-fenster="gv,vorgaenge,einzelprodukte">
-							<div class="alt-fenster alt-fenster--liste">
-								<div class="alt-titel">Fehlerliste – Auskunft und Bearbeitung</div>
-								<div class="alt-band"></div>
+						<div class="heute-flaeche">
+							<!-- 0: jede Meldung eine Zeile, die fünf Meldungen eines Vertrags liegen verstreut -->
+							<div class="heute-liste" data-nur="0">
 								<div class="alt-anzahl">Fehlerliste: Anzahl 250</div>
 								<table class="alt-tabelle">
 									<thead><tr><th>Sparte</th><th>Vers.schein-Nr.</th><th>Art</th><th>Meldung</th><th>Datum</th></tr></thead>
-									<tbody data-alt-liste="12"></tbody>
+									<tbody data-alt-liste="30"></tbody>
 								</table>
 							</div>
+							<!-- 1: je Klick ein neues Fenster, das vorige ist weg (harte Schnitte wie im alten Client) -->
+							<div class="heute-einzeln" data-nur="1" data-alt-fenster="gv,vorgaenge,einzelprodukte,vermittler"></div>
 						</div>
 					</div>
 				</div>
+				<!-- 2: für eine Korrektur gehen fünf Fenster auf -->
+				<div class="heute-stapel" data-nur="2" data-alt-fenster="gv,vorgaenge,einzelprodukte,vermittler,uebersteuerung"></div>
 			</div>
 			<p class="fussnote">Nachbau des PVS-Vergüten-Clients mit Beispieldaten</p>
-		</section>
-
-		<!-- ============ 04 Fünf Fenster ============ -->
-		<section class="folie" data-p="weg" data-kulisse="leise" aria-label="Heute: fünf Fenster">
-			<p class="marke marke--heute" data-ein>Heute</p>
-			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s">Für eine Korrektur: <span class="falsch">fünf Fenster</span>.</h2>
-			<p class="unter" data-nur="0,1" style="top: 420px; width: 520px">Jedes Fenster einzeln aufrufen. Was im letzten stand, muss man sich merken.</p>
-
-			<ul class="alt-nav" data-ein style="--d: .25s">
-				<li class="alt-nav-kopf">Geschäftsvorfälle</li>
-				<li>GV und VS</li>
-				<li>Vorgänge</li>
-				<li>Einzelprodukte</li>
-				<li>Vermittler</li>
-				<li>Übersteuerung</li>
-			</ul>
-
-			<div class="alt-stapel alt-stapel--fuenf" data-schritt="1" data-alt-fenster="gv,vorgaenge,einzelprodukte,vermittler,uebersteuerung"></div>
-			<p class="urteil" data-schritt="2"><span class="urteil-marke"><svg class="ic"><use href="#i-warnung"/></svg>Die Folge</span><span class="falsch">Suchen</span> <span class="urteil-verlust">statt Bearbeiten</span>.</p>
-			<p class="fussnote">Nachbau des PVS-Vergüten-Clients</p>
 		</section>
 
 		<!-- ============ 05 Wissen nur im Kopf ============ -->
