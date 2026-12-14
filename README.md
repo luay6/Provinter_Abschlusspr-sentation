@@ -33,7 +33,7 @@ ein Neuladen bleibt also an derselben Stelle.
 
 1 Titel · 2 Fehlerliste heute · 3 Von Fenster zu Fenster · 4 Fünf Fenster · 5 Wissen in Köpfen ·
 6 Überblick · 7 Alles an einem Ort · 8 Live · 9 Lernschleife (4 Schritte, zuletzt „Passt hier nicht“) · 10 Arbeitsplatz nach Maß · 11 KI-Assistent ·
-12 Passt in Ihre IT · 13 Ausblick · 14 Fazit · 15 Team advinters · 16 Wir haben noch mehr · 17 Dank
+12 Passt in Ihre IT · 13 Ausblick · 14 Wir haben noch mehr · 15 Team advinters · 16 Fazit · 17 Dank
 
 ### Live-Demo: zwei Momente, die sitzen müssen
 
