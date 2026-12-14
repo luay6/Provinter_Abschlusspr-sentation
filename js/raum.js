@@ -230,6 +230,10 @@
 	const materialKachel = new THREE.MeshPhysicalMaterial({
 		color: 0xf8f9fb, roughness: 0.72, metalness: 0, sheen: 0.4, sheenRoughness: 0.6, sheenColor: 0xffffff, envMapIntensity: 0.75
 	});
+	// Rand (Fase und Seiten) eine Spur grauer: So hebt sich auch die hell beleuchtete Oberkante vom hellen Grund ab.
+	const materialKachelRand = new THREE.MeshPhysicalMaterial({
+		color: 0xdde1e9, roughness: 0.7, metalness: 0, sheen: 0.3, sheenRoughness: 0.6, sheenColor: 0xffffff, envMapIntensity: 0.6
+	});
 
 	// Vier Kacheln in Widget-Formaten, fest am Rand (x, y vom Mittelpunkt, y nach unten), leicht gedreht.
 	// art: welche erhabenen Details die Kachel trägt (Fehlerliste, Trend, Notizzettel, Kalender).
@@ -374,7 +378,7 @@
 		geo.scale(1 / PX, 1 / PX, 1 / PX);
 		glatteNormalen(geo);
 		const mesh = new THREE.Group();
-		const koerper = new THREE.Mesh(geo, materialKachel);
+		const koerper = new THREE.Mesh(geo, [materialKachel, materialKachelRand]);
 		koerper.castShadow = true;
 		koerper.receiveShadow = true;
 		mesh.add(koerper);

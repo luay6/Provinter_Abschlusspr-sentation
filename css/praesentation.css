@@ -40,9 +40,9 @@
 	--grund-dunkel: #001b41;
 	--rand: 160px;
 
-	--schatten-kachel: 0 0 2px rgba(0, 27, 65, .18), 0 28px 60px -18px rgba(0, 27, 65, .16);
-	--schatten-karte: 0 0 2px rgba(0, 27, 65, .08), 0 6px 18px rgba(0, 27, 65, .08);
-	--schatten-menue: 0 0 3px rgba(0, 27, 65, .08), 0 24px 48px rgba(0, 27, 65, .18);
+	--schatten-kachel: 0 0 0 1px rgba(0, 27, 65, .13), 0 2px 6px rgba(0, 27, 65, .08), 0 30px 60px -18px rgba(0, 27, 65, .26);
+	--schatten-karte: 0 0 0 1px rgba(0, 27, 65, .11), 0 2px 4px rgba(0, 27, 65, .06), 0 10px 24px -6px rgba(0, 27, 65, .16);
+	--schatten-menue: 0 0 0 1px rgba(0, 27, 65, .12), 0 2px 6px rgba(0, 27, 65, .08), 0 28px 56px -8px rgba(0, 27, 65, .26);
 
 	--aus: cubic-bezier(.16, 1, .3, 1);
 	--hin-her: cubic-bezier(.65, 0, .35, 1);
@@ -1047,7 +1047,7 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .vorteile span { display: block; font-size: 22px; color: var(--cosmic-65); }
 .brett-hinweis { top: 850px; width: 560px; font-size: 24px; }
 
-.pv-board { position: absolute; left: 800px; top: 226px; width: 1000px; height: 770px; border-radius: 30px; background: var(--cosmic-10); box-shadow: inset 0 0 0 1px rgba(0, 27, 65, .05); }
+.pv-board { position: absolute; left: 800px; top: 226px; width: 1000px; height: 770px; border-radius: 30px; background: var(--cosmic-10); box-shadow: inset 0 0 0 1px rgba(0, 27, 65, .1); }
 .pv-reiter { position: absolute; left: 24px; top: 14px; display: flex; gap: 6px; font-size: 16px; font-weight: 600; color: var(--cosmic-65); }
 .pv-reiter span { padding: 8px 18px; border-radius: 10px; }
 .pv-reiter .pv-reiter-aktiv { background: #fff; color: var(--cosmic); }
@@ -1588,7 +1588,7 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 
 /* Widgets im Design der Anwendung (provinter.css, Stand 13.12.2026), etwa 1,2-fach für den Beamer:
    Kachelkopf mit runden Knöpfen, graue Eingabeflächen, Pillen, Reiter auf grauer Leiste, Bogen als Größengriff. */
-.ow { border-radius: 28px; box-shadow: 0 0 2px rgba(0, 27, 65, .2), 0 18px 40px -20px rgba(0, 27, 65, .18); font-size: 16px; }
+.ow { border-radius: 28px; box-shadow: var(--schatten-kachel); font-size: 16px; }
 .ow-kopf { flex: none; display: flex; align-items: center; gap: 10px; padding: 18px 18px 10px 24px; }
 .ow-symbol { flex: none; width: 24px; height: 24px; }
 .ow-kopf h3 { flex: 1; min-width: 0; margin: 0 0 0 2px; overflow: hidden; font-size: 23px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; text-overflow: ellipsis; }
