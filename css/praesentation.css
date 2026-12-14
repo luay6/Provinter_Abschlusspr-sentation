@@ -1090,29 +1090,29 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 /* Schritt 1: Der Zeiger greift das Kreuz zwischen den vier Kacheln, zieht es nach rechts unten (die Fehlerliste wird
    größer) und danach ein Stück zurück nach links (der Trend bekommt wieder Platz). Kacheln und Zeiger teilen sich
    Prozentmarken und Kurve, damit nichts auseinanderläuft. */
-.folie--arbeitsplatz { --zug: cubic-bezier(.6, 0, .3, 1); --anflug: cubic-bezier(.45, 0, .2, 1); }
+/* Kurven stehen als Werte in den Keyframes: var() wird dort für animation-timing-function nicht ausgewertet. */
 .folie--arbeitsplatz.aktiv[data-stand="1"] .brett-kachel--liste { animation: kachel-liste 5.6s both; }
 .folie--arbeitsplatz.aktiv[data-stand="1"] .brett-kachel--notiz { animation: kachel-notiz 5.6s both; }
 .folie--arbeitsplatz.aktiv[data-stand="1"] .brett-kachel--trend { animation: kachel-trend 5.6s both; }
 .folie--arbeitsplatz.aktiv[data-stand="1"] .brett-kachel--top { animation: kachel-top 5.6s both; }
 @keyframes kachel-liste {
-	0%, 27% { width: 580px; height: 400px; animation-timing-function: var(--zug); }
-	50%, 58% { width: 710px; height: 486px; animation-timing-function: var(--zug); }
+	0%, 27% { width: 580px; height: 400px; animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
+	50%, 58% { width: 710px; height: 486px; animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
 	76%, 100% { width: 650px; height: 486px; }
 }
 @keyframes kachel-notiz {
-	0%, 27% { width: 580px; top: 484px; height: 266px; animation-timing-function: var(--zug); }
-	50%, 58% { width: 710px; top: 570px; height: 180px; animation-timing-function: var(--zug); }
+	0%, 27% { width: 580px; top: 484px; height: 266px; animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
+	50%, 58% { width: 710px; top: 570px; height: 180px; animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
 	76%, 100% { width: 650px; top: 570px; height: 180px; }
 }
 @keyframes kachel-trend {
-	0%, 27% { left: 620px; width: 360px; height: 400px; animation-timing-function: var(--zug); }
-	50%, 58% { left: 750px; width: 230px; height: 486px; animation-timing-function: var(--zug); }
+	0%, 27% { left: 620px; width: 360px; height: 400px; animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
+	50%, 58% { left: 750px; width: 230px; height: 486px; animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
 	76%, 100% { left: 690px; width: 290px; height: 486px; }
 }
 @keyframes kachel-top {
-	0%, 27% { left: 620px; width: 360px; top: 484px; height: 266px; animation-timing-function: var(--zug); }
-	50%, 58% { left: 750px; width: 230px; top: 570px; height: 180px; animation-timing-function: var(--zug); }
+	0%, 27% { left: 620px; width: 360px; top: 484px; height: 266px; animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
+	50%, 58% { left: 750px; width: 230px; top: 570px; height: 180px; animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
 	76%, 100% { left: 690px; width: 290px; top: 570px; height: 180px; }
 }
 
@@ -1142,8 +1142,8 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .folie--arbeitsplatz.aktiv[data-stand="1"] .brett-kreuz { animation: kreuz-zeigen 5.6s both; }
 @keyframes kreuz-zeigen {
 	0%, 20% { opacity: 0; left: 610px; top: 474px; }
-	24%, 27% { opacity: 1; left: 610px; top: 474px; animation-timing-function: var(--zug); }
-	50%, 58% { opacity: 1; left: 740px; top: 560px; animation-timing-function: var(--zug); }
+	24%, 27% { opacity: 1; left: 610px; top: 474px; animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
+	50%, 58% { opacity: 1; left: 740px; top: 560px; animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
 	76%, 84% { opacity: 1; left: 680px; top: 560px; }
 	92%, 100% { opacity: 0; left: 680px; top: 560px; }
 }
@@ -1157,10 +1157,10 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .folie--arbeitsplatz.aktiv[data-stand="1"] .z-pfeil { animation: z-pfeil 5.6s both; }
 .folie--arbeitsplatz.aktiv[data-stand="1"] .z-kreuz { animation: z-kreuz 5.6s both; }
 @keyframes brett-zeiger {
-	0% { left: 900px; top: 720px; opacity: 0; animation-timing-function: var(--anflug); }
-	6% { opacity: 1; animation-timing-function: var(--anflug); }
-	22%, 27% { left: 610px; top: 474px; opacity: 1; animation-timing-function: var(--zug); }
-	50%, 58% { left: 740px; top: 560px; animation-timing-function: var(--zug); }
+	0% { left: 900px; top: 720px; opacity: 0; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+	6% { opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+	22%, 27% { left: 610px; top: 474px; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
+	50%, 58% { left: 740px; top: 560px; animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
 	76%, 88% { left: 680px; top: 560px; opacity: 1; }
 	100% { left: 680px; top: 560px; opacity: 0; }
 }
@@ -1174,32 +1174,36 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .aussagen b { display: block; font-size: 44px; line-height: 1.15; font-weight: 600; letter-spacing: -.015em; }
 .aussagen span { display: block; margin-top: 6px; font-size: 26px; color: var(--cosmic-65); }
 
-/* Anschluss: links PVS-Vergüten am Host, rechts Provinter über den Adapter am Mock-Host.
-   Schritt 1: Mock-Host zieht ab, die Leitung wächst vom Adapter in den Host, Signale laufen auf beiden Leitungen. */
+/* Anschluss in UML-Schreibweise: Kreis = Host bietet die Schnittstelle, Halbkreis = Adapter nutzt sie.
+   Schritt 1: Mock-Host zieht nach unten ab, die Leitung zeichnet sich vom Adapter zum echten Host, dann laufen
+   auf beiden Leitungen gleichzeitig Signale in den Host. */
 .anschluss { position: absolute; left: 1140px; top: 250px; width: 640px; height: 500px; }
-.as-block { position: absolute; display: flex; align-items: center; justify-content: center; height: 108px; border-radius: 24px; background: #fff; box-shadow: var(--schatten-kachel); font-size: 30px; font-weight: 600; }
-.as-block--pvs { left: 0; top: 0; width: 290px; color: var(--cosmic-65); }
-.as-block--provinter { left: 350px; top: 0; width: 290px; }
+.as-netz { position: absolute; inset: 0; width: 640px; height: 500px; overflow: visible; fill: none; stroke: var(--cosmic-30); stroke-width: 4; stroke-linecap: round; }
+.as-bietet circle { fill: #fff; stroke: var(--cosmic); stroke-width: 3; }
+.as-bietet path { stroke: var(--cosmic); stroke-width: 3; }
+.as-nutzt { stroke: var(--cosmic); stroke-width: 3; }
+.as-oben, .as-pvs { stroke: var(--cosmic); stroke-width: 3; }
+.as-neu { stroke: var(--cosmic); stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset .8s cubic-bezier(.65, 0, .35, 1) .6s; }
+.as-neu-schale { opacity: 0; transition: opacity .3s var(--aus) 1.35s; }
+.as-mockteil { transition: transform .8s cubic-bezier(.65, 0, .35, 1), opacity .5s linear .2s; }
+.as-block { position: absolute; display: flex; align-items: center; justify-content: center; width: 290px; height: 108px; border-radius: 24px; background: #fff; box-shadow: var(--schatten-kachel); font-size: 30px; font-weight: 600; }
+.as-block--pvs { left: 0; top: 0; color: var(--cosmic-65); }
+.as-block--provinter { left: 350px; top: 0; }
 .as-block--provinter img { height: 70px; width: auto; }
-.as-block--mock { left: 380px; top: 262px; width: 230px; height: 84px; font-size: 26px; color: var(--cosmic-65); background: rgba(255, 255, 255, .55); box-shadow: inset 0 0 0 2px var(--cosmic-30); border: 0; outline: 2px dashed var(--cosmic-30); outline-offset: -2px;
-	transition: transform .8s var(--hin-her), opacity .6s var(--hin-her) .2s; }
-.as-block--host { left: 0; top: 392px; width: 640px; color: var(--cosmic); transition: box-shadow .5s var(--aus) 1.4s; }
-.as-adapter { position: absolute; left: 495px; top: 152px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 12px 26px 12px 20px; border-radius: 28px; background: var(--cosmic); color: #fff; font-size: 24px; font-weight: 600; white-space: nowrap; }
-.as-adapter svg { width: 28px; height: 28px; fill: none; stroke: var(--aurora); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.as-linie { position: absolute; width: 5px; margin-left: -2.5px; border-radius: 2px; background: var(--cosmic-30); }
-.as-linie--pvs { left: 145px; top: 108px; height: 284px; }
-.as-linie--oben { left: 495px; top: 108px; height: 44px; }
-.as-linie--mock { left: 495px; top: 208px; height: 54px; }
-.as-linie--host { left: 495px; top: 208px; height: 184px; transform: scaleY(0); transform-origin: top; transition: transform .7s var(--hin-her) .75s; }
-.as-linie::after { content: ""; position: absolute; left: 50%; top: 0; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--aurora); box-shadow: 0 0 10px var(--aurora); opacity: 0; }
-.folie--inter[data-stand="1"] .as-block--mock { transform: translateX(160px); opacity: 0; }
-.folie--inter[data-stand="1"] .as-linie--mock { opacity: 0; transition: opacity .3s .1s; }
-.folie--inter[data-stand="1"] .as-linie--host { transform: none; background: var(--cosmic); }
+.as-block--host { left: 0; top: 392px; color: var(--cosmic); transition: box-shadow .5s var(--aus) 1.5s; }
+.as-block--mock { left: 350px; top: 392px; color: var(--cosmic-65); background: rgba(255, 255, 255, .6); box-shadow: none; outline: 2px dashed var(--cosmic-30); outline-offset: -2px;
+	transition: transform .8s cubic-bezier(.65, 0, .35, 1), opacity .5s linear .2s; }
+.as-adapter { position: absolute; left: 495px; top: 150px; transform: translateX(-50%); height: 52px; padding: 0 28px; display: flex; align-items: center; border-radius: 26px; background: var(--cosmic); color: #fff; font-size: 24px; font-weight: 600; white-space: nowrap; }
+.as-signal { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--aurora); box-shadow: 0 0 10px var(--aurora); opacity: 0; offset-rotate: 0deg; offset-anchor: center; }
+.as-signal--pvs { offset-path: path("M145 108V392"); }
+.as-signal--provinter { offset-path: path("M495 108V270H240V340"); }
+.folie--inter[data-stand="1"] .as-mockteil,
+.folie--inter[data-stand="1"] .as-block--mock { transform: translateY(48px); opacity: 0; }
+.folie--inter[data-stand="1"] .as-neu { stroke-dashoffset: 0; }
+.folie--inter[data-stand="1"] .as-neu-schale { opacity: 1; }
 .folie--inter[data-stand="1"] .as-block--host { box-shadow: var(--schatten-kachel), inset 0 0 0 3px var(--aurora); }
-/* Parallel: auf beiden Leitungen läuft gleichzeitig ein Signal in den Host */
-.folie--inter.aktiv[data-stand="1"] .as-linie--pvs::after,
-.folie--inter.aktiv[data-stand="1"] .as-linie--host::after { animation: signal 1s linear 1.6s 2 both; }
-@keyframes signal { 0% { top: -6px; opacity: 0; } 20%, 80% { opacity: 1; } 100% { top: calc(100% - 6px); opacity: 0; } }
+.folie--inter.aktiv[data-stand="1"] .as-signal { animation: as-signal 1.1s cubic-bezier(.45, 0, .55, 1) 1.7s 2 both; }
+@keyframes as-signal { 0% { offset-distance: 0%; opacity: 0; } 15%, 85% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
 .anschluss-text { position: absolute; left: 1140px; top: 790px; width: 640px; text-align: center; font-size: 36px; font-weight: 600; letter-spacing: -.01em; }
 /* 9.11b Ausblick: die Smart Tags als Wegweiser auf einem Weg. Gebaut = voll, vorbereitet = Kontur, Idee = gestrichelt. */
 .kopf--breit { width: 1600px; }
@@ -1269,7 +1273,7 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .grenze-linie { position: absolute; left: 437px; top: -10px; bottom: 130px; width: 6px; border-radius: 3px; background: var(--aurora); }
 /* Unter jeder Bahn ihr Zeichen, groß: links die KI (sie läuft gegen die Linie), rechts der Mensch (bleibt, schaut kurz hinüber). */
 .grenze-versuch { position: absolute; left: 140px; top: 424px; }
-.grenze-versuch span { display: block; width: 120px; height: 120px; color: var(--cosmic); opacity: 0; transition: opacity .5s var(--aus); }
+.grenze-versuch span { display: block; width: 120px; height: 120px; color: var(--cosmic); opacity: 0; transition: opacity .5s var(--aus); will-change: transform; backface-visibility: hidden; }
 .folie--ki.aktiv .grenze-versuch span { opacity: 1; transition-delay: 1.3s; }
 .grenze-versuch .ic { display: block; width: 120px; height: 120px; stroke-width: 1.5; }
 .folie--ki.aktiv[data-stand="1"] .grenze-versuch span { opacity: 1; animation: versuch 2.6s linear .2s both; }
@@ -1289,7 +1293,7 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 	51% { transform: translateX(172px); }
 	54% { transform: translateX(160px); }
 	57% { transform: translateX(168px); }
-	62% { transform: translateX(164px); color: var(--fehler); animation-timing-function: var(--hin-her); }
+	62% { transform: translateX(164px); color: var(--fehler); animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
 	92%, 100% { transform: none; color: var(--cosmic); }
 }
 .folie--ki.aktiv[data-stand="1"] .grenze-linie { animation: linie-hält .9s var(--aus) 1.24s both; }
@@ -1569,13 +1573,13 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .folie--ort[data-stand="1"] .ow { transition: none; }
 @keyframes ort-liste {
 	0%, 17% { transform: none; height: 640px; box-shadow: var(--schatten-kachel); }
-	18% { transform: none; box-shadow: 0 28px 64px rgba(0, 27, 65, .22); animation-timing-function: var(--hin-her); }
+	18% { transform: none; box-shadow: 0 28px 64px rgba(0, 27, 65, .22); animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
 	46% { transform: translateX(580px); box-shadow: 0 28px 64px rgba(0, 27, 65, .22); }
 	49% { box-shadow: var(--schatten-kachel); }
-	60% { height: 640px; animation-timing-function: var(--hin-her); }
+	60% { height: 640px; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
 	78%, 100% { transform: translateX(580px); height: 380px; box-shadow: var(--schatten-kachel); }
 }
-@keyframes ort-gv { 0%, 24% { transform: none; animation-timing-function: var(--hin-her); } 44%, 100% { transform: translateX(-424px); } }
+@keyframes ort-gv { 0%, 24% { transform: none; animation-timing-function: cubic-bezier(.65, 0, .35, 1); } 44%, 100% { transform: translateX(-424px); } }
 @keyframes ort-vs { 0%, 94% { opacity: 0; transform: scale(.96); } 99%, 100% { opacity: 1; transform: none; } }
 .folie--ort.aktiv[data-stand="1"] .ow--liste { animation: ort-liste 3.6s linear both; }
 .folie--ort.aktiv[data-stand="1"] .ow--gv { animation: ort-gv 3.6s linear both; }
@@ -1661,15 +1665,15 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .ort-zeiger { position: absolute; z-index: 6; left: 485px; top: 765px; width: 36px; height: 36px; opacity: 0; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 3px 4px rgba(0, 27, 65, .25)); pointer-events: none; }
 @keyframes ort-greifen {
 	0% { left: 420px; top: 520px; opacity: 0; transform: none; }
-	6% { left: 420px; top: 520px; opacity: 1; transform: none; animation-timing-function: var(--hin-her); }
+	6% { left: 420px; top: 520px; opacity: 1; transform: none; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
 	16% { left: 230px; top: 98px; transform: none; }
-	18% { left: 230px; top: 98px; transform: scale(.85); animation-timing-function: var(--hin-her); }
+	18% { left: 230px; top: 98px; transform: scale(.85); animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
 	46% { left: 810px; top: 98px; transform: scale(.85); }
-	48% { left: 810px; top: 98px; transform: none; animation-timing-function: var(--hin-her); }
+	48% { left: 810px; top: 98px; transform: none; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
 	58% { left: 967px; top: 691px; transform: none; }
-	60% { left: 967px; top: 691px; transform: scale(.85); animation-timing-function: var(--hin-her); }
+	60% { left: 967px; top: 691px; transform: scale(.85); animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
 	78% { left: 967px; top: 431px; transform: scale(.85); }
-	80% { left: 967px; top: 431px; transform: none; animation-timing-function: var(--hin-her); }
+	80% { left: 967px; top: 431px; transform: none; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
 	90% { left: 485px; top: 765px; transform: none; }
 	92% { left: 485px; top: 765px; transform: scale(.85); }
 	94%, 100% { left: 485px; top: 765px; transform: none; opacity: 1; }
