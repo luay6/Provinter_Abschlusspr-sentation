@@ -333,57 +333,72 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .folie--heute[data-stand="1"] .huerden li[data-n="2"]::before,
 .folie--heute[data-stand="2"] .huerden li[data-n="3"]::before { background: var(--fehler); border-color: var(--fehler); color: #fff; }
 
-.heute { position: absolute; left: 800px; top: 112px; width: 980px; height: 860px; }
-.heute-client { position: absolute; inset: 0 0 40px; display: flex; flex-direction: column; filter: saturate(.7) sepia(.1); transition: filter .6s var(--hin-her); }
-.heute-client .alt-titel { padding: 8px 90px 8px 12px; font-size: 17px; }
-.heute-client .alt-band { height: 26px; }
-.heute-rumpf { display: flex; flex: 1; min-height: 0; }
-.heute-nav { flex: none; width: 220px; background: #e6e3da; border-right: 1px solid #8f8c84; font: 20px/1.2 var(--alt-schrift); color: #1d1d1d; }
-.heute-nav li { padding: 13px 18px; border-top: 1px solid #c4c1b8; }
-.heute-nav-kopf { border-top: 0 !important; background: linear-gradient(90deg, #26457a, #8aa3c4); color: #fff; font-weight: bold; }
-.heute-flaeche { position: relative; flex: 1; background: #c9c6bc; overflow: hidden; }
-/* Wie im alten Client: harte Schnitte statt Überblendung */
-.folie .heute-flaeche [data-nur] { transition: none; }
-.heute-liste { position: absolute; inset: 0; background: #f3f1e8; }
-.folie--heute.aktiv[data-stand="0"] .heute-liste tr.markiert td { background: var(--alt-blau); font-weight: bold; transition-delay: 1.9s; }
-.heute-einzeln .alt-fenster, .heute-stapel .alt-fenster { position: absolute; opacity: 0; }
-.heute-einzeln .alt-fenster { left: 22px; top: 22px; width: 690px; }
+/* Rechts der echte Client als Video (1960 × 1228). Alles darüber liegt in Prozent der Videofläche, damit es
+   genau auf Navigation, Rollbalken und Inhaltsbereich der Aufnahme sitzt. */
+.heute { position: absolute; left: 760px; top: 150px; width: 1040px; height: 800px; }
+.heute-client { position: absolute; left: 0; top: 0; width: 1040px; aspect-ratio: 1960 / 1228; border-radius: 12px; overflow: hidden; background: #e7ece8; box-shadow: var(--schatten-kachel); transition: filter .6s var(--hin-her); }
+.heute-video { display: block; width: 100%; height: 100%; }
+/* Ruhender Rollbalken über dem echten: Der Mauszeiger verschwindet, die Liste scheint endlos zu laufen. */
+.heute-rollbalken { position: absolute; left: 96.95%; top: 65.1%; width: 1.33%; height: 21.6%; background: #e6ece8; }
+.heute-rollbalken i { position: absolute; left: 18%; right: 18%; top: 30%; height: 9%; border-radius: 3px; background: #cfd7d6; }
+
+.heute-nav { position: absolute; inset: 0; pointer-events: none; font: 11px/1 Helvetica, Arial, sans-serif; color: #111; }
+.heute-nav li { position: absolute; left: .2%; width: 12.86%; height: 2.72%; display: flex; align-items: center; padding-left: 2.4%; background: #80cae5; opacity: 0; }
+.heute-nav li:nth-child(1) { top: 20.20%; }
+.heute-nav li:nth-child(2) { top: 25.73%; }
+.heute-nav li:nth-child(3) { top: 28.50%; }
+.heute-nav li:nth-child(4) { top: 31.19%; }
+.heute-nav li:nth-child(5) { top: 33.96%; }
+.heute-nav li:nth-child(6) { top: 36.64%; }
+/* „Fehlerliste“ verliert die Auswahl, sobald eine Ansicht des Geschäftsvorfalls offen ist */
+.heute-nav .heute-nav-liste { padding-left: 4.2%; background: #c4d0d0; font-weight: bold; }
+.heute-nav .heute-nav-liste::before { content: ""; position: absolute; left: 12%; top: 26%; width: 13%; height: 48%; border-radius: 2px; background: #9fd3e8; }
+.folie--heute:not([data-stand="0"]) .heute-nav .heute-nav-liste { opacity: 1; }
+
+/* Ansichten im Stil des echten Clients: weiß, graue Felder, fette Überschrift, blaue Links */
+.heute-ansicht { position: absolute; left: 13.37%; top: 20.2%; width: 86.1%; height: 74.6%; background: #fff; }
+.heute-ansicht .alt-fenster, .heute-stapel .alt-fenster { position: absolute; background: #fff; border: 0; box-shadow: none; filter: none; font: 11px/1.3 Helvetica, Arial, sans-serif; color: #222; opacity: 0; }
+.heute-ansicht .alt-fenster { inset: 0; }
+.heute-ansicht .alt-titel, .heute-stapel .alt-titel { padding: 12px 18px 8px; background: none; color: #111; font-size: 12.5px; }
+.heute-ansicht .alt-titel::after, .heute-stapel .alt-titel::after { display: none; }
+.heute-ansicht .alt-band, .heute-stapel .alt-band { height: 14px; margin: 0 8px; background: #dbe4e3; border: 0; }
+.heute-ansicht .alt-felder, .heute-stapel .alt-felder { gap: 4px 14px; padding: 10px 18px; grid-template-columns: 150px 1fr; }
+.heute-ansicht .alt-beschriftung, .heute-stapel .alt-beschriftung { font-size: 11px; }
+.heute-ansicht .alt-wert, .heute-stapel .alt-wert { height: 14px; padding: 0 5px; background: #e6ece8; box-shadow: none; font-size: 10px; line-height: 14px; }
+.heute-ansicht .alt-anzahl, .heute-stapel .alt-anzahl { margin: 0 8px; padding: 6px 10px; border-top: 1px solid #dbe4e3; font-size: 11px; }
+.heute-ansicht .alt-tabkopf, .heute-stapel .alt-tabkopf { margin: 0 8px; background: #b1bfc2; box-shadow: none; font-size: 10.5px; }
+.heute-ansicht .alt-tabrumpf, .heute-stapel .alt-tabrumpf { margin: 0 8px; height: 120px; background: #e7ece8; }
+.heute-stapel .alt-tabrumpf { height: 50px; }
+.heute-ansicht .alt-aktionen, .heute-stapel .alt-aktionen { border: 0; color: #2f7fbf; text-decoration: none; }
 
 @keyframes heute-blitz { from { opacity: 1; } to { opacity: 0; } }
 @keyframes heute-bleibt { from { opacity: 0; } to { opacity: 1; } }
-@keyframes heute-nav-blitz { from { background: var(--alt-blau); } to { background: transparent; } }
-@keyframes heute-nav-bleibt { from { background: transparent; } to { background: var(--alt-blau); } }
+/* Wie im alten Client: harte Schnitte statt Überblendung */
+.folie .heute-ansicht[data-nur], .folie .heute-stapel[data-nur] { transition: none; }
 
-/* 0: „Fehlerliste“ ist gewählt */
-.folie--heute[data-stand="0"] .heute-nav li:nth-child(2) { background: var(--alt-blau); }
-/* 1: ein Fenster nach dem anderen, das vorige ist sofort weg */
-.folie--heute[data-stand="1"] .heute-einzeln .alt-fenster { animation: heute-blitz 1.1s steps(1, end) forwards; }
-.folie--heute[data-stand="1"] .heute-einzeln .alt-fenster:nth-child(1) { animation-delay: .3s; }
-.folie--heute[data-stand="1"] .heute-einzeln .alt-fenster:nth-child(2) { animation-delay: 1.4s; }
-.folie--heute[data-stand="1"] .heute-einzeln .alt-fenster:nth-child(3) { animation-delay: 2.5s; }
-.folie--heute[data-stand="1"] .heute-einzeln .alt-fenster:nth-child(4) { animation: heute-bleibt .01s linear 3.6s forwards; }
-.folie--heute[data-stand="1"] .heute-nav li:nth-child(n+3) { animation: heute-nav-blitz 1.1s steps(1, end) forwards; }
-.folie--heute[data-stand="1"] .heute-nav li:nth-child(3) { animation-delay: .3s; }
-.folie--heute[data-stand="1"] .heute-nav li:nth-child(4) { animation-delay: 1.4s; }
-.folie--heute[data-stand="1"] .heute-nav li:nth-child(5) { animation-delay: 2.5s; }
-.folie--heute[data-stand="1"] .heute-nav li:nth-child(6) { animation: heute-nav-bleibt .01s linear 3.6s forwards; }
-.folie--heute[data-stand="1"] .heute-nav li:nth-child(7) { animation: none; }
-/* 2: für eine Korrektur gehen fünf Fenster auf, eins über dem anderen */
+/* 1: eine Ansicht nach der anderen, die vorige ist sofort weg; die Navigation wandert mit */
+.folie--heute[data-stand="1"] .heute-ansicht .alt-fenster { animation: heute-blitz 1.1s steps(1, end) forwards; }
+.folie--heute[data-stand="1"] .heute-ansicht .alt-fenster:nth-child(1) { animation-delay: .3s; }
+.folie--heute[data-stand="1"] .heute-ansicht .alt-fenster:nth-child(2) { animation-delay: 1.4s; }
+.folie--heute[data-stand="1"] .heute-ansicht .alt-fenster:nth-child(3) { animation-delay: 2.5s; }
+.folie--heute[data-stand="1"] .heute-ansicht .alt-fenster:nth-child(4) { animation: heute-bleibt .01s linear 3.6s forwards; }
+.folie--heute[data-stand="1"] .heute-nav li:nth-child(n+2):nth-child(-n+4) { animation: heute-blitz 1.1s steps(1, end) forwards; }
+.folie--heute[data-stand="1"] .heute-nav li:nth-child(2) { animation-delay: .3s; }
+.folie--heute[data-stand="1"] .heute-nav li:nth-child(3) { animation-delay: 1.4s; }
+.folie--heute[data-stand="1"] .heute-nav li:nth-child(4) { animation-delay: 2.5s; }
+.folie--heute[data-stand="1"] .heute-nav li:nth-child(5) { animation: heute-bleibt .01s linear 3.6s forwards; }
+
+/* 2: für eine Korrektur gehen fünf Ansichten auf, eine über der anderen */
 .heute-stapel { position: absolute; inset: 0; pointer-events: none; }
-.folie .heute-stapel[data-nur] { transition: none; }
-.heute-stapel .alt-fenster { width: 580px; }
-.heute-stapel .alt-fenster--gv { left: 380px; top: 70px; }
-.heute-stapel .alt-fenster--vorgaenge { left: 120px; top: 150px; }
-.heute-stapel .alt-fenster--einzelprodukte { left: 330px; top: 290px; }
-.heute-stapel .alt-fenster--vermittler { left: 150px; top: 430px; }
-.heute-stapel .alt-fenster--uebersteuerung { left: 360px; top: 540px; }
+.heute-stapel .alt-fenster { width: 540px; border: 1px solid #9aa6a8; border-radius: 6px; box-shadow: 0 18px 40px -12px rgba(0, 27, 65, .35); }
+.heute-stapel .alt-fenster--gv { left: 470px; top: 60px; }
+.heute-stapel .alt-fenster--vorgaenge { left: 200px; top: 150px; }
+.heute-stapel .alt-fenster--einzelprodukte { left: 430px; top: 270px; }
+.heute-stapel .alt-fenster--vermittler { left: 170px; top: 400px; }
+.heute-stapel .alt-fenster--uebersteuerung { left: 460px; top: 500px; }
 .folie--heute[data-stand="2"] .heute-stapel .alt-fenster { animation: heute-bleibt .01s linear forwards; animation-delay: calc(var(--n) * .45s + .2s); }
-.folie--heute[data-stand="2"] .heute-nav li:nth-child(n+3) { animation: heute-nav-bleibt .01s linear .2s forwards; }
-.folie--heute[data-stand="2"] .heute-nav li:nth-child(4) { animation-delay: 0.65s; }
-.folie--heute[data-stand="2"] .heute-nav li:nth-child(5) { animation-delay: 1.10s; }
-.folie--heute[data-stand="2"] .heute-nav li:nth-child(6) { animation-delay: 1.55s; }
-.folie--heute[data-stand="2"] .heute-nav li:nth-child(7) { animation-delay: 2.00s; }
-.folie--heute[data-stand="2"] .heute-client { filter: saturate(.5) sepia(.1) brightness(.92); }
+.folie--heute[data-stand="2"] .heute-nav li:nth-child(n+2) { animation: heute-bleibt .01s linear forwards; animation-delay: calc((var(--z) - 2) * .45s + .2s); }
+.folie--heute[data-stand="2"] .heute-client { filter: brightness(.9) saturate(.8); }
 
 /* ---------- 8 Nachbau Provinter ---------- */
 

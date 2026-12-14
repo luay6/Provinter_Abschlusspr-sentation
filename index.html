@@ -85,43 +85,32 @@
 			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s"><span class="falsch">Suchen</span> statt Bearbeiten.</h2>
 
 			<ol class="huerden" data-ein style="--d: .25s">
-				<li data-n="1"><b>Kein Überblick</b><span>250 Meldungen, je eine Zeile. Ein Vertrag steht an fünf Stellen.</span></li>
-				<li data-n="2"><b>Von Fenster zu Fenster</b><span>Jede Ansicht ist ein eigenes Fenster. Die Liste ist dann weg.</span></li>
-				<li data-n="3"><b>Fünf Fenster je Korrektur</b><span>Was im letzten stand, muss man sich merken.</span></li>
+				<li data-n="1"><b>Kein Überblick</b><span>Jede Meldung ist eine eigene Zeile. Man scrollt und scrollt.</span></li>
+				<li data-n="2"><b>Von Ansicht zu Ansicht</b><span>Jede Ansicht ersetzt die vorige. Die Liste ist dann weg.</span></li>
+				<li data-n="3"><b>Fünf Ansichten je Korrektur</b><span>Was in der vorigen stand, muss man sich merken.</span></li>
 			</ol>
 
 			<div class="heute" data-ein style="--d: .25s">
-				<div class="alt-fenster heute-client">
-					<div class="alt-titel">PVS-Vergüten – Fehlerliste und Geschäftsvorfälle</div>
-					<div class="alt-band"></div>
-					<div class="heute-rumpf">
-						<ul class="heute-nav">
-							<li class="heute-nav-kopf">Navigation</li>
-							<li>Fehlerliste</li>
-							<li>GV und VS</li>
-							<li>Vorgänge</li>
-							<li>Einzelprodukte</li>
-							<li>Vermittler</li>
-							<li>Übersteuerung</li>
-						</ul>
-						<div class="heute-flaeche">
-							<!-- 0: jede Meldung eine Zeile, die fünf Meldungen eines Vertrags liegen verstreut -->
-							<div class="heute-liste" data-nur="0">
-								<div class="alt-anzahl">Fehlerliste: Anzahl 250</div>
-								<table class="alt-tabelle">
-									<thead><tr><th>Sparte</th><th>Vers.schein-Nr.</th><th>Art</th><th>Meldung</th><th>Datum</th></tr></thead>
-									<tbody data-alt-liste="30"></tbody>
-								</table>
-							</div>
-							<!-- 1: je Klick ein neues Fenster, das vorige ist weg (harte Schnitte wie im alten Client) -->
-							<div class="heute-einzeln" data-nur="1" data-alt-fenster="gv,vorgaenge,einzelprodukte,vermittler"></div>
-						</div>
-					</div>
+				<!-- Der echte PVS-Vergüten-Client (Bildschirmaufnahme mit Mock-Daten). Die Schleife und ein ruhender Rollbalken
+				     lassen die Liste ohne Ende laufen. Darüber, in der Lage des Videos: Navigation und Ansichten der Schritte 1 und 2. -->
+				<div class="heute-client">
+					<video class="heute-video" src="assets/video/pvs-fehlerliste.mp4" poster="assets/video/pvs-fehlerliste.jpg" muted loop playsinline preload="auto" data-folienvideo data-standbild="4"></video>
+					<i class="heute-rollbalken" aria-hidden="true"><i></i></i>
+					<ul class="heute-nav" aria-hidden="true">
+						<li class="heute-nav-liste">Fehlerliste</li>
+						<li style="--z: 2">GV und VS</li>
+						<li style="--z: 3">Vorgänge</li>
+						<li style="--z: 4">Einzelprodukte</li>
+						<li style="--z: 5">Vermittler</li>
+						<li style="--z: 6">Übersteuerung</li>
+					</ul>
+					<!-- 1: je Klick eine neue Ansicht, die vorige und die Liste sind weg (harte Schnitte wie im Client) -->
+					<div class="heute-ansicht" data-nur="1" data-alt-fenster="gv,vorgaenge,einzelprodukte,vermittler"></div>
 				</div>
-				<!-- 2: für eine Korrektur gehen fünf Fenster auf -->
+				<!-- 2: für eine Korrektur gehen fünf Ansichten auf -->
 				<div class="heute-stapel" data-nur="2" data-alt-fenster="gv,vorgaenge,einzelprodukte,vermittler,uebersteuerung"></div>
 			</div>
-			<p class="fussnote">Nachbau des PVS-Vergüten-Clients mit Beispieldaten</p>
+			<p class="fussnote">PVS-Vergüten-Client mit Testdaten</p>
 		</section>
 
 		<!-- ============ 05 Wissen nur im Kopf ============ -->
@@ -629,7 +618,7 @@
 		<section class="folie folie--schluss" data-p="weg" data-thema="dunkel" data-kulisse="aus" aria-label="Vielen Dank">
 			<!-- Provinter als schwebendes Fenster (Videoschleife der echten Anwendung, Beispieldaten), weich rund freigestellt -->
 			<div class="monitor monitor--flach" aria-hidden="true">
-				<div class="monitor-flach"><video class="monitor-video" src="assets/video/provinter-tour.mp4" muted loop playsinline preload="auto"></video></div>
+				<div class="monitor-flach"><video class="monitor-video" src="assets/video/provinter-tour.mp4" muted loop playsinline preload="auto" data-folienvideo data-standbild="27"></video></div>
 			</div>
 			<h2 class="logo logo--schluss">
 				<span class="logo-zeichen"><img src="assets/brand/provinter-zeichen-flach.svg" alt=""></span>

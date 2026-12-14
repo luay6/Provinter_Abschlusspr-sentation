@@ -1,32 +1,34 @@
-/* Dankfolie: Provinter läuft als Videoschleife in einem schwebenden, perspektivisch gekippten Fenster
-   (Darstellung in CSS, .monitor). Das Video spielt nur, solange die Dankfolie sichtbar ist.
-   Standbild und reduzierte Bewegung: ruhiges Einzelbild aus der Mitte der Tour. */
+/* Videos auf Folien ([data-folienvideo]): Sie spielen nur, solange ihre Folie sichtbar ist.
+   - Dankfolie: Provinter läuft als Schleife in einem schwebenden, gekippten Fenster (.monitor).
+   - Folie „Suchen statt Bearbeiten“: der echte PVS-Vergüten-Client, die Fehlerliste läuft ohne Ende.
+   Standbild und reduzierte Bewegung: ruhiges Einzelbild an der Stelle data-standbild (Sekunden). */
 (function () {
 	'use strict';
 
-	const folie = document.querySelector('.folie--schluss');
-	const video = folie && folie.querySelector('.monitor-video');
-	if (!video) return;
-
 	const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)');
 	const standbild = new URLSearchParams(location.search).has('standbild');
-	const STANDBILD_ZEIT = 27; // Lotse und KI-Frage im Bild
 
-	function einzelbild() {
-		video.pause();
-		const setzen = () => { video.currentTime = STANDBILD_ZEIT; };
-		if (video.readyState >= 1) setzen(); else video.addEventListener('loadedmetadata', setzen, { once: true });
+	const videos = Array.from(document.querySelectorAll('video[data-folienvideo]')).map((video) => ({
+		video,
+		folie: video.closest('.folie'),
+		zeit: Number(video.dataset.standbild) || 0
+	}));
+	if (!videos.length) return;
+
+	function einzelbild(v) {
+		v.video.pause();
+		const setzen = () => { v.video.currentTime = v.zeit; };
+		if (v.video.readyState >= 1) setzen(); else v.video.addEventListener('loadedmetadata', setzen, { once: true });
 	}
 
-	let aktiv = false;
-	document.addEventListener('folie:wechsel', (e) => {
-		aktiv = e.detail.folie === folie;
-		if (!aktiv) { video.pause(); return; }
-		if (standbild || ruhig.matches) einzelbild();
-		else video.play().catch(() => {});
-	});
-	document.addEventListener('visibilitychange', () => {
-		if (document.hidden) video.pause();
-		else if (aktiv && !standbild && !ruhig.matches) video.play().catch(() => {});
-	});
+	let aktuelleFolie = null;
+	function abspielen() {
+		videos.forEach((v) => {
+			if (v.folie !== aktuelleFolie || document.hidden) { v.video.pause(); return; }
+			if (standbild || ruhig.matches) einzelbild(v);
+			else v.video.play().catch(() => {});
+		});
+	}
+	document.addEventListener('folie:wechsel', (e) => { aktuelleFolie = e.detail.folie; abspielen(); });
+	document.addEventListener('visibilitychange', abspielen);
 })();
