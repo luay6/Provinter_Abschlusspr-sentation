@@ -1294,6 +1294,10 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 	62% { transform: translateX(164px); color: var(--fehler); animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
 	92%, 100% { transform: none; color: var(--cosmic); }
 }
+/* Zurück am Platz zwinkert die KI zweimal: alles gut, sie bleibt auf ihrer Seite. */
+.grenze-ki-augen { transform-box: fill-box; transform-origin: center; }
+.folie--ki.aktiv[data-stand="1"] .grenze-ki-augen { animation: ki-zwinkern .7s linear 2.75s both; }
+@keyframes ki-zwinkern { 0%, 100% { transform: none; } 12% { transform: scaleY(.1); } 26%, 58% { transform: none; } 70% { transform: scaleY(.1); } 84% { transform: none; } }
 .folie--ki.aktiv[data-stand="1"] .grenze-linie { animation: linie-hält .9s var(--aus) 1.24s both; }
 @keyframes linie-hält { 0% { box-shadow: 0 0 0 0 rgba(222, 220, 0, .7); } 40% { box-shadow: 0 0 0 10px rgba(222, 220, 0, .35); } 100% { box-shadow: 0 0 0 0 rgba(222, 220, 0, 0); } }
 .grenze-text { position: absolute; left: 0; top: 590px; width: 880px; font-size: 28px; font-weight: 600; }
