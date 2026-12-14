@@ -554,22 +554,26 @@
 			<p class="marke marke--neu" data-ein>Für INTER</p>
 			<h2 class="kopf" data-ein style="--d: .1s">Passt in Ihre IT.</h2>
 			<ul class="aussagen" data-ein style="--d: .2s">
-				<li><b>Pflichtenheft abgenommen.</b><span>Alle Anforderungen, Java und Keycloak wie vereinbart.</span></li>
+				<li><b>Anforderungen erfüllt.</b><span>Java und Keycloak, wie vereinbart.</span></li>
 				<li><b>Keine Lizenzkosten.</b><span>Nur frei verfügbare Bausteine.</span></li>
-				<li><b>Host ohne Umbau.</b><span>Das Backend bleibt, der Anschluss ist austauschbar.</span></li>
+				<li><b>Host ohne Umbau.</b><span>Das Backend bleibt, ein Adapter schließt Provinter an.</span></li>
+				<li><b>Parallelbetrieb morgen machbar.</b><span>PVS-Vergüten und Provinter am selben Host.</span></li>
 			</ul>
 
-			<div class="anschluss" data-ein style="--d: .35s">
-				<div class="anschluss-block anschluss-block--provinter"><img class="anschluss-logo" src="assets/brand/26-11-16_Provinter_Logo_Farbe_SEP_advinters_V01.svg" alt="Provinter"></div>
-				<i class="anschluss-linie"></i>
-				<div class="anschluss-stecker">Anschluss</div>
-				<i class="anschluss-linie"></i>
-				<div class="anschluss-schacht">
-					<div class="anschluss-block anschluss-block--host anschluss-block--heute">Host heute</div>
-					<div class="anschluss-block anschluss-block--host anschluss-block--morgen">Host morgen</div>
-				</div>
+			<!-- Heute: PVS-Vergüten am Host, Provinter über den Adapter am Mock-Host.
+			     Schritt 1: Mock-Host zieht ab, der Adapter steckt am echten Host, beide laufen parallel. -->
+			<div class="anschluss" data-ein style="--d: .35s" aria-hidden="true">
+				<i class="as-linie as-linie--pvs"></i>
+				<i class="as-linie as-linie--oben"></i>
+				<i class="as-linie as-linie--mock"></i>
+				<i class="as-linie as-linie--host"></i>
+				<div class="as-block as-block--pvs">PVS-Vergüten</div>
+				<div class="as-block as-block--provinter"><img src="assets/brand/26-11-16_Provinter_Logo_Farbe_SEP_advinters_V01.svg" alt=""></div>
+				<div class="as-adapter"><svg viewBox="0 0 24 24"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></svg>Adapter</div>
+				<div class="as-block as-block--mock">Mock-Host</div>
+				<div class="as-block as-block--host">Host</div>
 			</div>
-			<p class="anschluss-text" data-schritt="1">Austauschen, ohne umzubauen.</p>
+			<p class="anschluss-text" data-schritt="1">Parallel, ohne Umbau.</p>
 
 		</section>
 
@@ -588,8 +592,7 @@
 				<p class="ab-zwischen">Außerdem durchdacht</p>
 				<ul>
 					<li style="--k: 0"><b>Erkennt Sonderfälle</b><span>Merkt, wenn eine Meldung zwei Lösungen hat, und fragt nach.</span></li>
-					<li style="--k: 1"><b>Bleibt aktuell</b><span>Misst, ob ein Weg hilft, und vergisst überholte Wege.</span></li>
-					<li style="--k: 2"><b>Wächst mit</b><span>Weitere PVS-Systeme und neue Widgets anschließen.</span></li>
+					<li style="--k: 1"><b>Wächst mit</b><span>Weitere PVS-Systeme und neue Widgets anschließen.</span></li>
 				</ul>
 			</div>
 		</section>

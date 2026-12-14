@@ -1174,29 +1174,33 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .aussagen b { display: block; font-size: 44px; line-height: 1.15; font-weight: 600; letter-spacing: -.015em; }
 .aussagen span { display: block; margin-top: 6px; font-size: 26px; color: var(--cosmic-65); }
 
-.anschluss { position: absolute; left: 1160px; top: 260px; width: 620px; display: flex; flex-direction: column; align-items: center; }
-.anschluss-block { display: flex; align-items: center; justify-content: center; gap: 18px; width: 440px; height: 132px; border-radius: 28px; background: #fff; box-shadow: var(--schatten-kachel); font-size: 34px; font-weight: 600; }
-.anschluss-block img { width: 48px; height: auto; }
-.anschluss-block .anschluss-logo { width: auto; height: 84px; }
-.anschluss-linie { display: block; width: 5px; height: 64px; border-radius: 2px; background: var(--cosmic-30); }
-.anschluss-stecker { padding: 14px 32px; border-radius: 999px; background: var(--cosmic); color: #fff; font-size: 25px; font-weight: 600; }
-.anschluss-schacht { position: relative; width: 440px; height: 132px; }
-.anschluss-linie { position: relative; overflow: visible; }
-.anschluss-linie::after { content: ""; position: absolute; left: 50%; top: 0; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--aurora); box-shadow: 0 0 10px var(--aurora); opacity: 0; }
-.anschluss-block--host { position: absolute; inset: 0; color: var(--cosmic-65); }
-.anschluss-block--morgen { opacity: 0; box-shadow: var(--schatten-kachel), inset 0 0 0 3px var(--aurora); color: var(--cosmic); }
-/* Austausch: Host heute zieht ab (aus dem Anschluss, zur Seite), Host morgen kommt von der anderen Seite und steckt ein.
-   Danach läuft ein Signal von Provinter bis in den neuen Host: Provinter selbst bleibt unverändert. */
-.folie--inter.aktiv[data-stand="1"] .anschluss-block--heute { animation: host-geht 1.3s var(--hin-her) both; }
-.folie--inter.aktiv[data-stand="1"] .anschluss-block--morgen { animation: host-kommt 1.4s var(--hin-her) 1s both; }
-.folie--inter.aktiv[data-stand="1"] .anschluss-stecker { animation: stecker-an .8s var(--aus) 2.35s both; }
-.folie--inter.aktiv[data-stand="1"] .anschluss-linie::after { animation: signal .6s linear calc(2.6s + var(--k, 0) * .55s) 2 both; }
-.anschluss-linie + .anschluss-stecker + .anschluss-linie { --k: 1; }
-@keyframes host-geht { 0% { transform: none; opacity: 1; } 35% { transform: translateY(28px); opacity: 1; } 100% { transform: translate(300px, 28px); opacity: 0; } }
-@keyframes host-kommt { 0% { transform: translate(-300px, 28px); opacity: 0; } 65% { transform: translate(0, 28px); opacity: 1; } 100% { transform: none; opacity: 1; } }
-@keyframes stecker-an { 0% { box-shadow: 0 0 0 0 var(--aurora); } 40% { box-shadow: 0 0 0 8px var(--aurora); } 100% { box-shadow: 0 0 0 3px var(--aurora); } }
+/* Anschluss: links PVS-Vergüten am Host, rechts Provinter über den Adapter am Mock-Host.
+   Schritt 1: Mock-Host zieht ab, die Leitung wächst vom Adapter in den Host, Signale laufen auf beiden Leitungen. */
+.anschluss { position: absolute; left: 1140px; top: 250px; width: 640px; height: 500px; }
+.as-block { position: absolute; display: flex; align-items: center; justify-content: center; height: 108px; border-radius: 24px; background: #fff; box-shadow: var(--schatten-kachel); font-size: 30px; font-weight: 600; }
+.as-block--pvs { left: 0; top: 0; width: 290px; color: var(--cosmic-65); }
+.as-block--provinter { left: 350px; top: 0; width: 290px; }
+.as-block--provinter img { height: 70px; width: auto; }
+.as-block--mock { left: 380px; top: 262px; width: 230px; height: 84px; font-size: 26px; color: var(--cosmic-65); background: rgba(255, 255, 255, .55); box-shadow: inset 0 0 0 2px var(--cosmic-30); border: 0; outline: 2px dashed var(--cosmic-30); outline-offset: -2px;
+	transition: transform .8s var(--hin-her), opacity .6s var(--hin-her) .2s; }
+.as-block--host { left: 0; top: 392px; width: 640px; color: var(--cosmic); transition: box-shadow .5s var(--aus) 1.4s; }
+.as-adapter { position: absolute; left: 495px; top: 152px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 12px 26px 12px 20px; border-radius: 28px; background: var(--cosmic); color: #fff; font-size: 24px; font-weight: 600; white-space: nowrap; }
+.as-adapter svg { width: 28px; height: 28px; fill: none; stroke: var(--aurora); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.as-linie { position: absolute; width: 5px; margin-left: -2.5px; border-radius: 2px; background: var(--cosmic-30); }
+.as-linie--pvs { left: 145px; top: 108px; height: 284px; }
+.as-linie--oben { left: 495px; top: 108px; height: 44px; }
+.as-linie--mock { left: 495px; top: 208px; height: 54px; }
+.as-linie--host { left: 495px; top: 208px; height: 184px; transform: scaleY(0); transform-origin: top; transition: transform .7s var(--hin-her) .75s; }
+.as-linie::after { content: ""; position: absolute; left: 50%; top: 0; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--aurora); box-shadow: 0 0 10px var(--aurora); opacity: 0; }
+.folie--inter[data-stand="1"] .as-block--mock { transform: translateX(160px); opacity: 0; }
+.folie--inter[data-stand="1"] .as-linie--mock { opacity: 0; transition: opacity .3s .1s; }
+.folie--inter[data-stand="1"] .as-linie--host { transform: none; background: var(--cosmic); }
+.folie--inter[data-stand="1"] .as-block--host { box-shadow: var(--schatten-kachel), inset 0 0 0 3px var(--aurora); }
+/* Parallel: auf beiden Leitungen läuft gleichzeitig ein Signal in den Host */
+.folie--inter.aktiv[data-stand="1"] .as-linie--pvs::after,
+.folie--inter.aktiv[data-stand="1"] .as-linie--host::after { animation: signal 1s linear 1.6s 2 both; }
 @keyframes signal { 0% { top: -6px; opacity: 0; } 20%, 80% { opacity: 1; } 100% { top: calc(100% - 6px); opacity: 0; } }
-.anschluss-text { position: absolute; left: 1160px; top: 760px; width: 620px; text-align: center; font-size: 36px; font-weight: 600; letter-spacing: -.01em; }
+.anschluss-text { position: absolute; left: 1140px; top: 790px; width: 640px; text-align: center; font-size: 36px; font-weight: 600; letter-spacing: -.01em; }
 /* 9.11b Ausblick: die Smart Tags als Wegweiser auf einem Weg. Gebaut = voll, vorbereitet = Kontur, Idee = gestrichelt. */
 .kopf--breit { width: 1600px; }
 .ab-zwischen { font-size: 26px; font-weight: 600; color: var(--cosmic-65); }
