@@ -47,7 +47,6 @@
 	<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
 	<symbol id="i-zeiger" viewBox="0 0 24 24"><path transform="translate(-2.83 -0.92) scale(0.0456)" d="M128 111A45 45 0 0 1 202 74L433 265A39 39 0 0 1 409 335H325A75 75 0 0 0 265 365L213 432A39 39 0 0 1 142 411Z" fill="#001b41"/></symbol>
 	<symbol id="i-zeiger-kreuz" viewBox="0 0 24 24" fill="#001b41" stroke="#001b41" stroke-width="1.6" stroke-linejoin="round"><path d="M6.6 9.4L3.4 12L6.6 14.6Z"/><path d="M6.6 9.4L3.4 12L6.6 14.6Z" transform="rotate(90 12 12)"/><path d="M6.6 9.4L3.4 12L6.6 14.6Z" transform="rotate(180 12 12)"/><path d="M6.6 9.4L3.4 12L6.6 14.6Z" transform="rotate(270 12 12)"/><circle cx="12" cy="12" r="1.6" stroke="none"/></symbol>
-	<symbol id="i-zeiger-fuge" viewBox="0 0 24 24" fill="#001b41" stroke="#001b41" stroke-linejoin="round"><path d="M12 5.5V18.5" fill="none" stroke-width="2.2" stroke-linecap="round"/><path d="M7 8.8L3.2 12L7 15.2Z" stroke-width="1.6"/><path d="M17 8.8L20.8 12L17 15.2Z" stroke-width="1.6"/></symbol>
 	<symbol id="i-ki" viewBox="0 0 24 24"><path d="M12 6V2H8"/><path d="M15 11v2"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M20 16a2 2 0 0 1-2 2H8.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 4 20.286V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/><path d="M9 11v2"/></symbol>
 	<symbol id="i-smiley" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 14.2q4 3.6 8 0"/><circle cx="9" cy="9.8" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="9.8" r=".9" fill="currentColor" stroke="none"/></symbol>
 	<symbol id="i-funke" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
@@ -255,28 +254,39 @@
 			<div class="persona persona--links" data-ein style="--d: .3s">
 				<img src="assets/personas/fachadministration.jpg" alt="Persona Fachadministration, stilisiertes 3D-Porträt">
 				<b>Fachadministration</b><span class="persona-name">Vincent Laux</span>
-				<span class="persona-tut">Prüft Lösungswege im Prüfkorb und gibt sie frei.</span>
+				<span class="persona-tut">Pflegt im Hintergrund, was die Sachbearbeitung fachlich braucht. Prüft Lösungswege und gibt sie frei.</span>
 			</div>
 			<div class="persona persona--rechts" data-ein style="--d: .45s">
 				<img src="assets/personas/sachbearbeitung.jpg" alt="Persona Sachbearbeitung, stilisiertes 3D-Porträt">
 				<b>Sachbearbeitung</b><span class="persona-name">Ahmad Luay Eleiwy</span>
-				<span class="persona-tut">Löst Meldungen aus der Fehlerliste. Provinter schreibt mit.</span>
+				<span class="persona-tut">Erfahrener Sachbearbeiter, kennt das alte System gut. Löst Meldungen, Provinter lernt mit.</span>
 			</div>
 			<img class="demo-logo" data-ein style="--d: .1s" src="assets/brand/26-11-16_Provinter_Logo_Aurora-White_SEP_advinters_V01.svg" alt="Provinter">
 			<h2 class="demo-wort" data-ein style="--d: .2s">Live-Demo</h2>
 			<p class="demo-zeile" data-ein style="--d: .35s">Provinter in der echten Anwendung, mit Beispieldaten.</p>
 		</section>
 
-		<!-- ============ 10 Der lernende Provinter ============ -->
-		<section class="folie folie--schleife" data-p="weg" data-kulisse="leise" aria-label="Provinter lernt von Ihren Besten">
-			<p class="marke marke--neu" data-ein>Mit Provinter</p>
-			<h2 class="kopf kopf--schleife" data-ein style="--d: .1s">Provinter lernt von Ihren Besten.</h2>
+		<!-- ============ Drei Fragen nach der Demo: Die nächsten drei Folien beantworten sie der Reihe nach ============ -->
+		<section class="folie folie--fragen" data-p="weg" data-thema="dunkel" data-kulisse="aus" aria-label="Drei Fragen nach der Demo">
+			<p class="fragen-vorspann" data-ein style="--d: .1s">Nach der Demo bleiben drei Fragen.</p>
+			<ol class="fragen">
+				<li data-ein style="--d: .35s"><span class="fragen-nr">1</span><b>Wie lernt Provinter<em>?</em></b></li>
+				<li data-ein style="--d: .6s"><span class="fragen-nr">2</span><b>Warum ein flexibler Arbeitsplatz<em>?</em></b></li>
+				<li data-ein style="--d: .85s"><span class="fragen-nr">3</span><b>KI in Provinter: Wer hat das letzte Wort<em>?</em></b></li>
+			</ol>
+		</section>
+
+		<!-- ============ Frage 1: Wie lernt Provinter? (Lernschleife) ============ -->
+		<section class="folie folie--schleife" data-p="weg" data-kulisse="leise" aria-label="Wie lernt Provinter?">
+			<p class="marke marke--neu" data-ein>Frage 1</p>
+			<h2 class="kopf kopf--schleife" data-ein style="--d: .1s">Wie lernt Provinter?</h2>
 
 			<ol class="schleife-liste" data-ein style="--d: .25s">
-				<li data-n="1"><b>Lösungsweg erfassen</b><span>Eine Meldung wird gelöst. Provinter schreibt den Weg mit, nicht die Person.</span></li>
-				<li data-n="2"><b>Fachlich freigeben</b><span>Hat sich ein Weg bewährt, prüft die Fachadministration ihn und gibt ihn frei.</span></li>
-				<li data-n="3"><b>Beim nächsten Fall vorschlagen</b><span>Der Smart Tag zeigt das Feld, der Lotse führt hin.</span></li>
-				<li data-n="4"><b>„Passt hier nicht“</b><span>Nach drei Widersprüchen geht der Weg zurück in den Prüfkorb.</span></li>
+				<li data-n="1"><b>Mitschreiben</b><span>Eine Meldung wird gelöst. Provinter merkt sich den Weg, nicht die Person.</span></li>
+				<li data-n="2"><b>Erkennen</b><span>Dreimal derselbe Weg? Dann geht er zur Prüfung.</span></li>
+				<li data-n="3"><b>Freigeben</b><span>Die Fachadministration prüft die Fälle und gibt den Weg frei.</span></li>
+				<li data-n="4"><b>Führen</b><span>Der Smart Tag zeigt das Feld, der Lotse führt hin.</span></li>
+				<li data-n="5"><b>„Passt hier nicht“</b><span>Drei Widersprüche, und der Weg wird neu geprüft.</span></li>
 			</ol>
 
 			<div class="schleife-buehne">
@@ -298,7 +308,7 @@
 					<p class="szene-text">Ein Fehler, den die Erfahrenen schon oft gelöst haben.</p>
 				</div>
 
-				<!-- 1: Erfassen – Ausschnitt aus dem Widget „Geschäftsvorfälle“ -->
+				<!-- 1: Mitschreiben – Ausschnitt aus dem Widget „Geschäftsvorfälle“ -->
 				<div class="szene szene--mitschreiben" data-nur="1">
 					<div class="gvw gvw--ausschnitt sichtbar">
 						<div class="gvw-inhalt">
@@ -315,8 +325,20 @@
 					<div class="notiz"><svg class="ic"><use href="#i-stift"/></svg><span><small>Provinter schreibt mit</small>übernommen: PBD</span></div>
 				</div>
 
-				<!-- 2: Freigeben – Lern-Monitor „Lösungswege“ der Fachadministration -->
-				<div class="szene szene--pruefen" data-nur="2">
+				<!-- 2: Erkennen -->
+				<div class="szene szene--erkennen" data-nur="2">
+					<div class="sb-zeile" style="--k: 0"><span class="sb-avatar"><svg class="ic"><use href="#i-gv"/></svg></span><span class="sb-name">Lösung 1</span><span class="sb-meldung"><span class="gvw-marke-fehler">Fehler</span>PBD fehlt im Geschäftsvorfall</span><svg class="ic sb-haken"><use href="#i-haken"/></svg></div>
+					<div class="sb-zeile" style="--k: 1"><span class="sb-avatar"><svg class="ic"><use href="#i-gv"/></svg></span><span class="sb-name">Lösung 2</span><span class="sb-meldung"><span class="gvw-marke-fehler">Fehler</span>PBD fehlt im Geschäftsvorfall</span><svg class="ic sb-haken"><use href="#i-haken"/></svg></div>
+					<div class="sb-zeile" style="--k: 2"><span class="sb-avatar"><svg class="ic"><use href="#i-gv"/></svg></span><span class="sb-name">Lösung 3</span><span class="sb-meldung"><span class="gvw-marke-fehler">Fehler</span>PBD fehlt im Geschäftsvorfall</span><svg class="ic sb-haken"><use href="#i-haken"/></svg></div>
+					<div class="erkannt">
+						<span class="lern-stufen"><i style="--k: 0"></i><i style="--k: 1"></i><i style="--k: 2"></i></span>
+						<span class="erkannt-zahl">3<small>/3</small></span>
+						<span class="erkannt-text">gleiche Lösungen.<br>Der Weg liegt im Prüfkorb.</span>
+					</div>
+				</div>
+
+				<!-- 3: Prüfen – Lern-Monitor „Lösungswege“ der Fachadministration -->
+				<div class="szene szene--pruefen" data-nur="3">
 					<div class="lm">
 						<header class="gvw-kopf"><svg class="ic gvw-symbol"><use href="#i-loesungswege"/></svg><h3>Lösungswege</h3><span class="lm-rolle">Fachadministration</span></header>
 						<div class="lm-inhalt">
@@ -355,8 +377,8 @@
 					<svg class="zeiger zeiger--pruefen"><use href="#i-zeiger"/></svg>
 				</div>
 
-				<!-- 3: Vorschlagen -->
-				<div class="szene szene--fuehren" data-nur="3">
+				<!-- 4: Führen -->
+				<div class="szene szene--fuehren" data-nur="4">
 					<div class="pv-kachel pv-kachel--liste">
 						<div class="pv-kachel-kopf"><span>Fehlerliste</span><small>je Vertrag</small></div>
 						<table class="pv-liste">
@@ -403,9 +425,8 @@
 					<svg class="zeiger zeiger--fuehren"><use href="#i-zeiger"/></svg>
 				</div>
 
-
-				<!-- 4: Widerspruch, der Weg geht zurück in den Prüfkorb -->
-				<div class="szene szene--widerspruch" data-nur="4">
+				<!-- 5: Passt hier nicht -->
+				<div class="szene szene--widerspruch" data-nur="5">
 					<div class="ww-tafel tafel--widerspruch">
 						<div class="ww-tafel-kopf"><strong>1 Schritt</strong><small>in 3 von 3 Fällen gelöst</small></div>
 						<ol class="ww-pfosten"><li><span class="ww-nr">1</span><span class="ww-schild ww-schild--klein ww-farbe-0"><span class="ww-koerper"><svg class="ic"><use href="#i-vertrag"/></svg><span class="ww-bereich">Vertragsdaten</span><span class="ww-feld">PBD</span></span><svg class="ww-spitze"><use href="#ww-spitze"/></svg></span></li></ol>
@@ -430,10 +451,10 @@
 			<p class="fussnote">Ablauf wie im Prototyp, Beispieldaten</p>
 		</section>
 
-		<!-- ============ 11 Arbeitsplatz nach Maß ============ -->
-		<section class="folie folie--arbeitsplatz" data-p="weg" data-kulisse="leise" aria-label="Arbeitsplatz nach Maß">
-			<p class="marke marke--neu" data-ein>Mit Provinter</p>
-			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s">Ein Arbeitsplatz nach Maß.</h2>
+		<!-- ============ Frage 2: Warum ein flexibler Arbeitsplatz? ============ -->
+		<section class="folie folie--arbeitsplatz" data-p="weg" data-kulisse="leise" aria-label="Warum ein flexibler Arbeitsplatz?">
+			<p class="marke marke--neu" data-ein>Frage 2</p>
+			<h2 class="kopf kopf--frage" data-ein style="--d: .1s">Warum ein flexibler Arbeitsplatz?</h2>
 			<!-- Was die Sachbearbeitung davon hat: erst der Nutzen, darunter wie Provinter ihn erreicht -->
 			<ul class="vorteile" data-ein style="--d: .2s">
 				<li><b>Das Wichtige groß, der Rest daneben</b><span>Wer meist in der Fehlerliste arbeitet, zieht sie groß. Jede Kachel lässt sich frei anordnen.</span></li>
@@ -483,23 +504,21 @@
 					<p class="notizzettel">PBD: Wert steht im Versicherungsschein, Kopfdaten.<br>Teilungssätze der LV-Verträge morgen prüfen.<br>Rückfrage zu 0950468/2 noch offen.</p>
 				</div>
 
-				<!-- Fuge und Kreuz wie in der App: Markierung in Cosmic, der Zeiger wechselt seine Form. -->
-				<i class="brett-fuge"></i>
+				<!-- Kreuz wie in der App: Markierung in Cosmic, der Zeiger wechselt seine Form. -->
 				<i class="brett-kreuz"></i>
-				<span class="brett-zeiger"><svg class="z-pfeil"><use href="#i-zeiger"/></svg><svg class="z-fuge"><use href="#i-zeiger-fuge"/></svg><svg class="z-kreuz"><use href="#i-zeiger-kreuz"/></svg></span>
+				<span class="brett-zeiger"><svg class="z-pfeil"><use href="#i-zeiger"/></svg><svg class="z-kreuz"><use href="#i-zeiger-kreuz"/></svg></span>
 			</div>
 			<p class="hinweis brett-hinweis" data-schritt="1">Ein Zug am Kreuz, alle Kacheln passen sich an. Nichts liegt verdeckt.</p>
 			<p class="fussnote">Nachbau aus dem Prototyp, Beispieldaten</p>
 		</section>
 
-		<!-- ============ 12 KI-Assistent: bewusst kein Agent ============ -->
-		<section class="folie folie--ki" data-p="weg" data-kulisse="leise" aria-label="KI-Assistent">
-			<p class="marke marke--neu" data-ein>Mit Provinter</p>
-			<h2 class="kopf kopf--schmal" data-ein style="--d: .1s">Bewusst ein Assistent. Kein Agent.</h2>
+		<!-- ============ Frage 3: KI in Provinter, wer hat das letzte Wort? ============ -->
+		<section class="folie folie--ki" data-p="weg" data-kulisse="leise" aria-label="KI in Provinter: Wer hat das letzte Wort?">
+			<p class="marke marke--neu" data-ein>Frage 3</p>
+			<h2 class="kopf kopf--frage" data-ein style="--d: .1s">KI in Provinter: Wer hat das letzte Wort?</h2>
 			<ul class="gruende" data-ein style="--d: .2s">
 				<li><b>Verantwortung bleibt beim Menschen</b><span>Vergütung ist Geld für Vermittler. Jede Änderung bestätigt ein Mensch selbst.</span></li>
 				<li><b>Nachvollziehbarkeit statt Blackbox</b><span>Die KI erklärt und beantwortet Fragen. Sie greift nicht still in den Bestand ein.</span></li>
-				<li><b>Das Modell ist austauschbar</b><span>Provinter ist an kein Sprachmodell gebunden. Es lässt sich wechseln, auch gegen eines im eigenen Rechenzentrum.</span></li>
 			</ul>
 
 			<div class="grenze" data-ein style="--d: .35s">
