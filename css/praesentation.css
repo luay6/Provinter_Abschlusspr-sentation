@@ -1723,10 +1723,10 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .standbild *, .standbild *::before, .standbild *::after { transition: none !important; animation-duration: 0s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
 
 /* ---------- Drei Fragen nach der Demo ---------- */
-.fragen-vorspann { position: absolute; left: var(--rand); top: 176px; font-size: 32px; font-weight: 500; color: rgba(255, 255, 255, .72); }
-.fragen { position: absolute; left: var(--rand); top: 262px; width: 1600px; }
-.fragen li { display: flex; align-items: baseline; gap: 44px; padding: 36px 0; border-top: 1px solid rgba(255, 255, 255, .14); }
-.fragen li:last-child { border-bottom: 1px solid rgba(255, 255, 255, .14); }
-.fragen-nr { flex: none; width: 64px; font-size: 32px; font-weight: 600; color: var(--aurora); font-variant-numeric: tabular-nums; }
-.fragen b { font-size: 84px; line-height: 1.02; font-weight: 600; letter-spacing: -.03em; color: #fff; }
-.fragen em { font-style: normal; color: var(--aurora); }
+.fragen-kopf { position: absolute; left: var(--rand); top: 200px; width: 1600px; font-size: 80px; line-height: 1.05; font-weight: 600; letter-spacing: -.025em; color: #fff; }
+.fragen { position: absolute; left: var(--rand); top: 440px; width: 1600px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; }
+.fragen-zeile { white-space: nowrap; }
+.fragen li { display: flex; flex-direction: column; min-height: 300px; padding-top: 32px; border-top: 2px solid rgba(255, 255, 255, .22); }
+.fragen-nr { font-size: 26px; font-weight: 600; color: rgba(255, 255, 255, .62); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.fragen b { margin-top: 28px; font-size: 48px; line-height: 1.12; font-weight: 600; letter-spacing: -.015em; color: #fff; }
+.fragen-thema { margin-top: auto; font-size: 26px; font-weight: 500; color: rgba(255, 255, 255, .62); }
