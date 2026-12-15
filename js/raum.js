@@ -230,6 +230,10 @@
 	const materialKachel = new THREE.MeshPhysicalMaterial({
 		color: 0xf8f9fb, roughness: 0.72, metalness: 0, sheen: 0.4, sheenRoughness: 0.6, sheenColor: 0xffffff, envMapIntensity: 0.75
 	});
+	// Rand (Fase und Seiten) im selben Weiß wie die Fläche: Abstand zum Grund schafft der weiche Schatten der Kulisse (CSS).
+	const materialKachelRand = new THREE.MeshPhysicalMaterial({
+		color: 0xf8f9fb, roughness: 0.7, metalness: 0, sheen: 0.3, sheenRoughness: 0.6, sheenColor: 0xffffff, envMapIntensity: 0.6
+	});
 
 	// Vier Kacheln in Widget-Formaten, fest am Rand (x, y vom Mittelpunkt, y nach unten), leicht gedreht.
 	// art: welche erhabenen Details die Kachel trägt (Fehlerliste, Trend, Notizzettel, Kalender).
@@ -333,11 +337,11 @@
 			[[0.5, 0.34], [0.72, 0.5], [0.58, 0.62], [0.9, 0.56], [0.66, 0.46], [0.8, 0.7]].forEach(([a, b], n) => {
 				const x = l + 92 + n * 50;
 				knubbel(g, 14, 120 * a, x, unten - 60 * a, 3.5, { r: 3, mat: TON.tinte });
-				knubbel(g, 14, 120 * b, x + 17, unten - 60 * b, 2.5, { r: 3, mat: TON.text });
+				knubbel(g, 14, 120 * b, x + 17, unten - 60 * b, 2.5, { r: 3, mat: TON.auswahl });
 			});
 			knubbel(g, 12, 12, l + 92, o + 266, 1.5, { r: 3, mat: TON.tinte });
 			linie(g, 60, l + 108 + 30, o + 266);
-			knubbel(g, 12, 12, l + 200, o + 266, 1.5, { r: 3, mat: TON.text });
+			knubbel(g, 12, 12, l + 200, o + 266, 1.5, { r: 3, mat: TON.auswahl });
 			linie(g, 50, l + 216 + 25, o + 266);
 		} else if (k.art === 'notiz') {
 			widgetKopf(g, k, 100);
@@ -374,7 +378,7 @@
 		geo.scale(1 / PX, 1 / PX, 1 / PX);
 		glatteNormalen(geo);
 		const mesh = new THREE.Group();
-		const koerper = new THREE.Mesh(geo, materialKachel);
+		const koerper = new THREE.Mesh(geo, [materialKachel, materialKachelRand]);
 		koerper.castShadow = true;
 		koerper.receiveShadow = true;
 		mesh.add(koerper);
@@ -564,7 +568,7 @@
 	// „anker“: Mitte und Höhe kommen von einem Element der aktiven Folie.
 	const LAGEN = {
 		wende: { x: 560, y: -10, z: 0, h: 380, rx: 0.2, ry: -0.55, rz: 0.1, blur: 0, alpha: 1, schweben: 1, schwenk: 0, schatten: 1 },
-		usp: { x: 660, y: -40, z: 0, h: 330, rx: 0.16, ry: -0.6, rz: 0.12, blur: 0, alpha: 1, schweben: 1, schwenk: 0, schatten: 0 },
+		usp: { x: 640, y: -40, z: 0, h: 400, rx: 0.16, ry: -0.6, rz: 0.12, blur: 0, alpha: 1, schweben: 1, schwenk: 0, schatten: 0 },
 		rechts: { x: 640, y: 60, z: 0, h: 280, rx: 0.18, ry: -0.6, rz: 0.16, blur: 0, alpha: 1, schweben: 1, schwenk: 0, schatten: 0.9 },
 		'ecke-or': { x: 880, y: -320, z: 0, h: 110, rx: 0.26, ry: -0.6, rz: 0.3, blur: 1.5, alpha: 1, schweben: 0, schwenk: 0, schatten: 0 },
 		'ecke-ul': { x: -870, y: 300, z: 0, h: 120, rx: 0.22, ry: -0.42, rz: -0.18, blur: 1.5, alpha: 1, schweben: 0, schwenk: 0, schatten: 0 },

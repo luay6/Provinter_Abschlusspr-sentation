@@ -6,6 +6,7 @@
             F                           Vollbild        B oder .   Schwarzbild
 
    Adresse: #3 = Folie 3, #8.2 = Folie 8 im zweiten Aufbauschritt (zum Proben).
+   Klick auf die Seitenzahl: Übersicht (js/uebersicht.js).
    Meldet jeden Wechsel als Ereignis „folie:wechsel“ (detail: index, folie, p, erster), jeden Schritt als „folie:stand“
    und jede neue Skalierung als „buehne:skala“ (detail: skala). */
 (function () {
@@ -32,12 +33,25 @@
 	/* ---- Folien und Aufbauschritte ---- */
 
 	function schritteVon(folie) {
-		let max = 0;
+		// data-schritte an der Folie: Schritte, die nur über data-stand im CSS wirken (ohne eigenes Element)
+		let max = Number(folie.dataset.schritte) || 0;
 		folie.querySelectorAll('[data-schritt]').forEach((el) => { max = Math.max(max, Number(el.dataset.schritt)); });
 		folie.querySelectorAll('[data-nur]').forEach((el) => {
 			el.dataset.nur.split(',').forEach((n) => { max = Math.max(max, Number(n)); });
 		});
 		return max;
+	}
+
+	// Setzt eine Folie (oder ihre Kopie in der Übersicht) auf einen Aufbauschritt.
+	function standAnwenden(folie, wert) {
+		folie.dataset.stand = String(wert);
+		folie.querySelectorAll('[data-schritt]').forEach((el) => {
+			el.classList.toggle('sichtbar', Number(el.dataset.schritt) <= wert);
+		});
+		// [data-nur="1,2"]: nur bei diesen Aufbauschritten sichtbar (Szenen, die einander ablösen).
+		folie.querySelectorAll('[data-nur]').forEach((el) => {
+			el.classList.toggle('an', el.dataset.nur.split(',').map(Number).includes(wert));
+		});
 	}
 
 	function zeigen(neuerIndex, neuerStand) {
@@ -46,7 +60,7 @@
 		const erster = index === -1;
 		// Erstes Laden und Neuladen: alles steht sofort, ohne Auftritt. Ab dem ersten Wechsel laufen die Übergänge.
 		if (erster) document.body.classList.add('erstbild');
-		else if (neuerIndex !== index) document.body.classList.remove('erstbild');
+		else document.body.classList.remove('erstbild');
 
 		if (neuerIndex !== index) {
 			folien.forEach((f, i) => {
@@ -65,14 +79,7 @@
 		}
 
 		stand = Math.max(0, Math.min(schritteVon(folie), neuerStand));
-		folie.dataset.stand = String(stand);
-		folie.querySelectorAll('[data-schritt]').forEach((el) => {
-			el.classList.toggle('sichtbar', Number(el.dataset.schritt) <= stand);
-		});
-		// [data-nur="1,2"]: nur bei diesen Aufbauschritten sichtbar (Szenen, die einander ablösen).
-		folie.querySelectorAll('[data-nur]').forEach((el) => {
-			el.classList.toggle('an', el.dataset.nur.split(',').map(Number).includes(stand));
-		});
+		standAnwenden(folie, stand);
 		history.replaceState(null, '', '#' + (index + 1) + (stand ? '.' + stand : ''));
 		document.dispatchEvent(new CustomEvent('folie:stand', { detail: { index, folie, stand } }));
 	}
@@ -113,6 +120,7 @@
 	/* ---- Eingaben ---- */
 
 	document.addEventListener('keydown', (e) => {
+		if (document.body.classList.contains('uebersicht-offen')) return; // die Übersicht bedient sich selbst
 		if (e.altKey || e.ctrlKey || e.metaKey) return;
 		const taste = e.key;
 
@@ -138,7 +146,7 @@
 	let wischEnde = 0;
 	document.addEventListener('click', (e) => {
 		if (performance.now() - wischEnde < 500) return;
-		if (e.target.closest('a, button, input, select, textarea, [data-bedienbar]')) return;
+		if (e.target.closest('a, button, input, select, textarea, [data-bedienbar], #seitenzahl, #uebersicht')) return;
 		if (e.clientX < window.innerWidth * 0.12) zurueck(); else weiter();
 	});
 
@@ -172,5 +180,5 @@
 	const [ausFolie, ausStand] = location.hash.slice(1).split('.').map((t) => parseInt(t, 10));
 	zeigen(Number.isFinite(ausFolie) ? ausFolie - 1 : 0, Number.isFinite(ausStand) ? ausStand : 0);
 
-	window.Praesentation = { weiter, zurueck, zeigen };
+	window.Praesentation = { weiter, zurueck, zeigen, schritteVon, standAnwenden };
 })();
