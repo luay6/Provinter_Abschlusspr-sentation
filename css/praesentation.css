@@ -93,8 +93,8 @@ body.maus-ruht, body.maus-ruht * { cursor: none !important; }
 	height: 100%;
 	pointer-events: none;
 }
-#kulisse { z-index: 0; filter: blur(11px); opacity: 0; transition: filter 1.2s var(--hin-her); }
-body.titelfolie #kulisse { filter: blur(1.5px); } /* leicht unscharf: Kulisse, nicht Vordergrund */
+#kulisse { z-index: 0; filter: blur(11px) drop-shadow(0 18px 28px rgba(0, 24, 66, .1)); opacity: 0; transition: filter 1.2s var(--hin-her); }
+body.titelfolie #kulisse { filter: blur(1.5px) drop-shadow(0 18px 28px rgba(0, 24, 66, .14)); } /* leicht unscharf: Kulisse, nicht Vordergrund */
 #p-zeichen { z-index: 3; opacity: 0; } /* über den Folien: das P zeigt auf Inhalte und darf über Fensterkanten liegen */
 /* Andere Seitenverhältnisse (16:10-Beamer, 4:3): Die Bühne bleibt 16:9 und mittig, die Ränder in Grundfarbe.
    Die Kulisse läuft dort weich aus, statt an der Bühnenkante hart abzubrechen. */

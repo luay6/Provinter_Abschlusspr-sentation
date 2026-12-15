@@ -230,9 +230,9 @@
 	const materialKachel = new THREE.MeshPhysicalMaterial({
 		color: 0xf8f9fb, roughness: 0.72, metalness: 0, sheen: 0.4, sheenRoughness: 0.6, sheenColor: 0xffffff, envMapIntensity: 0.75
 	});
-	// Rand (Fase und Seiten) eine Spur grauer: So hebt sich auch die hell beleuchtete Oberkante vom hellen Grund ab.
+	// Rand (Fase und Seiten) im selben Weiß wie die Fläche: Abstand zum Grund schafft der weiche Schatten der Kulisse (CSS).
 	const materialKachelRand = new THREE.MeshPhysicalMaterial({
-		color: 0xdde1e9, roughness: 0.7, metalness: 0, sheen: 0.3, sheenRoughness: 0.6, sheenColor: 0xffffff, envMapIntensity: 0.6
+		color: 0xf8f9fb, roughness: 0.7, metalness: 0, sheen: 0.3, sheenRoughness: 0.6, sheenColor: 0xffffff, envMapIntensity: 0.6
 	});
 
 	// Vier Kacheln in Widget-Formaten, fest am Rand (x, y vom Mittelpunkt, y nach unten), leicht gedreht.
@@ -337,11 +337,11 @@
 			[[0.5, 0.34], [0.72, 0.5], [0.58, 0.62], [0.9, 0.56], [0.66, 0.46], [0.8, 0.7]].forEach(([a, b], n) => {
 				const x = l + 92 + n * 50;
 				knubbel(g, 14, 120 * a, x, unten - 60 * a, 3.5, { r: 3, mat: TON.tinte });
-				knubbel(g, 14, 120 * b, x + 17, unten - 60 * b, 2.5, { r: 3, mat: TON.text });
+				knubbel(g, 14, 120 * b, x + 17, unten - 60 * b, 2.5, { r: 3, mat: TON.auswahl });
 			});
 			knubbel(g, 12, 12, l + 92, o + 266, 1.5, { r: 3, mat: TON.tinte });
 			linie(g, 60, l + 108 + 30, o + 266);
-			knubbel(g, 12, 12, l + 200, o + 266, 1.5, { r: 3, mat: TON.text });
+			knubbel(g, 12, 12, l + 200, o + 266, 1.5, { r: 3, mat: TON.auswahl });
 			linie(g, 50, l + 216 + 25, o + 266);
 		} else if (k.art === 'notiz') {
 			widgetKopf(g, k, 100);
