@@ -1063,7 +1063,7 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .persona img { width: 300px; height: 300px; margin-bottom: 32px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 6px rgba(255, 255, 255, .08), 0 24px 48px rgba(0, 0, 0, .35); }
 .persona b { font-size: 40px; line-height: 1.1; font-weight: 600; letter-spacing: -.015em; }
 .persona-name { margin-top: 8px; font-size: 24px; font-weight: 500; color: var(--aurora); }
-.persona-tut { margin-top: 16px; font-size: 24px; line-height: 1.35; color: rgba(255, 255, 255, .78); }
+.persona-tut { margin-top: 16px; font-size: 24px; line-height: 1.35; color: rgba(255, 255, 255, .78); text-wrap: balance; }
 .demo-logo { position: absolute; left: 0; right: 0; top: 340px; display: block; height: 64px; margin: 0 auto; }
 .demo-wort { position: absolute; left: 560px; right: 560px; top: 444px; margin: 0; font-size: 72px; line-height: 1; font-weight: 600; letter-spacing: -.025em; text-align: center; color: #fff; }
 .demo-zeile { position: absolute; left: 560px; right: 560px; top: 546px; margin: 0; font-size: 26px; line-height: 1.35; font-weight: 500; text-align: center; color: rgba(255, 255, 255, .82); }
