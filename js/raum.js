@@ -568,7 +568,7 @@
 	// „anker“: Mitte und Höhe kommen von einem Element der aktiven Folie.
 	const LAGEN = {
 		wende: { x: 560, y: -10, z: 0, h: 380, rx: 0.2, ry: -0.55, rz: 0.1, blur: 0, alpha: 1, schweben: 1, schwenk: 0, schatten: 1 },
-		usp: { x: 660, y: -40, z: 0, h: 330, rx: 0.16, ry: -0.6, rz: 0.12, blur: 0, alpha: 1, schweben: 1, schwenk: 0, schatten: 0 },
+		usp: { x: 640, y: -40, z: 0, h: 400, rx: 0.16, ry: -0.6, rz: 0.12, blur: 0, alpha: 1, schweben: 1, schwenk: 0, schatten: 0 },
 		rechts: { x: 640, y: 60, z: 0, h: 280, rx: 0.18, ry: -0.6, rz: 0.16, blur: 0, alpha: 1, schweben: 1, schwenk: 0, schatten: 0.9 },
 		'ecke-or': { x: 880, y: -320, z: 0, h: 110, rx: 0.26, ry: -0.6, rz: 0.3, blur: 1.5, alpha: 1, schweben: 0, schwenk: 0, schatten: 0 },
 		'ecke-ul': { x: -870, y: 300, z: 0, h: 120, rx: 0.22, ry: -0.42, rz: -0.18, blur: 1.5, alpha: 1, schweben: 0, schwenk: 0, schatten: 0 },
