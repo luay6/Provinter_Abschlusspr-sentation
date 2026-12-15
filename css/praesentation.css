@@ -1125,16 +1125,16 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 
 .balkendiagramm { display: flex; align-items: flex-end; gap: 4px; flex: 1; min-height: 60px; margin-top: 14px; padding-bottom: 2px; border-bottom: 2px solid var(--cosmic-10); }
 .balkendiagramm span { flex: 1; height: var(--h); border-radius: 5px 5px 0 0; background: var(--cosmic); }
-.balkendiagramm span.hell { background: var(--cosmic-30); margin-right: 6px; }
+.balkendiagramm span.hell { background: var(--aurora); margin-right: 6px; }
 .diagramm-legende { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 15px; color: var(--cosmic-65); white-space: nowrap; }
 .diagramm-legende i { flex: none; width: 14px; height: 14px; border-radius: 3px; background: var(--cosmic); }
-.diagramm-legende i.hell { margin-left: 12px; background: var(--cosmic-30); }
+.diagramm-legende i.hell { margin-left: 12px; background: var(--aurora); }
 
 .top-meldungen { margin-top: 10px; }
 .top-meldungen li { padding: 10px 0; }
 .top-meldungen span { display: block; margin-bottom: 6px; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .top-meldungen i { display: block; width: var(--w); height: 10px; border-radius: 999px; background: var(--cosmic); }
-.top-meldungen li + li i { background: var(--cosmic-30); }
+.top-meldungen li + li i { background: var(--aurora); }
 .notizzettel { margin-top: 10px; padding: 12px 16px; border-radius: 12px; background: var(--flaeche-gedaempft); font-size: 17px; line-height: 1.6; }
 
 /* Markierung der Fuge: kurzer Balken in Cosmic, mittig am Zeiger. Kreuz: runder Punkt in Cosmic. */
