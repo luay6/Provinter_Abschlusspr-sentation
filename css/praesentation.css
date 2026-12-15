@@ -401,6 +401,21 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .folie--heute[data-stand="2"] .heute-nav li:nth-child(n+2) { animation: heute-bleibt .01s linear forwards; animation-delay: calc((var(--z) - 2) * .45s + .2s); }
 .folie--heute[data-stand="2"] .heute-client { filter: brightness(.9) saturate(.8); }
 
+/* Lupe (Schritt 0): Ausschnitt der Liste (im Client 446 x 192 ab 156/380), 2,2-fach. Sie wächst aus ihrer Lage im Client
+   heraus (gleicher Ausschnitt, gleiche Stelle), damit klar bleibt, woher sie kommt. Der Client tritt dahinter leicht zurück. */
+.heute-lupe { position: absolute; left: 30px; top: 250px; width: 981px; height: 422px; border-radius: 12px; overflow: hidden;
+	background: #fff; box-shadow: 0 0 0 1px rgba(0, 27, 65, .08), 0 40px 80px -24px rgba(0, 27, 65, .45);
+	transform-origin: 0 0; opacity: 0; visibility: hidden; pointer-events: none; }
+.heute-lupe-video { position: absolute; left: -343px; top: -836px; width: 2288px; aspect-ratio: 1960 / 1228; display: block; }
+@keyframes heute-lupe-auf {
+	from { opacity: 0; visibility: visible; transform: translate(126px, 130px) scale(.4545); box-shadow: 0 0 0 1px rgba(0, 27, 65, 0), 0 0 0 0 rgba(0, 27, 65, 0); }
+	12% { opacity: 1; }
+	to { opacity: 1; visibility: visible; transform: none; }
+}
+@keyframes heute-zurueck { to { filter: brightness(.86) saturate(.7); } }
+.folie--heute.aktiv[data-stand="0"] .heute-lupe { animation: heute-lupe-auf 1s cubic-bezier(.2, .7, .15, 1) 1.6s both; }
+.folie--heute.aktiv[data-stand="0"] .heute-client { animation: heute-zurueck 1s cubic-bezier(.2, .7, .15, 1) 1.6s both; }
+
 /* ---------- 8 Nachbau Provinter ---------- */
 
 .pv-kachel {
