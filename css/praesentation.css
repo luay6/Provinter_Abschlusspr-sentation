@@ -1079,12 +1079,12 @@ body[data-thema="dunkel"] #seitenzahl i { color: rgba(255, 255, 255, .35); }
 .persona b { font-size: 40px; line-height: 1.1; font-weight: 600; letter-spacing: -.015em; }
 .persona-name { margin-top: 8px; font-size: 24px; font-weight: 500; color: var(--aurora); }
 .persona-tut { margin-top: 16px; font-size: 24px; line-height: 1.35; color: rgba(255, 255, 255, .78); text-wrap: balance; }
-/* Live-Demo: Klick 1 hebt die linke Rolle hervor, Klick 2 die rechte, Klick 3 stellt beide wieder gleich */
+/* Live-Demo: Klick 1 hebt die rechte Rolle (Mark Forster) hervor, Klick 2 die linke (Thomas Brahms), Klick 3 stellt beide wieder gleich */
 .folie--live .persona { transform-origin: 50% 0; }
 .folie--live[data-stand="1"] .persona, .folie--live[data-stand="2"] .persona {
 	transition: transform .8s cubic-bezier(.45, 0, .2, 1), opacity .8s cubic-bezier(.45, 0, .2, 1); transition-delay: 0s; }
-.folie--live.aktiv[data-stand="1"] .persona--links, .folie--live.aktiv[data-stand="2"] .persona--rechts { transform: scale(1.18); opacity: 1; }
-.folie--live.aktiv[data-stand="1"] .persona--rechts, .folie--live.aktiv[data-stand="2"] .persona--links { transform: scale(.92); opacity: .45; }
+.folie--live.aktiv[data-stand="1"] .persona--rechts, .folie--live.aktiv[data-stand="2"] .persona--links { transform: scale(1.18); opacity: 1; }
+.folie--live.aktiv[data-stand="1"] .persona--links, .folie--live.aktiv[data-stand="2"] .persona--rechts { transform: scale(.92); opacity: .45; }
 .demo-logo { position: absolute; left: 0; right: 0; top: 340px; display: block; height: 64px; margin: 0 auto; }
 .demo-wort { position: absolute; left: 560px; right: 560px; top: 444px; margin: 0; font-size: 72px; line-height: 1; font-weight: 600; letter-spacing: -.025em; text-align: center; color: #fff; }
 .demo-zeile { position: absolute; left: 560px; right: 560px; top: 546px; margin: 0; font-size: 26px; line-height: 1.35; font-weight: 500; text-align: center; color: rgba(255, 255, 255, .82); }
